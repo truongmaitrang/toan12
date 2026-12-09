@@ -362,39 +362,32 @@
         </div>
       `,
 
-      // Mục 1 - Câu 2: Đồ thị trên [-1; 3]: (-1;1) -> (0;4) -> (2;-2) -> (3;2)
+      // Mục 1 - Câu 2: Đồ thị y = x^2 - 2x trên đoạn [0; 3] (Hình 1.15 SGK)
       q1_2: `
-        <svg viewBox="0 0 260 185" class="w-full max-w-[260px] bg-white rounded-xl border border-slate-200 p-2">
+        <svg viewBox="0 0 250 175" class="w-full max-w-[250px] bg-white rounded-xl border border-slate-200 p-2">
           <defs><marker id="m1_2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/></marker></defs>
-          <line x1="20" y1="115" x2="245" y2="115" stroke="#1e293b" stroke-width="1.5" marker-end="url(#m1_2)"/>
-          <line x1="90" y1="175" x2="90" y2="12" stroke="#1e293b" stroke-width="1.5" marker-end="url(#m1_2)"/>
-          <text x="238" y="130" font-size="12" font-style="italic">x</text>
-          <text x="98" y="20" font-size="12" font-style="italic">y</text>
-          <text x="77" y="129" font-size="11">O</text>
-          <!-- Scale: x: 40px/unit (O=90), y: 20px/unit (O=115) -->
-          <!-- (-1;1)=(50,95), (0;4)=(90,35), (2;-2)=(170,155), (3;2)=(210,75) -->
-          <line x1="50" y1="95" x2="50" y2="115" stroke="#94a3b8" stroke-dasharray="3,3"/>
-          <line x1="50" y1="95" x2="90" y2="95" stroke="#94a3b8" stroke-dasharray="3,3"/>
-          <line x1="170" y1="115" x2="170" y2="155" stroke="#94a3b8" stroke-dasharray="3,3"/>
-          <line x1="90" y1="155" x2="170" y2="155" stroke="#94a3b8" stroke-dasharray="3,3"/>
-          <line x1="210" y1="75" x2="210" y2="115" stroke="#94a3b8" stroke-dasharray="3,3"/>
-          <line x1="90" y1="75" x2="210" y2="75" stroke="#94a3b8" stroke-dasharray="3,3"/>
-          <text x="42" y="130" font-size="11" font-weight="600">-1</text>
-          <text x="167" y="108" font-size="11" font-weight="600">2</text>
-          <text x="207" y="130" font-size="11" font-weight="600">3</text>
-          <text x="76" y="39" font-size="11" font-weight="600">4</text>
-          <text x="76" y="79" font-size="11" font-weight="600">2</text>
-          <text x="96" y="99" font-size="11" font-weight="600">1</text>
-          <text x="72" y="159" font-size="11" font-weight="600">-2</text>
-          <path d="M 50 95 C 65 55, 78 35, 90 35 C 122 35, 142 155, 170 155 C 186 155, 198 110, 210 75" fill="none" stroke="#2563eb" stroke-width="2.5"/>
-          <circle cx="50" cy="95" r="3.5" fill="#2563eb"/>
-          <circle cx="90" cy="35" r="4" fill="#dc2626"/>
-          <circle cx="170" cy="155" r="4" fill="#16a34a"/>
-          <circle cx="210" cy="75" r="3.5" fill="#2563eb"/>
+          <line x1="25" y1="120" x2="230" y2="120" stroke="#1e293b" stroke-width="1.5" marker-end="url(#m1_2)"/>
+          <line x1="55" y1="162" x2="55" y2="12" stroke="#1e293b" stroke-width="1.5" marker-end="url(#m1_2)"/>
+          <text x="223" y="135" font-size="12" font-style="italic">x</text>
+          <text x="41" y="19" font-size="12" font-style="italic">y</text>
+          <text x="41" y="134" font-size="11">O</text>
+          <line x1="100" y1="120" x2="100" y2="145" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <line x1="55" y1="145" x2="100" y2="145" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <line x1="190" y1="120" x2="190" y2="45" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <line x1="55" y1="45" x2="190" y2="45" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <text x="97" y="113" font-size="11" font-weight="600">1</text>
+          <text x="142" y="134" font-size="11" font-weight="600">2</text>
+          <text x="187" y="134" font-size="11" font-weight="600">3</text>
+          <text x="37" y="149" font-size="11" font-weight="600">-1</text>
+          <text x="41" y="49" font-size="11" font-weight="600">3</text>
+          <path d="M 55 120 Q 100 170 145 120 T 190 45" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+          <circle cx="55" cy="120" r="3" fill="#2563eb"/>
+          <circle cx="100" cy="145" r="3.5" fill="#16a34a"/>
+          <circle cx="190" cy="45" r="3.5" fill="#dc2626"/>
         </svg>
       `,
 
-      // Mục 1 - Câu 3: BBT trên (0; +∞), x=2 là điểm cực tiểu, y=3
+      // Mục 1 - Câu 3: BBT trên (0; +∞), x=1 là điểm cực tiểu, y=0
       q1_3: `
         <svg viewBox="0 0 360 132" class="w-full max-w-[360px] bg-white rounded-xl border border-slate-200">
           <defs><marker id="m1_3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/></marker></defs>
@@ -406,78 +399,41 @@
           <text x="30" y="51" text-anchor="middle" font-size="13" font-style="italic" font-weight="600">y'</text>
           <text x="30" y="102" text-anchor="middle" font-size="13" font-style="italic" font-weight="600">y</text>
           <text x="85" y="21" text-anchor="middle" font-size="13">0</text>
-          <text x="210" y="21" text-anchor="middle" font-size="13" font-weight="700">2</text>
+          <text x="210" y="21" text-anchor="middle" font-size="13" font-weight="700">1</text>
           <text x="335" y="21" text-anchor="middle" font-size="13">+∞</text>
           <text x="148" y="51" text-anchor="middle" font-size="16" font-weight="700" fill="#dc2626">−</text>
           <text x="210" y="51" text-anchor="middle" font-size="13" font-weight="600">0</text>
           <text x="272" y="51" text-anchor="middle" font-size="15" font-weight="700" fill="#2563eb">+</text>
           <text x="85" y="80" text-anchor="middle" font-size="13">+∞</text>
-          <text x="210" y="122" text-anchor="middle" font-size="13" font-weight="700">3</text>
+          <text x="210" y="122" text-anchor="middle" font-size="13" font-weight="700">0</text>
           <text x="335" y="80" text-anchor="middle" font-size="13">+∞</text>
           <line x1="100" y1="82" x2="196" y2="114" stroke="#1e293b" stroke-width="1.4" marker-end="url(#m1_3)"/>
           <line x1="224" y1="114" x2="318" y2="82" stroke="#1e293b" stroke-width="1.4" marker-end="url(#m1_3)"/>
         </svg>
       `,
 
-      // Mục 1 - Câu 5: Đồ thị trên [-2; 2]: (-2;3) -> (-1;-1) -> (1;2) -> (2;0)
-      q1_5: `
-        <svg viewBox="0 0 260 175" class="w-full max-w-[260px] bg-white rounded-xl border border-slate-200 p-2">
-          <defs><marker id="m1_5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/></marker></defs>
-          <line x1="20" y1="120" x2="245" y2="120" stroke="#1e293b" stroke-width="1.5" marker-end="url(#m1_5)"/>
-          <line x1="130" y1="165" x2="130" y2="12" stroke="#1e293b" stroke-width="1.5" marker-end="url(#m1_5)"/>
-          <text x="238" y="135" font-size="12" font-style="italic">x</text>
-          <text x="138" y="20" font-size="12" font-style="italic">y</text>
-          <text x="117" y="134" font-size="11">O</text>
-          <!-- Scale: x: 40px/unit (O=130), y: 25px/unit (O=120) -->
-          <!-- (-2;3)=(50,45), (-1;-1)=(90,145), (1;2)=(170,70), (2;0)=(210,120) -->
-          <line x1="50" y1="45" x2="50" y2="120" stroke="#94a3b8" stroke-dasharray="3,3"/>
-          <line x1="50" y1="45" x2="130" y2="45" stroke="#94a3b8" stroke-dasharray="3,3"/>
-          <line x1="90" y1="120" x2="90" y2="145" stroke="#94a3b8" stroke-dasharray="3,3"/>
-          <line x1="90" y1="145" x2="130" y2="145" stroke="#94a3b8" stroke-dasharray="3,3"/>
-          <line x1="170" y1="70" x2="170" y2="120" stroke="#94a3b8" stroke-dasharray="3,3"/>
-          <line x1="130" y1="70" x2="170" y2="70" stroke="#94a3b8" stroke-dasharray="3,3"/>
-          <text x="42" y="135" font-size="11" font-weight="600">-2</text>
-          <text x="82" y="113" font-size="11" font-weight="600">-1</text>
-          <text x="167" y="135" font-size="11" font-weight="600">1</text>
-          <text x="207" y="135" font-size="11" font-weight="600">2</text>
-          <text x="136" y="49" font-size="11" font-weight="600">3</text>
-          <text x="116" y="74" font-size="11" font-weight="600">2</text>
-          <text x="136" y="149" font-size="11" font-weight="600">-1</text>
-          <path d="M 50 45 C 65 95, 76 145, 90 145 C 118 145, 144 70, 170 70 C 186 70, 198 95, 210 120" fill="none" stroke="#2563eb" stroke-width="2.5"/>
-          <circle cx="50" cy="45" r="4" fill="#dc2626"/>
-          <circle cx="90" cy="145" r="4" fill="#16a34a"/>
-          <circle cx="170" cy="70" r="3.5" fill="#2563eb"/>
-          <circle cx="210" cy="120" r="3.5" fill="#2563eb"/>
-        </svg>
-      `,
-
-      // Mục 1 - Câu 7: BBT trên [-1; 4]: x: -1, 1, 3, 4 | y': +, 0, -, 0, + | y: 0 -> 5 -> -2 -> 1
-      q1_7: `
-        <svg viewBox="0 0 440 140" class="w-full max-w-[440px] bg-white rounded-xl border border-slate-200">
-          <defs><marker id="m1_7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/></marker></defs>
-          <rect x="1" y="1" width="438" height="138" fill="none" stroke="#cbd5e1"/>
-          <line x1="60" y1="1" x2="60" y2="139" stroke="#334155" stroke-width="1.2"/>
-          <line x1="1" y1="34" x2="439" y2="34" stroke="#334155" stroke-width="1.2"/>
-          <line x1="1" y1="66" x2="439" y2="66" stroke="#334155" stroke-width="1.2"/>
-          <text x="30" y="22" text-anchor="middle" font-size="13" font-style="italic" font-weight="600">x</text>
-          <text x="30" y="54" text-anchor="middle" font-size="13" font-style="italic" font-weight="600">y'</text>
-          <text x="30" y="106" text-anchor="middle" font-size="13" font-style="italic" font-weight="600">y</text>
-          <text x="84" y="22" text-anchor="middle" font-size="13" font-weight="700">−1</text>
-          <text x="195" y="22" text-anchor="middle" font-size="13" font-weight="700">1</text>
-          <text x="315" y="22" text-anchor="middle" font-size="13" font-weight="700">3</text>
-          <text x="414" y="22" text-anchor="middle" font-size="13" font-weight="700">4</text>
-          <text x="140" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="#2563eb">+</text>
-          <text x="195" y="54" text-anchor="middle" font-size="13" font-weight="600">0</text>
-          <text x="255" y="54" text-anchor="middle" font-size="16" font-weight="700" fill="#dc2626">−</text>
-          <text x="315" y="54" text-anchor="middle" font-size="13" font-weight="600">0</text>
-          <text x="365" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="#2563eb">+</text>
-          <text x="84" y="116" text-anchor="middle" font-size="13" font-weight="700">0</text>
-          <text x="195" y="84" text-anchor="middle" font-size="13" font-weight="700">5</text>
-          <text x="315" y="130" text-anchor="middle" font-size="13" font-weight="700">−2</text>
-          <text x="414" y="96" text-anchor="middle" font-size="13" font-weight="700">1</text>
-          <line x1="98" y1="112" x2="182" y2="85" stroke="#1e293b" stroke-width="1.4" marker-end="url(#m1_7)"/>
-          <line x1="208" y1="86" x2="300" y2="122" stroke="#1e293b" stroke-width="1.4" marker-end="url(#m1_7)"/>
-          <line x1="330" y1="122" x2="400" y2="96" stroke="#1e293b" stroke-width="1.4" marker-end="url(#m1_7)"/>
+      // Mục 1 - Câu 6: BBT trên [-1; 3]: x: -1, 1, 3 | y': -, 0, + | y: 2 -> -2 -> 6
+      q1_6: `
+        <svg viewBox="0 0 380 136" class="w-full max-w-[380px] bg-white rounded-xl border border-slate-200">
+          <defs><marker id="m1_6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/></marker></defs>
+          <rect x="1" y="1" width="378" height="134" fill="none" stroke="#cbd5e1"/>
+          <line x1="60" y1="1" x2="60" y2="135" stroke="#334155" stroke-width="1.2"/>
+          <line x1="1" y1="33" x2="379" y2="33" stroke="#334155" stroke-width="1.2"/>
+          <line x1="1" y1="64" x2="379" y2="64" stroke="#334155" stroke-width="1.2"/>
+          <text x="30" y="21" text-anchor="middle" font-size="13" font-style="italic" font-weight="600">x</text>
+          <text x="30" y="52" text-anchor="middle" font-size="13" font-style="italic" font-weight="600">f'(x)</text>
+          <text x="30" y="104" text-anchor="middle" font-size="13" font-style="italic" font-weight="600">f(x)</text>
+          <text x="86" y="21" text-anchor="middle" font-size="13" font-weight="700">−1</text>
+          <text x="218" y="21" text-anchor="middle" font-size="13" font-weight="700">1</text>
+          <text x="352" y="21" text-anchor="middle" font-size="13" font-weight="700">3</text>
+          <text x="152" y="52" text-anchor="middle" font-size="16" font-weight="700" fill="#dc2626">−</text>
+          <text x="218" y="52" text-anchor="middle" font-size="13" font-weight="600">0</text>
+          <text x="285" y="52" text-anchor="middle" font-size="15" font-weight="700" fill="#2563eb">+</text>
+          <text x="86" y="92" text-anchor="middle" font-size="13" font-weight="700">2</text>
+          <text x="218" y="126" text-anchor="middle" font-size="13" font-weight="700">−2</text>
+          <text x="352" y="82" text-anchor="middle" font-size="13" font-weight="700">6</text>
+          <line x1="100" y1="94" x2="202" y2="120" stroke="#1e293b" stroke-width="1.4" marker-end="url(#m1_6)"/>
+          <line x1="234" y1="120" x2="338" y2="82" stroke="#1e293b" stroke-width="1.4" marker-end="url(#m1_6)"/>
         </svg>
       `,
 
@@ -573,102 +529,107 @@
             level: "Nhận biết",
             question: "Cho hàm số $y = f(x)$ xác định trên tập $D$. Số $M$ được gọi là giá trị lớn nhất của hàm số $y = f(x)$ trên tập $D$ nếu:",
             options: [
-              "$f(x) \\le M$ với mọi $x \\in D$ và tồn tại $x_0 \\in D$ sao cho $f(x_0) = M$.",
-              "$f(x) \\ge M$ với mọi $x \\in D$ và tồn tại $x_0 \\in D$ sao cho $f(x_0) = M$.",
-              "$f(x) < M$ với mọi $x \\in D$.",
-              "$f(x) \\le M$ với mọi $x \\in D$.",
+              { text: "$f(x) \\le M$ với mọi $x \\in D$ và tồn tại $x_0 \\in D$ sao cho $f(x_0) = M$.", isCorrect: true },
+              { text: "$f(x) \\le M$ với mọi $x \\in D$.", isCorrect: false },
+              { text: "$f(x) \\ge M$ với mọi $x \\in D$ và tồn tại $x_0 \\in D$ sao cho $f(x_0) = M$.", isCorrect: false },
+              { text: "$f(x) < M$ với mọi $x \\in D$.", isCorrect: false },
             ],
-            correct: 0,
             explanation: "Theo định nghĩa SGK, $M = \\max\\limits_D f(x)$ khi $f(x) \\le M, \\forall x \\in D$ và phải tồn tại ít nhất một điểm $x_0 \\in D$ để $f(x_0) = M$.",
           },
           {
             id: "m1_q2",
             level: "Nhận biết",
-            question: "Cho hàm số $y = f(x)$ liên tục trên đoạn $[-1; 3]$ có đồ thị như hình vẽ dưới đây. Giá trị lớn nhất của hàm số đã cho trên đoạn $[-1; 3]$ bằng:",
+            question: "Quan sát đồ thị hàm số $y = x^2 - 2x$ trên đoạn $[0; 3]$ như hình vẽ. Giá trị lớn nhất $M$ của hàm số trên đoạn $[0; 3]$ bằng:",
             svg: SVGS.q1_2,
-            options: ["$4$", "$2$", "$3$", "$-2$"],
-            correct: 0,
-            explanation: "Quan sát đồ thị trên đoạn $[-1; 3]$, điểm cao nhất của đồ thị là $(0; 4)$, nên giá trị lớn nhất của hàm số bằng $4$.",
+            options: [
+              { text: "$3$", isCorrect: true },
+              { text: "$-1$", isCorrect: false },
+              { text: "$0$", isCorrect: false },
+              { text: "$2$", isCorrect: false },
+            ],
+            explanation: "Quan sát đồ thị trên đoạn $[0; 3]$, điểm cao nhất của đồ thị là $(3; 3)$, nên giá trị lớn nhất $M = 3$.",
           },
           {
             id: "m1_q3",
             level: "Nhận biết",
-            question: "Cho hàm số $y = f(x)$ có bảng biến thiên trên khoảng $(0; +\\infty)$ như hình sau. Khẳng định nào sau đây đúng?",
+            question: "Cho hàm số $y = f(x)$ xác định trên khoảng $(0; +\\infty)$ có bảng biến thiên như hình sau. Khẳng định nào sau đây là đúng?",
             svg: SVGS.q1_3,
             options: [
-              "Giá trị nhỏ nhất của hàm số trên $(0; +\\infty)$ bằng $3$.",
-              "Giá trị lớn nhất của hàm số trên $(0; +\\infty)$ bằng $3$.",
-              "Giá trị nhỏ nhất của hàm số trên $(0; +\\infty)$ bằng $2$.",
-              "Hàm số không có giá trị nhỏ nhất trên $(0; +\\infty)$.",
+              { text: "Hàm số có giá trị nhỏ nhất trên $(0; +\\infty)$ bằng $0$ và không có giá trị lớn nhất.", isCorrect: true },
+              { text: "Hàm số có giá trị lớn nhất trên $(0; +\\infty)$ bằng $0$.", isCorrect: false },
+              { text: "Hàm số đạt giá trị nhỏ nhất bằng $1$ tại $x = 0$.", isCorrect: false },
+              { text: "Hàm số không có giá trị lớn nhất và không có giá trị nhỏ nhất trên $(0; +\\infty)$.", isCorrect: false },
             ],
-            correct: 0,
-            explanation: "Từ BBT, trên $(0; +\\infty)$ hàm số luôn thoả mãn $y \\ge 3$ và đạt bằng $3$ tại $x = 2$, nên $\\min\\limits_{(0;+\\infty)} y = 3$.",
+            explanation: "Từ BBT, trên $(0; +\\infty)$ hàm số luôn thoả mãn $y \\ge 0$ và đạt bằng $0$ tại $x = 1$; còn hai đầu mút tiến tới $+\\infty$ nên không có GTLN.",
           },
           {
             id: "m1_q4",
             level: "Thông hiểu",
-            question: "Giá trị lớn nhất của hàm số $y = \\sqrt{4 - x^2}$ trên tập xác định $[-2; 2]$ là:",
-            options: ["$2$", "$4$", "$0$", "$-2$"],
-            correct: 0,
-            explanation: "Với mọi $x \\in [-2; 2]$, ta có $4 - x^2 \\le 4 \\Rightarrow \\sqrt{4 - x^2} \\le 2$. Dấu bằng xảy ra tại $x = 0$. Vậy GTLN bằng $2$.",
+            question: "Giá trị lớn nhất của hàm số $y = \\sqrt{1 - x^2}$ trên tập xác định $[-1; 1]$ bằng:",
+            options: [
+              { text: "$1$", isCorrect: true },
+              { text: "$0$", isCorrect: false },
+              { text: "$2$", isCorrect: false },
+              { text: "$-1$", isCorrect: false },
+            ],
+            explanation: "Với mọi $x \\in [-1; 1]$, ta có $1 - x^2 \\le 1 \\Rightarrow \\sqrt{1 - x^2} \\le 1$. Dấu bằng xảy ra tại $x = 0$. Vậy GTLN bằng $1$.",
           },
         ],
         tf: [
           {
             id: "m1_q5",
-            level: "Nhận biết",
-            question: "Cho hàm số $y = f(x)$ liên tục trên đoạn $[-2; 2]$ có đồ thị như hình vẽ. Xét tính đúng sai của các khẳng định sau:",
-            svg: SVGS.q1_5,
-            items: [
-              { key: "a", text: "Giá trị lớn nhất của hàm số trên đoạn $[-2; 2]$ là $3$.", correct: true },
-              { key: "b", text: "Giá trị nhỏ nhất của hàm số trên đoạn $[-2; 2]$ là $-1$.", correct: true },
-              { key: "c", text: "Hàm số đạt giá trị lớn nhất trên đoạn $[-2; 2]$ tại $x = 1$.", correct: false },
-              { key: "d", text: "Tổng giá trị lớn nhất và giá trị nhỏ nhất của hàm số trên đoạn $[-2; 2]$ bằng $2$.", correct: true },
-            ],
-            explanation: "Từ đồ thị trên $[-2; 2]$: điểm cao nhất là $(-2; 3)$ nên GTLN bằng $3$ đạt tại $x = -2$ (ý c Sai); điểm thấp nhất là $(-1; -1)$ nên GTNN bằng $-1$. Tổng $3 + (-1) = 2$.",
-          },
-          {
-            id: "m1_q6",
             level: "Thông hiểu",
             question: "Cho hàm số $y = f(x) = -x^2 + 4x + 3$ xác định trên $\\mathbb{R}$. Xét tính đúng sai của các khẳng định sau:",
             items: [
               { key: "a", text: "Đạo hàm của hàm số là $f'(x) = -2x + 4$.", correct: true },
-              { key: "b", text: "Hàm số đồng biến trên khoảng $(-\\infty; 2)$ và nghịch biến trên khoảng $(2; +\\infty)$.", correct: true },
+              { key: "b", text: "Hàm số đồng biến trên khoảng $(2; +\\infty)$.", correct: false },
               { key: "c", text: "Giá trị lớn nhất của hàm số trên $\\mathbb{R}$ bằng $7$.", correct: true },
-              { key: "d", text: "Giá trị nhỏ nhất của hàm số trên $\\mathbb{R}$ bằng $3$.", correct: false },
+              { key: "d", text: "Hàm số đạt giá trị nhỏ nhất trên $\\mathbb{R}$ tại $x = 0$.", correct: false },
             ],
-            explanation: "Ta có $f(x) = -(x - 2)^2 + 7 \\le 7, \\forall x \\in \\mathbb{R}$ nên $\\max\\limits_{\\mathbb{R}} f(x) = 7$. Khi $x \\to \\pm\\infty$ thì $f(x) \\to -\\infty$ nên hàm số không có GTNN trên $\\mathbb{R}$ (ý d Sai).",
+            explanation: "$f'(x) = -2x + 4 < 0$ trên $(2; +\\infty)$ nên nghịch biến (b Sai). $f(x) = -(x-2)^2 + 7 \\le 7$ nên GTLN bằng $7$ và không có GTNN vì $\\lim\\limits_{x \\to \\pm\\infty} f(x) = -\\infty$ (d Sai).",
+          },
+          {
+            id: "m1_q6",
+            level: "Nhận biết",
+            question: "Cho hàm số $y = f(x)$ liên tục trên đoạn $[-1; 3]$ có bảng biến thiên như hình vẽ. Xét tính đúng sai của các khẳng định sau:",
+            svg: SVGS.q1_6,
+            items: [
+              { key: "a", text: "Giá trị lớn nhất của hàm số trên đoạn $[-1; 3]$ là $6$.", correct: true },
+              { key: "b", text: "Giá trị nhỏ nhất của hàm số trên đoạn $[-1; 3]$ là $-2$, đạt tại $x = 1$.", correct: true },
+              { key: "c", text: "Trên đoạn $[-1; 1]$, giá trị nhỏ nhất của hàm số bằng $2$.", correct: false },
+              { key: "d", text: "Tổng $\\max\\limits_{[-1;3]} f(x) + \\min\\limits_{[-1;3]} f(x) = 4$.", correct: true },
+            ],
+            explanation: "Từ BBT: $\\max\\limits_{[-1;3]} f(x) = 6$, $\\min\\limits_{[-1;3]} f(x) = -2$ tại $x = 1$. Trên $[-1; 1]$ GTNN vẫn là $-2$ (c Sai). Tổng $6 + (-2) = 4$.",
           },
         ],
         short: [
           {
             id: "m1_q7",
             level: "Nhận biết",
-            question: "Cho hàm số $y = f(x)$ liên tục trên đoạn $[-1; 4]$ có bảng biến thiên như hình sau. Giá trị nhỏ nhất của hàm số trên đoạn $[-1; 4]$ bằng bao nhiêu?",
-            svg: SVGS.q1_7,
-            answer: "-2",
-            explanation: "Quan sát dòng $y$ của BBT trên đoạn $[-1; 4]$, giá trị thấp nhất của $y$ là $-2$ (đạt tại $x = 3$). Vậy GTNN bằng $-2$.",
+            question: "Tìm giá trị nhỏ nhất của hàm số $y = x^2 - 6x + 11$ trên $\\mathbb{R}$.",
+            answer: "2",
+            explanation: "Ta có $y = (x - 3)^2 + 2 \\ge 2, \\forall x \\in \\mathbb{R}$, dấu bằng xảy ra khi $x = 3$. Vậy GTNN bằng $2$.",
           },
           {
             id: "m1_q8",
-            level: "Nhận biết",
-            question: "Tìm giá trị nhỏ nhất của hàm số $y = x^2 - 6x + 10$ trên $\\mathbb{R}$.",
-            answer: "1",
-            explanation: "Ta có $y = (x - 3)^2 + 1 \\ge 1, \\forall x \\in \\mathbb{R}$, dấu bằng xảy ra khi $x = 3$. Vậy GTNN bằng $1$.",
+            level: "Thông hiểu",
+            question: "Tìm giá trị lớn nhất của hàm số $y = \\sqrt{4x - x^2}$ trên tập xác định $[0; 4]$.",
+            answer: "2",
+            explanation: "Ta có $4x - x^2 = 4 - (x - 2)^2 \\le 4 \\Rightarrow y = \\sqrt{4x - x^2} \\le 2$, đạt tại $x = 2$. Vậy GTLN bằng $2$.",
           },
           {
             id: "m1_q9",
             level: "Thông hiểu",
             question: "Tìm giá trị nhỏ nhất của hàm số $y = x + \\dfrac{4}{x}$ trên khoảng $(0; +\\infty)$.",
             answer: "4",
-            explanation: "Với $x > 0$, theo BĐT Cauchy (hoặc lập BBT với $y' = 1 - \\dfrac{4}{x^2} = 0 \\Leftrightarrow x = 2$): $y = x + \\dfrac{4}{x} \\ge 2\\sqrt{4} = 4$, đạt tại $x = 2$. Vậy GTNN bằng $4$.",
+            explanation: "Với $x > 0$, $y' = 1 - \\dfrac{4}{x^2} = 0 \\Leftrightarrow x = 2$. Lập BBT trên $(0; +\\infty)$ suy ra $\\min y = y(2) = 2 + \\dfrac{4}{2} = 4$.",
           },
           {
             id: "m1_q10",
-            level: "Thông hiểu",
-            question: "Trong các hình chữ nhật có chu vi bằng $24\\text{ cm}$, diện tích lớn nhất có thể đạt được bằng bao nhiêu $\\text{cm}^2$?",
-            answer: "36",
-            explanation: "Nửa chu vi là $12\\text{ cm}$. Gọi một cạnh là $x$ ($0 < x < 12$), cạnh kia là $12 - x$. Diện tích $S(x) = x(12 - x) = -x^2 + 12x = -(x - 6)^2 + 36 \\le 36$. Vậy diện tích lớn nhất là $36\\text{ cm}^2$.",
+            level: "Nhận biết",
+            question: "Dựa vào đồ thị hàm số $y = x^2 - 2x$ trên đoạn $[0; 3]$ (ở Câu 2), tính hiệu $M - m$ với $M = \\max\\limits_{[0;3]} y$ và $m = \\min\\limits_{[0;3]} y$.",
+            answer: "4",
+            explanation: "Từ đồ thị ta có $M = 3$ và $m = -1 \\Rightarrow M - m = 3 - (-1) = 4$.",
           },
         ],
       },
@@ -702,101 +663,160 @@
           {
             id: "m2_q1",
             level: "Nhận biết",
-            question: "Giá trị lớn nhất của hàm số $y = 2x + 3$ trên đoạn $[1; 4]$ là:",
-            options: ["$11$", "$5$", "$9$", "$7$"],
-            correct: 0,
-            explanation: "Hàm số có $y' = 2 > 0$ nên luôn đồng biến trên $[1; 4]$. Do đó $\\max\\limits_{[1;4]} y = y(4) = 2 \\cdot 4 + 3 = 11$.",
+            question: "Để tìm giá trị lớn nhất và giá trị nhỏ nhất của hàm số $y = f(x)$ liên tục trên đoạn $[a; b]$ theo quy tắc 3 bước, sau khi tìm được các điểm $x_1, \\dots, x_n \\in (a; b)$ làm $f'(x) = 0$ hoặc không tồn tại, bước tiếp theo ta cần tính giá trị $f(x)$ tại:",
+            options: [
+              { text: "Các điểm $x_1, \\dots, x_n$ và hai đầu mút $a, b$.", isCorrect: true },
+              { text: "Chỉ tại các điểm $x_1, \\dots, x_n$.", isCorrect: false },
+              { text: "Chỉ tại hai đầu mút $a, b$.", isCorrect: false },
+              { text: "Tất cả các giá trị nguyên thuộc đoạn $[a; b]$.", isCorrect: false },
+            ],
+            explanation: "Theo quy trình 3 bước SGK, Bước 2 cần tính $f(x_1), \\dots, f(x_n)$ cùng với hai đầu mút $f(a), f(b)$ rồi so sánh.",
           },
           {
             id: "m2_q2",
-            level: "Nhận biết",
-            question: "Xét hàm số $y = x^3 - 3x + 2$ trên đoạn $[0; 2]$. Điểm thuộc khoảng $(0; 2)$ mà tại đó $y' = 0$ là:",
-            options: ["$x = 1$", "$x = -1$ và $x = 1$", "$x = 0$ và $x = 1$", "$x = 2$"],
-            correct: 0,
-            explanation: "Ta có $y' = 3x^2 - 3 = 0 \\Leftrightarrow x = -1$ (loại vì $-1 \\notin (0; 2)$) hoặc $x = 1$ (nhận vì $1 \\in (0; 2)$).",
+            level: "Thông hiểu",
+            question: "Giá trị lớn nhất của hàm số $y = x^3 - 3x + 2$ trên đoạn $[0; 2]$ là:",
+            options: [
+              { text: "$4$", isCorrect: true },
+              { text: "$0$", isCorrect: false },
+              { text: "$2$", isCorrect: false },
+              { text: "$6$", isCorrect: false },
+            ],
+            explanation: "$y' = 3x^2 - 3 = 0 \\Rightarrow x = 1 \\in (0; 2)$. Tính giá trị: $y(0) = 2$, $y(1) = 0$, $y(2) = 4$. Vậy GTLN bằng $4$.",
           },
           {
             id: "m2_q3",
             level: "Thông hiểu",
-            question: "Giá trị nhỏ nhất của hàm số $y = x^3 - 3x^2 + 2$ trên đoạn $[-1; 3]$ bằng:",
-            options: ["$-2$", "$2$", "$0$", "$-4$"],
-            correct: 0,
-            explanation: "$y' = 3x^2 - 6x = 0 \\Leftrightarrow x = 0 \\in (-1; 3)$ hoặc $x = 2 \\in (-1; 3)$. Tính giá trị: $y(-1) = -2$, $y(0) = 2$, $y(2) = -2$, $y(3) = 2$. Vậy GTNN bằng $-2$.",
+            question: "Giá trị nhỏ nhất của hàm số $y = x^4 - 4x^2 + 3$ trên đoạn $[0; 3]$ là:",
+            options: [
+              { text: "$-1$", isCorrect: true },
+              { text: "$3$", isCorrect: false },
+              { text: "$0$", isCorrect: false },
+              { text: "$48$", isCorrect: false },
+            ],
+            explanation: "$y' = 4x^3 - 8x = 0 \\Rightarrow x = \\sqrt{2} \\in (0; 3)$. Tính giá trị: $y(0) = 3$, $y(\\sqrt{2}) = -1$, $y(3) = 48$. Vậy GTNN bằng $-1$.",
           },
           {
             id: "m2_q4",
             level: "Thông hiểu",
-            question: "Giá trị lớn nhất của hàm số $y = \\dfrac{x + 2}{x - 1}$ trên đoạn $[2; 4]$ bằng:",
-            options: ["$4$", "$2$", "$3$", "$1$"],
-            correct: 0,
-            explanation: "$y' = \\dfrac{-3}{(x - 1)^2} < 0, \\forall x \\in [2; 4]$ nên hàm số nghịch biến trên $[2; 4]$. Do đó $\\max\\limits_{[2;4]} y = y(2) = \\dfrac{2 + 2}{2 - 1} = 4$.",
+            question: "Giá trị nhỏ nhất của hàm số $y = \\dfrac{x + 2}{x + 1}$ trên đoạn $[0; 3]$ bằng:",
+            options: [
+              { text: "$\\dfrac{5}{4}$", isCorrect: true },
+              { text: "$2$", isCorrect: false },
+              { text: "$\\dfrac{3}{2}$", isCorrect: false },
+              { text: "$1$", isCorrect: false },
+            ],
+            explanation: "$y' = \\dfrac{-1}{(x + 1)^2} < 0, \\forall x \\in [0; 3]$ nên hàm số nghịch biến trên $[0; 3]$. Do đó $\\min\\limits_{[0;3]} y = y(3) = \\dfrac{3 + 2}{3 + 1} = \\dfrac{5}{4}$.",
           },
         ],
         tf: [
           {
             id: "m2_q5",
             level: "Thông hiểu",
-            question: "Xét hàm số $y = f(x) = x^4 - 2x^2 + 3$ trên đoạn $[0; 2]$. Xét tính đúng sai của các khẳng định sau:",
+            question: "Xét hàm số $y = f(x) = x^3 - 3x^2 + 1$ trên đoạn $[-1; 3]$. Xét tính đúng sai của các khẳng định sau:",
             items: [
-              { key: "a", text: "Đạo hàm của hàm số là $f'(x) = 4x^3 - 4x$.", correct: true },
-              { key: "b", text: "Trên khoảng $(0; 2)$, phương trình $f'(x) = 0$ có duy nhất một nghiệm là $x = 1$.", correct: true },
-              { key: "c", text: "Giá trị nhỏ nhất của hàm số trên đoạn $[0; 2]$ bằng $2$.", correct: true },
-              { key: "d", text: "Giá trị lớn nhất của hàm số trên đoạn $[0; 2]$ bằng $10$.", correct: false },
+              { key: "a", text: "Đạo hàm của hàm số là $f'(x) = 3x^2 - 6x$.", correct: true },
+              { key: "b", text: "Trên khoảng $(-1; 3)$, phương trình $f'(x) = 0$ có đúng hai nghiệm là $x = 0$ và $x = 2$.", correct: true },
+              { key: "c", text: "Giá trị lớn nhất của hàm số trên đoạn $[-1; 3]$ bằng $2$.", correct: false },
+              { key: "d", text: "Giá trị nhỏ nhất của hàm số trên đoạn $[-1; 3]$ bằng $-3$.", correct: true },
             ],
-            explanation: "Ta có $f(0) = 3$, $f(1) = 2$, $f(2) = 16 - 8 + 3 = 11$. Vậy GTNN bằng $2$ và GTLN bằng $11$ (ý d nói bằng $10$ là Sai).",
+            explanation: "Ta có $f(-1) = -3$, $f(0) = 1$, $f(2) = -3$, $f(3) = 1$. Vậy GTLN bằng $1$ (c Sai) và GTNN bằng $-3$ (d Đúng).",
           },
           {
             id: "m2_q6",
             level: "Thông hiểu",
-            question: "Xét hàm số $y = f(x) = \\dfrac{2x - 1}{x + 1}$ trên đoạn $[0; 2]$. Xét tính đúng sai của các khẳng định sau:",
+            question: "Từ một tấm bìa carton hình vuông cạnh $60\\text{ cm}$, người ta cắt bỏ bốn hình vuông nhỏ cạnh $x\\text{ (cm)}$ ($0 < x < 30$) ở bốn góc rồi gập lên tạo thành chiếc hộp chữ nhật không nắp có đáy là hình vuông. Xét tính đúng sai của các khẳng định sau:",
             items: [
-              { key: "a", text: "Hàm số liên tục trên đoạn $[0; 2]$.", correct: true },
-              { key: "b", text: "Đạo hàm $f'(x) = \\dfrac{3}{(x + 1)^2} > 0$ với mọi $x \\in [0; 2]$.", correct: true },
-              { key: "c", text: "Giá trị nhỏ nhất của hàm số trên đoạn $[0; 2]$ đạt tại $x = 2$.", correct: false },
-              { key: "d", text: "Giá trị lớn nhất của hàm số trên đoạn $[0; 2]$ bằng $1$.", correct: true },
+              { key: "a", text: "Độ dài cạnh đáy của chiếc hộp là $60 - 2x\\text{ (cm)}$.", correct: true },
+              { key: "b", text: "Thể tích của chiếc hộp được biểu diễn bởi hàm số $V(x) = x(60 - 2x)^2\\text{ (cm}^3\\text{)}$.", correct: true },
+              { key: "c", text: "Phương trình $V'(x) = 0$ có nghiệm thuộc khoảng $(0; 30)$ là $x = 15$.", correct: false },
+              { key: "d", text: "Thể tích lớn nhất có thể của chiếc hộp là $16\\,000\\text{ cm}^3$.", correct: true },
             ],
-            explanation: "Vì $f'(x) > 0$ nên hàm số đồng biến trên $[0; 2]$. Do đó GTNN đạt tại $x = 0$ (ý c Sai) và GTLN là $f(2) = \\dfrac{4 - 1}{2 + 1} = 1$.",
+            explanation: "$V'(x) = 12x^2 - 480x + 3600 = 0 \\Leftrightarrow x = 10$ (nhận) hoặc $x = 30$ (loại), nên c Sai. $V(10) = 10 \\cdot 40^2 = 16\\,000\\text{ cm}^3$.",
           },
         ],
         short: [
           {
             id: "m2_q7",
             level: "Thông hiểu",
-            question: "Tìm giá trị lớn nhất của hàm số $y = 2x^3 - 6x + 3$ trên đoạn $[-1; 2]$.",
-            answer: "7",
-            explanation: "$y' = 6x^2 - 6 = 0 \\Leftrightarrow x = \\pm 1$. Tính giá trị: $y(-1) = 7$, $y(1) = -1$, $y(2) = 7$. Vậy GTLN bằng $7$.",
+            question: "Tìm giá trị lớn nhất của hàm số $y = 2x^3 - 3x^2 + 5x + 2$ trên đoạn $[0; 2]$.",
+            answer: "16",
+            explanation: "$y' = 6x^2 - 6x + 5 > 0, \\forall x \\in \\mathbb{R}$ nên hàm số đồng biến trên $[0; 2]$. Vậy $\\max\\limits_{[0;2]} y = y(2) = 16 - 12 + 10 + 2 = 16$.",
           },
           {
             id: "m2_q8",
             level: "Thông hiểu",
-            question: "Gọi $M$ và $m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số $y = x^3 - 3x + 5$ trên đoạn $[0; 2]$. Tính giá trị của $M + m$.",
-            answer: "10",
-            explanation: "$y' = 3x^2 - 3 = 0 \\Rightarrow x = 1 \\in (0; 2)$. Ta có $y(0) = 5$, $y(1) = 3$, $y(2) = 7 \\Rightarrow M = 7, m = 3$. Vậy $M + m = 10$.",
+            question: "Tìm giá trị nhỏ nhất của hàm số $y = 2x^3 - 6x + 3$ trên đoạn $[-1; 2]$.",
+            answer: "-1",
+            explanation: "$y' = 6x^2 - 6 = 0 \\Leftrightarrow x = \\pm 1$. Ta có $y(-1) = 7$, $y(1) = -1$, $y(2) = 7$. Vậy GTNN bằng $-1$.",
           },
           {
             id: "m2_q9",
             level: "Thông hiểu",
-            question: "Tìm giá trị nhỏ nhất của hàm số $y = x + \\dfrac{9}{x}$ trên đoạn $[1; 4]$.",
-            answer: "6",
-            explanation: "$y' = 1 - \\dfrac{9}{x^2} = 0 \\Rightarrow x = 3 \\in (1; 4)$. Ta có $y(1) = 10$, $y(3) = 6$, $y(4) = 6,25$. Vậy GTNN bằng $6$.",
+            question: "Trong các hình chữ nhật có chu vi bằng $24\\text{ cm}$, diện tích lớn nhất của hình chữ nhật đó bằng bao nhiêu $\\text{cm}^2$?",
+            answer: "36",
+            explanation: "Nửa chu vi là $12\\text{ cm}$. Diện tích $S(x) = x(12 - x) = -(x - 6)^2 + 36 \\le 36$, đạt tại $x = 6$. Vậy diện tích lớn nhất bằng $36\\text{ cm}^2$.",
           },
           {
             id: "m2_q10",
             level: "Thông hiểu",
-            question: "Từ một tấm bìa carton hình vuông cạnh $60\\text{ cm}$, người ta cắt bỏ bốn hình vuông nhỏ bằng nhau cạnh $x\\text{ (cm)}$ ở bốn góc rồi gập lại thành một chiếc hộp không nắp có thể tích $V(x) = x(60 - 2x)^2$. Cần cắt hình vuông cạnh $x$ bằng bao nhiêu $\\text{cm}$ để thể tích chiếc hộp là lớn nhất?",
-            answer: "10",
-            explanation: "Với $0 < x < 30$, ta có $V(x) = 4x^3 - 240x^2 + 3600x$. $V'(x) = 12x^2 - 480x + 3600 = 0 \\Leftrightarrow x = 10$ (nhận) hoặc $x = 30$ (loại). Vậy $x = 10\\text{ cm}$.",
+            question: "Giả sử sự lây lan của một loại virus được mô hình hóa bởi hàm số $N(t) = -t^3 + 12t^2$ với $0 \\le t \\le 12$ ($t$ tính bằng tuần, $N$ tính bằng trăm người). Hỏi tại tuần thứ mấy thì số người bị nhiễm bệnh đạt tối đa?",
+            answer: "8",
+            explanation: "$N'(t) = -3t^2 + 24t = 0 \\Leftrightarrow t = 0$ hoặc $t = 8$. Ta có $N(0) = 0$, $N(8) = 256$, $N(12) = 0$. Vậy số người nhiễm tối đa tại tuần thứ $8$.",
           },
         ],
       },
     ];
 
     // =========================================================
-    // 3. STATE MANAGEMENT
+    // 3. STATE MANAGEMENT & XÁO TRỘN NGẪU NHIÊN ĐÁP ÁN PHẦN I
     // =========================================================
     let activeSectionId = "m1";
     let theoryExpanded = { m1: true, m2: true };
     let sectionStates = {};
+
+    function fisherYatesShuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // Tạo thứ tự xáo trộn ngẫu nhiên cho 4 câu Phần I, đảm bảo phân bố đều A/B/C/D
+    // (không bao giờ tất cả là A, không chữ cái nào lặp quá 2 lần, luôn có đủ B/C/D)
+    function generateBalancedMcqOrder(sec) {
+      for (let attempt = 0; attempt < 50; attempt++) {
+        const orderMap = {};
+        const counts = [0, 0, 0, 0];
+        sec.mcq.forEach((q) => {
+          const perm = fisherYatesShuffle([0, 1, 2, 3]);
+          orderMap[q.id] = perm;
+          const correctPos = perm.findIndex((origIdx) => q.options[origIdx].isCorrect);
+          if (correctPos >= 0) counts[correctPos]++;
+        });
+        const maxCount = Math.max(...counts);
+        const nonACount = counts[1] + counts[2] + counts[3];
+        if (maxCount <= 2 && nonACount >= 2) {
+          return orderMap;
+        }
+      }
+      // Fallback bảo đảm rải đều 4 vị trí A, B, C, D khác nhau
+      const targetPositions = fisherYatesShuffle([0, 1, 2, 3]);
+      const orderMap = {};
+      sec.mcq.forEach((q, idx) => {
+        const correctOrig = q.options.findIndex((o) => o.isCorrect);
+        const wrongOrigs = fisherYatesShuffle([0, 1, 2, 3].filter((i) => i !== correctOrig));
+        const perm = [];
+        let wPtr = 0;
+        for (let pos = 0; pos < 4; pos++) {
+          perm[pos] = pos === targetPositions[idx] ? correctOrig : wrongOrigs[wPtr++];
+        }
+        orderMap[q.id] = perm;
+      });
+      return orderMap;
+    }
 
     function safeGetJSON(key, fallback) {
       try {
@@ -815,9 +835,10 @@
       }
     }
 
-    function createEmptySectionState() {
+    function createEmptySectionState(sec) {
       return {
         mcq: {},
+        mcqOrder: generateBalancedMcqOrder(sec),
         tf: {},
         short: {},
         graded: false,
@@ -829,8 +850,13 @@
     function initStates() {
       const saved = safeGetJSON(STORAGE_KEYS.BAI2_STATE, {});
       SECTIONS.forEach((sec) => {
-        sectionStates[sec.id] = saved[sec.id] || createEmptySectionState();
+        if (saved[sec.id] && saved[sec.id].mcqOrder) {
+          sectionStates[sec.id] = saved[sec.id];
+        } else {
+          sectionStates[sec.id] = createEmptySectionState(sec);
+        }
       });
+      persistStates();
     }
 
     function persistStates() {
@@ -1059,19 +1085,23 @@
         `;
       }
 
-      // Phần I: Trắc nghiệm nhiều phương án lựa chọn (4 câu x 1.0đ = 4.0đ)
+      // Phần I: Trắc nghiệm nhiều phương án lựa chọn (4 câu x 1.0đ = 4.0đ, đã xáo trộn ngẫu nhiên A/B/C/D)
       const mcqHtml = sec.mcq
         .map((q, idx) => {
           const userAns = st.mcq[q.id];
           const letters = ["A", "B", "C", "D"];
-          const optionsHtml = q.options
-            .map((opt, oIdx) => {
-              const isSelected = userAns === oIdx;
+          const perm = (st.mcqOrder && st.mcqOrder[q.id]) || [0, 1, 2, 3];
+          const correctPos = perm.findIndex((origIdx) => q.options[origIdx].isCorrect);
+
+          const optionsHtml = perm
+            .map((origIdx, dispIdx) => {
+              const opt = q.options[origIdx];
+              const isSelected = userAns === dispIdx;
               let cls = "border-slate-200 bg-white text-slate-700";
               if (st.graded) {
-                if (oIdx === q.correct) {
+                if (dispIdx === correctPos) {
                   cls = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold ring-1 ring-emerald-400";
-                } else if (isSelected && oIdx !== q.correct) {
+                } else if (isSelected && dispIdx !== correctPos) {
                   cls = "border-rose-400 bg-rose-50 text-rose-800 ring-1 ring-rose-300";
                 }
               } else if (isSelected) {
@@ -1082,13 +1112,13 @@
                   type="button"
                   data-type="mcq"
                   data-qid="${q.id}"
-                  data-val="${oIdx}"
+                  data-val="${dispIdx}"
                   class="opt-card ${st.graded ? "locked cursor-default" : "cursor-pointer"} text-left w-full px-3.5 py-3 rounded-xl border ${cls} flex items-start gap-2.5 text-sm"
                 >
                   <span class="w-6 h-6 rounded-full shrink-0 flex items-center justify-center text-xs font-bold ${
                     isSelected ? "bg-royal text-white" : "bg-slate-100 text-slate-600"
-                  }">${letters[oIdx]}</span>
-                  <span class="pt-0.5 leading-snug">${opt}</span>
+                  }">${letters[dispIdx]}</span>
+                  <span class="pt-0.5 leading-snug">${opt.text}</span>
                 </button>
               `;
             })
@@ -1096,8 +1126,8 @@
 
           const expHtml = st.graded
             ? `<div class="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700">
-                 <span class="font-bold ${userAns === q.correct ? "text-emerald-700" : "text-rose-600"}">
-                   ${userAns === q.correct ? "✓ Chính xác (+1.0đ)" : `✗ Chưa đúng (Đáp án: ${letters[q.correct]})`}
+                 <span class="font-bold ${userAns === correctPos ? "text-emerald-700" : "text-rose-600"}">
+                   ${userAns === correctPos ? `✓ Chính xác (+1.0đ) — Đáp án đúng: ${letters[correctPos]}` : `✗ Chưa đúng — Đáp án đúng: ${letters[correctPos]}`}
                  </span> — <strong>Lời giải chi tiết:</strong> ${q.explanation}
                </div>`
             : "";
@@ -1402,10 +1432,10 @@
     }
 
     // =========================================================
-    // 10. RETRY SECTION (LÀM LẠI RIÊNG TỪNG MỤC)
+    // 10. RETRY SECTION (LÀM LẠI RIÊNG TỪNG MỤC + XÁO TRỘN LẠI A/B/C/D)
     // =========================================================
     function handleRetrySection(sec) {
-      sectionStates[sec.id] = createEmptySectionState();
+      sectionStates[sec.id] = createEmptySectionState(sec);
       persistStates();
       updateOverallSummary();
       renderTabs();
@@ -1415,7 +1445,7 @@
       if (quizTop) {
         quizTop.scrollIntoView({ behavior: "smooth", block: "start" });
       }
-      showToast(`Đã làm mới ${sec.tabTitle}. Em hãy làm lại để đạt điểm cao hơn nhé!`);
+      showToast(`Đã làm mới và xáo trộn lại đáp án ${sec.tabTitle}. Em hãy làm lại nhé!`);
     }
 
     // =========================================================
@@ -1473,9 +1503,11 @@
       let p3Score = 0;
       let p3Right = 0;
 
-      // Phần I: 4 câu x 1.0đ = 4.0đ
+      // Phần I: 4 câu x 1.0đ = 4.0đ (so sánh theo vị trí đúng sau khi xáo trộn)
       sec.mcq.forEach((q) => {
-        if (st.mcq[q.id] === q.correct) {
+        const perm = (st.mcqOrder && st.mcqOrder[q.id]) || [0, 1, 2, 3];
+        const correctPos = perm.findIndex((origIdx) => q.options[origIdx].isCorrect);
+        if (st.mcq[q.id] === correctPos) {
           p1Score += 1.0;
           p1Right++;
         }
