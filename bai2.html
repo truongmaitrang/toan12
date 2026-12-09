@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 2. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số | Toán 12 KNTT</title>
+
+  <!-- Google Fonts: Be Vietnam Pro & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: '#0f2557',
+            royal: '#1d4ed8',
+            pagebg: '#f4f6fa',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- KaTeX CDN for crisp math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    body {
+      background-color: #f4f6fa;
+      color: #1e293b;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .opt-card {
+      transition: all 0.16s ease;
+    }
+    .opt-card:hover:not(.locked) {
+      border-color: #93c5fd;
+      background-color: #eff6ff;
+    }
+
+    .katex {
+      font-size: 1.03em;
+    }
+
+    .svg-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.35); }
+      50% { box-shadow: 0 0 0 5px rgba(239, 68, 68, 0.12); }
+    }
+    .input-highlight {
+      border-color: #ef4444 !important;
+      animation: pulseRing 1.2s ease-in-out 2;
+    }
+  </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col">
+
+  <!-- =========================================================
+       1. TOP HEADER BANNER
+       ========================================================= -->
+  <header class="w-full bg-gradient-to-r from-[#0f2557] to-[#1d4ed8] text-white shadow-md">
+    <div class="max-w-[1120px] mx-auto px-4 sm:px-6 py-4 sm:py-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3.5">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <a
+              href="index.html"
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 border border-white/20 text-xs font-semibold text-white transition no-underline"
+            >
+              <span>← Trang chủ</span>
+            </a>
+            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.06em] text-blue-200/95">
+              TRƯỜNG TRUNG CẤP KỸ THUẬT VÂN PHONG
+            </span>
+          </div>
+          <h1 class="text-[20px] sm:text-[25px] md:text-[27px] font-extrabold tracking-tight leading-snug text-white">
+            Bài 2. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số
+          </h1>
+          <p class="text-xs sm:text-sm text-blue-100/90 mt-0.5">
+            Toán 12 – Kết nối tri thức với cuộc sống • Chương I
+          </p>
+        </div>
+
+        <!-- Overall Progress Badge -->
+        <div class="flex items-center gap-3 self-start md:self-center">
+          <div class="px-4 py-2 rounded-xl bg-white/15 border border-white/25 backdrop-blur-sm text-right">
+            <p class="text-[11px] text-blue-100 font-medium">Tiến độ hoàn thành</p>
+            <p class="text-base sm:text-lg font-extrabold text-white leading-tight">
+              <span id="headerProgressCount">0/2 mục</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN CONTENT
+       ========================================================= -->
+  <main class="flex-1 w-full max-w-[1120px] mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5">
+
+    <!-- =======================================================
+         2. STUDENT INFORMATION BAR
+         ======================================================= -->
+    <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 sm:p-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 text-royal flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-sm sm:text-[15px] font-bold text-slate-800">Thông tin học sinh</h2>
+              <span
+                id="savedBadge"
+                class="hidden items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                </svg>
+                Đã tự động lưu
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Tự động đồng bộ với Trang chủ và gửi điểm vào sheet riêng <strong>Bài 2</strong> trên Google Sheet.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
+          <input
+            id="studentName"
+            type="text"
+            placeholder="Họ và tên học sinh..."
+            class="w-full sm:w-64 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-royal transition"
+          />
+          <input
+            id="studentClass"
+            type="text"
+            placeholder="Lớp (VD: 12A1...)"
+            class="w-full sm:w-44 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-sm font-medium uppercase text-slate-800 placeholder-slate-400 placeholder:normal-case focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-royal transition"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         3. SECTION NAVIGATION TABS + AVERAGE SCORE BADGE (STICKY)
+         ======================================================= -->
+    <nav class="sticky top-2 z-30 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200 shadow-sm p-2.5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+        <div id="sectionTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <!-- Rendered by JS -->
+        </div>
+        <div class="shrink-0 flex items-center justify-end">
+          <div class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-50 border border-blue-200 text-navy text-xs sm:text-sm font-bold">
+            <span>Điểm TB Bài 2:</span>
+            <span id="navAvgScore" class="text-royal font-extrabold">--</span>
+            <span class="text-slate-500 font-semibold">/ 10</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- =======================================================
+         4. ACTIVE SUBSECTION CONTAINER (THEORY + 10 QUESTIONS)
+         ======================================================= -->
+    <div id="sectionContent" class="space-y-5">
+      <!-- Rendered dynamically by JS -->
+    </div>
+
+    <!-- =======================================================
+         5. OVERALL LESSON SUMMARY & GOOGLE SHEET SYNC STATUS
+         ======================================================= -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h3 class="text-sm sm:text-base font-bold text-slate-800 flex flex-wrap items-center gap-2">
+            <span>Tổng kết Bài 2 &amp; Đồng bộ Google Sheet</span>
+            <span id="sheetStatusPill" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              ● Sẵn sàng gửi điểm
+            </span>
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1" id="syncSummaryText">
+            Hoàn thành từng mục để hệ thống tự động tính điểm trung bình và lưu vào Trang chủ.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            id="syncSheetBtn"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-sm font-semibold shadow-sm transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
+            </svg>
+            <span>Gửi lại điểm tổng hợp</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full border-t border-slate-200/80 bg-white/70 mt-6">
+    <div class="max-w-[1120px] mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>© 2026 Trường Trung cấp Kỹ thuật Vân Phong • Toán 12 Kết nối tri thức</span>
+      <span>Bài 2: Giá trị lớn nhất và giá trị nhỏ nhất của hàm số (20 câu luyện tập)</span>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL: NHẮC NHẬP THÔNG TIN HỌC SINH (KHÔNG DÙNG alert)
+       ========================================================= -->
+  <div id="infoModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[2px]">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md p-6">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+          </svg>
+        </div>
+        <div class="flex-1">
+          <h3 id="infoModalTitle" class="font-bold text-slate-800 text-base">Chưa nhập Họ tên hoặc Lớp</h3>
+          <div id="infoModalBody" class="text-sm text-slate-600 mt-1.5 space-y-2"></div>
+        </div>
+      </div>
+      <div class="mt-5 flex justify-end">
+        <button
+          id="closeInfoModalBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-royal hover:bg-blue-700 text-white text-sm font-semibold transition cursor-pointer"
+        >
+          Nhập thông tin ngay
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-lg"></div>
+
+  <!-- =========================================================
+       JAVASCRIPT: DATA, SVGs, GRADING, RETRY & GOOGLE SHEET SYNC
+       ========================================================= -->
+  <script>
+    // =========================================================
+    // 0. CẤU HÌNH GOOGLE APPS SCRIPT NHẬN ĐIỂM
+    // =========================================================
+    const DEFAULT_APPS_SCRIPT_URL =
+      "https://script.google.com/macros/s/AKfycbxaPbm3T1Oo_lBM0-lbz_ess_wTcw6jXq2-sbiIOiGxSKzYg7s--xu485bi7j5f1GIwPA/exec";
+
+    const LESSON_ID = "bai2";
+    const LESSON_TITLE = "Bài 2. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số";
+
+    const STORAGE_KEYS = {
+      STUDENT: "toan12_student_info",
+      PROGRESS: "toan12_progress",
+      SCORES: "toan12_scores",
+      HISTORY: "toan12_history",
+      TEACHER: "toan12_teacher_config",
+      BAI2_STATE: "toan12_bai2_state",
+    };
+
+    // =========================================================
+    // 1. HÌNH VẼ & BẢNG BIẾN THIÊN SVG CHUẨN SGK TOÁN 12 (TRANG 15-19)
+    // =========================================================
+    const SVGS = {
+      // Lý thuyết Mục 1: (1) Đồ thị y = x^2 - 2x trên [0;3] và (2) BBT y = x - 2 + 1/x trên (0;+∞)
+      theory1: `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 my-3">
+          <div class="bg-white border border-slate-200 rounded-xl p-3 text-center">
+            <svg viewBox="0 0 250 175" class="w-full max-w-[250px] mx-auto">
+              <defs>
+                <marker id="ar-t1a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+                </marker>
+              </defs>
+              <line x1="25" y1="120" x2="230" y2="120" stroke="#1e293b" stroke-width="1.5" marker-end="url(#ar-t1a)"/>
+              <line x1="55" y1="162" x2="55" y2="12" stroke="#1e293b" stroke-width="1.5" marker-end="url(#ar-t1a)"/>
+              <text x="223" y="135" font-size="12" font-style="italic">x</text>
+              <text x="41" y="19" font-size="12" font-style="italic">y</text>
+              <text x="41" y="134" font-size="11">O</text>
+              <!-- Grid/dashed lines for (1;-1) at (100,145) and (3;3) at (190,45) -->
+              <line x1="100" y1="120" x2="100" y2="145" stroke="#94a3b8" stroke-dasharray="3,3"/>
+              <line x1="55" y1="145" x2="100" y2="145" stroke="#94a3b8" stroke-dasharray="3,3"/>
+              <line x1="190" y1="120" x2="190" y2="45" stroke="#94a3b8" stroke-dasharray="3,3"/>
+              <line x1="55" y1="45" x2="190" y2="45" stroke="#94a3b8" stroke-dasharray="3,3"/>
+              <text x="97" y="113" font-size="11" font-weight="600">1</text>
+              <text x="142" y="134" font-size="11" font-weight="600">2</text>
+              <text x="187" y="134" font-size="11" font-weight="600">3</text>
+              <text x="37" y="149" font-size="11" font-weight="600">-1</text>
+              <text x="41" y="49" font-size="11" font-weight="600">3</text>
+              <!-- Parabola y = x^2 - 2x on [0;3] -->
+              <path d="M 55 120 Q 100 170 145 120 T 190 45" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+              <circle cx="55" cy="120" r="3" fill="#2563eb"/>
+              <circle cx="100" cy="145" r="4" fill="#16a34a"/>
+              <circle cx="190" cy="45" r="4" fill="#dc2626"/>
+              <text x="128" y="36" font-size="11" font-weight="700" fill="#dc2626">M = 3 tại x = 3</text>
+              <text x="108" y="154" font-size="11" font-weight="700" fill="#16a34a">m = -1 tại x = 1</text>
+            </svg>
+            <p class="text-xs font-semibold text-slate-600 mt-1">Đồ thị $y = x^2 - 2x$ trên đoạn $[0; 3]$</p>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-xl p-3 flex flex-col justify-center">
+            <svg viewBox="0 0 340 132" class="w-full max-w-[340px] mx-auto">
+              <defs>
+                <marker id="ar-t1b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+                </marker>
+              </defs>
+              <rect x="1" y="1" width="338" height="130" fill="none" stroke="#cbd5e1"/>
+              <line x1="56" y1="1" x2="56" y2="131" stroke="#334155" stroke-width="1.2"/>
+              <line x1="1" y1="32" x2="339" y2="32" stroke="#334155" stroke-width="1.2"/>
+              <line x1="1" y1="62" x2="339" y2="62" stroke="#334155" stroke-width="1.2"/>
+              <text x="28" y="21" text-anchor="middle" font-size="13" font-style="italic" font-weight="600">x</text>
+              <text x="28" y="51" text-anchor="middle" font-size="13" font-style="italic" font-weight="600">y'</text>
+              <text x="28" y="102" text-anchor="middle" font-size="13" font-style="italic" font-weight="600">y</text>
+              <text x="80" y="21" text-anchor="middle" font-size="13">0</text>
+              <text x="198" y="21" text-anchor="middle" font-size="13" font-weight="700">1</text>
+              <text x="315" y="21" text-anchor="middle" font-size="13">+∞</text>
+              <text x="139" y="51" text-anchor="middle" font-size="16" font-weight="700" fill="#dc2626">−</text>
+              <text x="198" y="51" text-anchor="middle" font-size="13" font-weight="600">0</text>
+              <text x="256" y="51" text-anchor="middle" font-size="15" font-weight="700" fill="#2563eb">+</text>
+              <text x="80" y="80" text-anchor="middle" font-size="13">+∞</text>
+              <text x="198" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#16a34a">0</text>
+              <text x="315" y="80" text-anchor="middle" font-size="13">+∞</text>
+              <line x1="95" y1="82" x2="184" y2="114" stroke="#1e293b" stroke-width="1.4" marker-end="url(#ar-t1b)"/>
+              <line x1="212" y1="114" x2="298" y2="82" stroke="#1e293b" stroke-width="1.4" marker-end="url(#ar-t1b)"/>
+            </svg>
+            <p class="text-xs font-semibold text-center text-slate-600 mt-1.5">BBT $y = x - 2 + \\dfrac{1}{x}$ trên $(0;+\\infty)$: $\\min y = 0$, không có $\\max$</p>
+          </div>
+        </div>
+      `,
+
+      // Mục 1 - Câu 2: Đồ thị trên [-1; 3]: (-1;1) -> (0;4) -> (2;-2) -> (3;2)
+      q1_2: `
+        <svg viewBox="0 0 260 185" class="w-full max-w-[260px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs><marker id="m1_2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/></marker></defs>
+          <line x1="20" y1="115" x2="245" y2="115" stroke="#1e293b" stroke-width="1.5" marker-end="url(#m1_2)"/>
+          <line x1="90" y1="175" x2="90" y2="12" stroke="#1e293b" stroke-width="1.5" marker-end="url(#m1_2)"/>
+          <text x="238" y="130" font-size="12" font-style="italic">x</text>
+          <text x="98" y="20" font-size="12" font-style="italic">y</text>
+          <text x="77" y="129" font-size="11">O</text>
+          <!-- Scale: x: 40px/unit (O=90), y: 20px/unit (O=115) -->
+          <!-- (-1;1)=(50,95), (0;4)=(90,35), (2;-2)=(170,155), (3;2)=(210,75) -->
+          <line x1="50" y1="95" x2="50" y2="115" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <line x1="50" y1="95" x2="90" y2="95" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <line x1="170" y1="115" x2="170" y2="155" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <line x1="90" y1="155" x2="170" y2="155" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <line x1="210" y1="75" x2="210" y2="115" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <line x1="90" y1="75" x2="210" y2="75" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <text x="42" y="130" font-size="11" font-weight="600">-1</text>
+          <text x="167" y="108" font-size="11" font-weight="600">2</text>
+          <text x="207" y="130" font-size="11" font-weight="600">3</text>
+          <text x="76" y="39" font-size="11" font-weight="600">4</text>
+          <text x="76" y="79" font-size="11" font-weight="600">2</text>
+          <text x="96" y="99" font-size="11" font-weight="600">1</text>
+          <text x="72" y="159" font-size="11" font-weight="600">-2</text>
+          <path d="M 50 95 C 65 55, 78 35, 90 35 C 122 35, 142 155, 170 155 C 186 155, 198 110, 210 75" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+          <circle cx="50" cy="95" r="3.5" fill="#2563eb"/>
+          <circle cx="90" cy="35" r="4" fill="#dc2626"/>
+          <circle cx="170" cy="155" r="4" fill="#16a34a"/>
+          <circle cx="210" cy="75" r="3.5" fill="#2563eb"/>
+        </svg>
+      `,
+
+      // Mục 1 - Câu 3: BBT trên (0; +∞), x=2 là điểm cực tiểu, y=3
+      q1_3: `
+        <svg viewBox="0 0 360 132" class="w-full max-w-[360px] bg-white rounded-xl border border-slate-200">
+          <defs><marker id="m1_3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/></marker></defs>
+          <rect x="1" y="1" width="358" height="130" fill="none" stroke="#cbd5e1"/>
+          <line x1="60" y1="1" x2="60" y2="131" stroke="#334155" stroke-width="1.2"/>
+          <line x1="1" y1="32" x2="359" y2="32" stroke="#334155" stroke-width="1.2"/>
+          <line x1="1" y1="62" x2="359" y2="62" stroke="#334155" stroke-width="1.2"/>
+          <text x="30" y="21" text-anchor="middle" font-size="13" font-style="italic" font-weight="600">x</text>
+          <text x="30" y="51" text-anchor="middle" font-size="13" font-style="italic" font-weight="600">y'</text>
+          <text x="30" y="102" text-anchor="middle" font-size="13" font-style="italic" font-weight="600">y</text>
+          <text x="85" y="21" text-anchor="middle" font-size="13">0</text>
+          <text x="210" y="21" text-anchor="middle" font-size="13" font-weight="700">2</text>
+          <text x="335" y="21" text-anchor="middle" font-size="13">+∞</text>
+          <text x="148" y="51" text-anchor="middle" font-size="16" font-weight="700" fill="#dc2626">−</text>
+          <text x="210" y="51" text-anchor="middle" font-size="13" font-weight="600">0</text>
+          <text x="272" y="51" text-anchor="middle" font-size="15" font-weight="700" fill="#2563eb">+</text>
+          <text x="85" y="80" text-anchor="middle" font-size="13">+∞</text>
+          <text x="210" y="122" text-anchor="middle" font-size="13" font-weight="700">3</text>
+          <text x="335" y="80" text-anchor="middle" font-size="13">+∞</text>
+          <line x1="100" y1="82" x2="196" y2="114" stroke="#1e293b" stroke-width="1.4" marker-end="url(#m1_3)"/>
+          <line x1="224" y1="114" x2="318" y2="82" stroke="#1e293b" stroke-width="1.4" marker-end="url(#m1_3)"/>
+        </svg>
+      `,
+
+      // Mục 1 - Câu 5: Đồ thị trên [-2; 2]: (-2;3) -> (-1;-1) -> (1;2) -> (2;0)
+      q1_5: `
+        <svg viewBox="0 0 260 175" class="w-full max-w-[260px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs><marker id="m1_5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/></marker></defs>
+          <line x1="20" y1="120" x2="245" y2="120" stroke="#1e293b" stroke-width="1.5" marker-end="url(#m1_5)"/>
+          <line x1="130" y1="165" x2="130" y2="12" stroke="#1e293b" stroke-width="1.5" marker-end="url(#m1_5)"/>
+          <text x="238" y="135" font-size="12" font-style="italic">x</text>
+          <text x="138" y="20" font-size="12" font-style="italic">y</text>
+          <text x="117" y="134" font-size="11">O</text>
+          <!-- Scale: x: 40px/unit (O=130), y: 25px/unit (O=120) -->
+          <!-- (-2;3)=(50,45), (-1;-1)=(90,145), (1;2)=(170,70), (2;0)=(210,120) -->
+          <line x1="50" y1="45" x2="50" y2="120" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <line x1="50" y1="45" x2="130" y2="45" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <line x1="90" y1="120" x2="90" y2="145" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <line x1="90" y1="145" x2="130" y2="145" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <line x1="170" y1="70" x2="170" y2="120" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <line x1="130" y1="70" x2="170" y2="70" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <text x="42" y="135" font-size="11" font-weight="600">-2</text>
+          <text x="82" y="113" font-size="11" font-weight="600">-1</text>
+          <text x="167" y="135" font-size="11" font-weight="600">1</text>
+          <text x="207" y="135" font-size="11" font-weight="600">2</text>
+          <text x="136" y="49" font-size="11" font-weight="600">3</text>
+          <text x="116" y="74" font-size="11" font-weight="600">2</text>
+          <text x="136" y="149" font-size="11" font-weight="600">-1</text>
+          <path d="M 50 45 C 65 95, 76 145, 90 145 C 118 145, 144 70, 170 70 C 186 70, 198 95, 210 120" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+          <circle cx="50" cy="45" r="4" fill="#dc2626"/>
+          <circle cx="90" cy="145" r="4" fill="#16a34a"/>
+          <circle cx="170" cy="70" r="3.5" fill="#2563eb"/>
+          <circle cx="210" cy="120" r="3.5" fill="#2563eb"/>
+        </svg>
+      `,
+
+      // Mục 1 - Câu 7: BBT trên [-1; 4]: x: -1, 1, 3, 4 | y': +, 0, -, 0, + | y: 0 -> 5 -> -2 -> 1
+      q1_7: `
+        <svg viewBox="0 0 440 140" class="w-full max-w-[440px] bg-white rounded-xl border border-slate-200">
+          <defs><marker id="m1_7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/></marker></defs>
+          <rect x="1" y="1" width="438" height="138" fill="none" stroke="#cbd5e1"/>
+          <line x1="60" y1="1" x2="60" y2="139" stroke="#334155" stroke-width="1.2"/>
+          <line x1="1" y1="34" x2="439" y2="34" stroke="#334155" stroke-width="1.2"/>
+          <line x1="1" y1="66" x2="439" y2="66" stroke="#334155" stroke-width="1.2"/>
+          <text x="30" y="22" text-anchor="middle" font-size="13" font-style="italic" font-weight="600">x</text>
+          <text x="30" y="54" text-anchor="middle" font-size="13" font-style="italic" font-weight="600">y'</text>
+          <text x="30" y="106" text-anchor="middle" font-size="13" font-style="italic" font-weight="600">y</text>
+          <text x="84" y="22" text-anchor="middle" font-size="13" font-weight="700">−1</text>
+          <text x="195" y="22" text-anchor="middle" font-size="13" font-weight="700">1</text>
+          <text x="315" y="22" text-anchor="middle" font-size="13" font-weight="700">3</text>
+          <text x="414" y="22" text-anchor="middle" font-size="13" font-weight="700">4</text>
+          <text x="140" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="#2563eb">+</text>
+          <text x="195" y="54" text-anchor="middle" font-size="13" font-weight="600">0</text>
+          <text x="255" y="54" text-anchor="middle" font-size="16" font-weight="700" fill="#dc2626">−</text>
+          <text x="315" y="54" text-anchor="middle" font-size="13" font-weight="600">0</text>
+          <text x="365" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="#2563eb">+</text>
+          <text x="84" y="116" text-anchor="middle" font-size="13" font-weight="700">0</text>
+          <text x="195" y="84" text-anchor="middle" font-size="13" font-weight="700">5</text>
+          <text x="315" y="130" text-anchor="middle" font-size="13" font-weight="700">−2</text>
+          <text x="414" y="96" text-anchor="middle" font-size="13" font-weight="700">1</text>
+          <line x1="98" y1="112" x2="182" y2="85" stroke="#1e293b" stroke-width="1.4" marker-end="url(#m1_7)"/>
+          <line x1="208" y1="86" x2="300" y2="122" stroke="#1e293b" stroke-width="1.4" marker-end="url(#m1_7)"/>
+          <line x1="330" y1="122" x2="400" y2="96" stroke="#1e293b" stroke-width="1.4" marker-end="url(#m1_7)"/>
+        </svg>
+      `,
+
+      // Lý thuyết Mục 2: (1) Đồ thị y = x^3 - 2x^2 + 1 trên [-1;2] & (2) Tấm bìa 60cm cắt 4 góc x (Hình 1.14 SGK)
+      theory2: `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 my-3">
+          <div class="bg-white border border-slate-200 rounded-xl p-3 text-center">
+            <svg viewBox="0 0 250 175" class="w-full max-w-[250px] mx-auto">
+              <defs><marker id="ar-t2a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/></marker></defs>
+              <line x1="20" y1="95" x2="235" y2="95" stroke="#1e293b" stroke-width="1.5" marker-end="url(#ar-t2a)"/>
+              <line x1="115" y1="162" x2="115" y2="12" stroke="#1e293b" stroke-width="1.5" marker-end="url(#ar-t2a)"/>
+              <text x="228" y="110" font-size="12" font-style="italic">x</text>
+              <text x="123" y="20" font-size="12" font-style="italic">y</text>
+              <text x="102" y="109" font-size="11">O</text>
+              <line x1="70" y1="95" x2="70" y2="142" stroke="#94a3b8" stroke-dasharray="3,3"/>
+              <line x1="70" y1="142" x2="115" y2="142" stroke="#94a3b8" stroke-dasharray="3,3"/>
+              <line x1="205" y1="70" x2="205" y2="95" stroke="#94a3b8" stroke-dasharray="3,3"/>
+              <line x1="115" y1="70" x2="205" y2="70" stroke="#94a3b8" stroke-dasharray="3,3"/>
+              <text x="62" y="88" font-size="11" font-weight="600">-1</text>
+              <text x="157" y="88" font-size="11" font-weight="600">1</text>
+              <text x="202" y="110" font-size="11" font-weight="600">2</text>
+              <text x="102" y="66" font-size="11" font-weight="600">1</text>
+              <text x="122" y="146" font-size="11" font-weight="600">-2</text>
+              <path d="M 70 142 C 88 90, 100 70, 115 70 C 138 70, 156 102, 175 102 C 188 102, 196 86, 205 70" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+              <circle cx="70" cy="142" r="4" fill="#16a34a"/>
+              <circle cx="115" cy="70" r="4" fill="#dc2626"/>
+              <circle cx="205" cy="70" r="4" fill="#dc2626"/>
+              <text x="130" y="56" font-size="10.5" font-weight="700" fill="#dc2626">max = 1</text>
+              <text x="30" y="156" font-size="10.5" font-weight="700" fill="#16a34a">min = -2</text>
+            </svg>
+            <p class="text-xs font-semibold text-slate-600 mt-1">Hình 1.16: $y = x^3 - 2x^2 + 1$ trên $[-1; 2]$</p>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-xl p-3 text-center">
+            <svg viewBox="0 0 220 175" class="w-full max-w-[210px] mx-auto">
+              <rect x="42" y="22" width="136" height="136" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+              <rect x="70" y="50" width="80" height="80" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="4,3"/>
+              <rect x="42" y="22" width="28" height="28" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+              <rect x="150" y="22" width="28" height="28" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+              <rect x="42" y="130" width="28" height="28" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+              <rect x="150" y="130" width="28" height="28" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+              <text x="110" y="15" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">60 cm</text>
+              <text x="56" y="40" text-anchor="middle" font-size="11" font-style="italic" font-weight="700" fill="#dc2626">x</text>
+              <text x="164" y="40" text-anchor="middle" font-size="11" font-style="italic" font-weight="700" fill="#dc2626">x</text>
+              <text x="110" y="94" text-anchor="middle" font-size="11" font-weight="600" fill="#1e3a8a">60 − 2x</text>
+            </svg>
+            <p class="text-xs font-semibold text-slate-600 mt-1">Hình 1.14: Cắt 4 góc hình vuông cạnh $x$ từ bìa $60\\text{ cm}$</p>
+          </div>
+        </div>
+      `,
+    };
+
+    // =========================================================
+    // 2. DỮ LIỆU 2 MỤC CỦA BÀI 2 (LÝ THUYẾT + 20 CÂU TRẮC NGHIỆM)
+    // =========================================================
+    const SECTIONS = [
+      // -------------------------------------------------------
+      // MỤC 1: ĐỊNH NGHĨA GTLN VÀ GTNN CỦA HÀM SỐ
+      // -------------------------------------------------------
+      {
+        id: "m1",
+        tabTitle: "Mục 1. Định nghĩa GTLN & GTNN",
+        sheetMuc: "Mục 1. Định nghĩa",
+        fullTitle: "1. Định nghĩa giá trị lớn nhất và giá trị nhỏ nhất của hàm số",
+        theoryHtml: `
+          <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+            <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/80">
+              <p class="font-bold text-navy mb-1.5">1. Định nghĩa (Cho hàm số $y = f(x)$ xác định trên tập $D$):</p>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li>
+                  Số $M$ được gọi là <strong>giá trị lớn nhất (GTLN)</strong> của hàm số $y = f(x)$ trên $D$ nếu $f(x) \\le M$ với mọi $x \\in D$ và tồn tại $x_0 \\in D$ sao cho $f(x_0) = M$.
+                  <br/>Kí hiệu: $M = \\max\\limits_{x \\in D} f(x)$ hoặc $M = \\max\\limits_D f(x)$.
+                </li>
+                <li>
+                  Số $m$ được gọi là <strong>giá trị nhỏ nhất (GTNN)</strong> của hàm số $y = f(x)$ trên $D$ nếu $f(x) \\ge m$ với mọi $x \\in D$ và tồn tại $x_0 \\in D$ sao cho $f(x_0) = m$.
+                  <br/>Kí hiệu: $m = \\min\\limits_{x \\in D} f(x)$ hoặc $m = \\min\\limits_D f(x)$.
+                </li>
+              </ul>
+            </div>
+            ${SVGS.theory1}
+            <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80">
+              <p class="font-bold text-emerald-800 mb-1">2. Quy ước &amp; Phương pháp chung:</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li>Khi nói tìm GTLN, GTNN của $f(x)$ mà <strong>không nêu rõ tập $D$</strong> thì ta hiểu là xét trên <strong>tập xác định</strong> của hàm số đó.</li>
+                <li>Để tìm GTLN, GTNN trên tập $D$, ta thường quan sát <strong>đồ thị</strong> hoặc <strong>lập bảng biến thiên</strong> của hàm số trên tập $D$ rồi kết luận.</li>
+              </ul>
+            </div>
+          </div>
+        `,
+        mcq: [
+          {
+            id: "m1_q1",
+            level: "Nhận biết",
+            question: "Cho hàm số $y = f(x)$ xác định trên tập $D$. Số $M$ được gọi là giá trị lớn nhất của hàm số $y = f(x)$ trên tập $D$ nếu:",
+            options: [
+              "$f(x) \\le M$ với mọi $x \\in D$ và tồn tại $x_0 \\in D$ sao cho $f(x_0) = M$.",
+              "$f(x) \\ge M$ với mọi $x \\in D$ và tồn tại $x_0 \\in D$ sao cho $f(x_0) = M$.",
+              "$f(x) < M$ với mọi $x \\in D$.",
+              "$f(x) \\le M$ với mọi $x \\in D$.",
+            ],
+            correct: 0,
+            explanation: "Theo định nghĩa SGK, $M = \\max\\limits_D f(x)$ khi $f(x) \\le M, \\forall x \\in D$ và phải tồn tại ít nhất một điểm $x_0 \\in D$ để $f(x_0) = M$.",
+          },
+          {
+            id: "m1_q2",
+            level: "Nhận biết",
+            question: "Cho hàm số $y = f(x)$ liên tục trên đoạn $[-1; 3]$ có đồ thị như hình vẽ dưới đây. Giá trị lớn nhất của hàm số đã cho trên đoạn $[-1; 3]$ bằng:",
+            svg: SVGS.q1_2,
+            options: ["$4$", "$2$", "$3$", "$-2$"],
+            correct: 0,
+            explanation: "Quan sát đồ thị trên đoạn $[-1; 3]$, điểm cao nhất của đồ thị là $(0; 4)$, nên giá trị lớn nhất của hàm số bằng $4$.",
+          },
+          {
+            id: "m1_q3",
+            level: "Nhận biết",
+            question: "Cho hàm số $y = f(x)$ có bảng biến thiên trên khoảng $(0; +\\infty)$ như hình sau. Khẳng định nào sau đây đúng?",
+            svg: SVGS.q1_3,
+            options: [
+              "Giá trị nhỏ nhất của hàm số trên $(0; +\\infty)$ bằng $3$.",
+              "Giá trị lớn nhất của hàm số trên $(0; +\\infty)$ bằng $3$.",
+              "Giá trị nhỏ nhất của hàm số trên $(0; +\\infty)$ bằng $2$.",
+              "Hàm số không có giá trị nhỏ nhất trên $(0; +\\infty)$.",
+            ],
+            correct: 0,
+            explanation: "Từ BBT, trên $(0; +\\infty)$ hàm số luôn thoả mãn $y \\ge 3$ và đạt bằng $3$ tại $x = 2$, nên $\\min\\limits_{(0;+\\infty)} y = 3$.",
+          },
+          {
+            id: "m1_q4",
+            level: "Thông hiểu",
+            question: "Giá trị lớn nhất của hàm số $y = \\sqrt{4 - x^2}$ trên tập xác định $[-2; 2]$ là:",
+            options: ["$2$", "$4$", "$0$", "$-2$"],
+            correct: 0,
+            explanation: "Với mọi $x \\in [-2; 2]$, ta có $4 - x^2 \\le 4 \\Rightarrow \\sqrt{4 - x^2} \\le 2$. Dấu bằng xảy ra tại $x = 0$. Vậy GTLN bằng $2$.",
+          },
+        ],
+        tf: [
+          {
+            id: "m1_q5",
+            level: "Nhận biết",
+            question: "Cho hàm số $y = f(x)$ liên tục trên đoạn $[-2; 2]$ có đồ thị như hình vẽ. Xét tính đúng sai của các khẳng định sau:",
+            svg: SVGS.q1_5,
+            items: [
+              { key: "a", text: "Giá trị lớn nhất của hàm số trên đoạn $[-2; 2]$ là $3$.", correct: true },
+              { key: "b", text: "Giá trị nhỏ nhất của hàm số trên đoạn $[-2; 2]$ là $-1$.", correct: true },
+              { key: "c", text: "Hàm số đạt giá trị lớn nhất trên đoạn $[-2; 2]$ tại $x = 1$.", correct: false },
+              { key: "d", text: "Tổng giá trị lớn nhất và giá trị nhỏ nhất của hàm số trên đoạn $[-2; 2]$ bằng $2$.", correct: true },
+            ],
+            explanation: "Từ đồ thị trên $[-2; 2]$: điểm cao nhất là $(-2; 3)$ nên GTLN bằng $3$ đạt tại $x = -2$ (ý c Sai); điểm thấp nhất là $(-1; -1)$ nên GTNN bằng $-1$. Tổng $3 + (-1) = 2$.",
+          },
+          {
+            id: "m1_q6",
+            level: "Thông hiểu",
+            question: "Cho hàm số $y = f(x) = -x^2 + 4x + 3$ xác định trên $\\mathbb{R}$. Xét tính đúng sai của các khẳng định sau:",
+            items: [
+              { key: "a", text: "Đạo hàm của hàm số là $f'(x) = -2x + 4$.", correct: true },
+              { key: "b", text: "Hàm số đồng biến trên khoảng $(-\\infty; 2)$ và nghịch biến trên khoảng $(2; +\\infty)$.", correct: true },
+              { key: "c", text: "Giá trị lớn nhất của hàm số trên $\\mathbb{R}$ bằng $7$.", correct: true },
+              { key: "d", text: "Giá trị nhỏ nhất của hàm số trên $\\mathbb{R}$ bằng $3$.", correct: false },
+            ],
+            explanation: "Ta có $f(x) = -(x - 2)^2 + 7 \\le 7, \\forall x \\in \\mathbb{R}$ nên $\\max\\limits_{\\mathbb{R}} f(x) = 7$. Khi $x \\to \\pm\\infty$ thì $f(x) \\to -\\infty$ nên hàm số không có GTNN trên $\\mathbb{R}$ (ý d Sai).",
+          },
+        ],
+        short: [
+          {
+            id: "m1_q7",
+            level: "Nhận biết",
+            question: "Cho hàm số $y = f(x)$ liên tục trên đoạn $[-1; 4]$ có bảng biến thiên như hình sau. Giá trị nhỏ nhất của hàm số trên đoạn $[-1; 4]$ bằng bao nhiêu?",
+            svg: SVGS.q1_7,
+            answer: "-2",
+            explanation: "Quan sát dòng $y$ của BBT trên đoạn $[-1; 4]$, giá trị thấp nhất của $y$ là $-2$ (đạt tại $x = 3$). Vậy GTNN bằng $-2$.",
+          },
+          {
+            id: "m1_q8",
+            level: "Nhận biết",
+            question: "Tìm giá trị nhỏ nhất của hàm số $y = x^2 - 6x + 10$ trên $\\mathbb{R}$.",
+            answer: "1",
+            explanation: "Ta có $y = (x - 3)^2 + 1 \\ge 1, \\forall x \\in \\mathbb{R}$, dấu bằng xảy ra khi $x = 3$. Vậy GTNN bằng $1$.",
+          },
+          {
+            id: "m1_q9",
+            level: "Thông hiểu",
+            question: "Tìm giá trị nhỏ nhất của hàm số $y = x + \\dfrac{4}{x}$ trên khoảng $(0; +\\infty)$.",
+            answer: "4",
+            explanation: "Với $x > 0$, theo BĐT Cauchy (hoặc lập BBT với $y' = 1 - \\dfrac{4}{x^2} = 0 \\Leftrightarrow x = 2$): $y = x + \\dfrac{4}{x} \\ge 2\\sqrt{4} = 4$, đạt tại $x = 2$. Vậy GTNN bằng $4$.",
+          },
+          {
+            id: "m1_q10",
+            level: "Thông hiểu",
+            question: "Trong các hình chữ nhật có chu vi bằng $24\\text{ cm}$, diện tích lớn nhất có thể đạt được bằng bao nhiêu $\\text{cm}^2$?",
+            answer: "36",
+            explanation: "Nửa chu vi là $12\\text{ cm}$. Gọi một cạnh là $x$ ($0 < x < 12$), cạnh kia là $12 - x$. Diện tích $S(x) = x(12 - x) = -x^2 + 12x = -(x - 6)^2 + 36 \\le 36$. Vậy diện tích lớn nhất là $36\\text{ cm}^2$.",
+          },
+        ],
+      },
+
+      // -------------------------------------------------------
+      // MỤC 2: CÁCH TÌM GTLN VÀ GTNN CỦA HÀM SỐ TRÊN MỘT ĐOẠN
+      // -------------------------------------------------------
+      {
+        id: "m2",
+        tabTitle: "Mục 2. Tìm GTLN & GTNN trên đoạn",
+        sheetMuc: "Mục 2. Tìm GTLN & GTNN trên đoạn",
+        fullTitle: "2. Cách tìm giá trị lớn nhất và giá trị nhỏ nhất của hàm số trên một đoạn",
+        theoryHtml: `
+          <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+            <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/80">
+              <p class="font-bold text-navy mb-1.5">Quy trình 3 bước tìm GTLN, GTNN của hàm số $y = f(x)$ liên tục trên đoạn $[a; b]$:</p>
+              <ol class="list-decimal pl-5 space-y-1.5">
+                <li><strong>Bước 1:</strong> Tính đạo hàm $f'(x)$ và tìm các điểm $x_1, x_2, \\dots, x_n \\in (a; b)$ mà tại đó $f'(x) = 0$ hoặc $f'(x)$ không tồn tại <em>(loại ngay các nghiệm nằm ngoài khoảng $(a; b)$)</em>.</li>
+                <li><strong>Bước 2:</strong> Tính các giá trị $f(x_1), f(x_2), \\dots, f(x_n)$ và giá trị tại hai đầu mút $f(a), f(b)$.</li>
+                <li><strong>Bước 3:</strong> So sánh các giá trị vừa tính: số lớn nhất là $M = \\max\\limits_{[a;b]} f(x)$, số nhỏ nhất là $m = \\min\\limits_{[a;b]} f(x)$.</li>
+              </ol>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200">
+              <p class="font-bold text-amber-800 mb-1">💡 Mẹo làm nhanh:</p>
+              <p>Nếu hàm số <strong>luôn đồng biến</strong> (hoặc <strong>luôn nghịch biến</strong>) trên đoạn $[a; b]$ thì GTLN và GTNN chắc chắn đạt tại <strong>hai đầu mút</strong> $x = a$ và $x = b$.</p>
+            </div>
+            ${SVGS.theory2}
+          </div>
+        `,
+        mcq: [
+          {
+            id: "m2_q1",
+            level: "Nhận biết",
+            question: "Giá trị lớn nhất của hàm số $y = 2x + 3$ trên đoạn $[1; 4]$ là:",
+            options: ["$11$", "$5$", "$9$", "$7$"],
+            correct: 0,
+            explanation: "Hàm số có $y' = 2 > 0$ nên luôn đồng biến trên $[1; 4]$. Do đó $\\max\\limits_{[1;4]} y = y(4) = 2 \\cdot 4 + 3 = 11$.",
+          },
+          {
+            id: "m2_q2",
+            level: "Nhận biết",
+            question: "Xét hàm số $y = x^3 - 3x + 2$ trên đoạn $[0; 2]$. Điểm thuộc khoảng $(0; 2)$ mà tại đó $y' = 0$ là:",
+            options: ["$x = 1$", "$x = -1$ và $x = 1$", "$x = 0$ và $x = 1$", "$x = 2$"],
+            correct: 0,
+            explanation: "Ta có $y' = 3x^2 - 3 = 0 \\Leftrightarrow x = -1$ (loại vì $-1 \\notin (0; 2)$) hoặc $x = 1$ (nhận vì $1 \\in (0; 2)$).",
+          },
+          {
+            id: "m2_q3",
+            level: "Thông hiểu",
+            question: "Giá trị nhỏ nhất của hàm số $y = x^3 - 3x^2 + 2$ trên đoạn $[-1; 3]$ bằng:",
+            options: ["$-2$", "$2$", "$0$", "$-4$"],
+            correct: 0,
+            explanation: "$y' = 3x^2 - 6x = 0 \\Leftrightarrow x = 0 \\in (-1; 3)$ hoặc $x = 2 \\in (-1; 3)$. Tính giá trị: $y(-1) = -2$, $y(0) = 2$, $y(2) = -2$, $y(3) = 2$. Vậy GTNN bằng $-2$.",
+          },
+          {
+            id: "m2_q4",
+            level: "Thông hiểu",
+            question: "Giá trị lớn nhất của hàm số $y = \\dfrac{x + 2}{x - 1}$ trên đoạn $[2; 4]$ bằng:",
+            options: ["$4$", "$2$", "$3$", "$1$"],
+            correct: 0,
+            explanation: "$y' = \\dfrac{-3}{(x - 1)^2} < 0, \\forall x \\in [2; 4]$ nên hàm số nghịch biến trên $[2; 4]$. Do đó $\\max\\limits_{[2;4]} y = y(2) = \\dfrac{2 + 2}{2 - 1} = 4$.",
+          },
+        ],
+        tf: [
+          {
+            id: "m2_q5",
+            level: "Thông hiểu",
+            question: "Xét hàm số $y = f(x) = x^4 - 2x^2 + 3$ trên đoạn $[0; 2]$. Xét tính đúng sai của các khẳng định sau:",
+            items: [
+              { key: "a", text: "Đạo hàm của hàm số là $f'(x) = 4x^3 - 4x$.", correct: true },
+              { key: "b", text: "Trên khoảng $(0; 2)$, phương trình $f'(x) = 0$ có duy nhất một nghiệm là $x = 1$.", correct: true },
+              { key: "c", text: "Giá trị nhỏ nhất của hàm số trên đoạn $[0; 2]$ bằng $2$.", correct: true },
+              { key: "d", text: "Giá trị lớn nhất của hàm số trên đoạn $[0; 2]$ bằng $10$.", correct: false },
+            ],
+            explanation: "Ta có $f(0) = 3$, $f(1) = 2$, $f(2) = 16 - 8 + 3 = 11$. Vậy GTNN bằng $2$ và GTLN bằng $11$ (ý d nói bằng $10$ là Sai).",
+          },
+          {
+            id: "m2_q6",
+            level: "Thông hiểu",
+            question: "Xét hàm số $y = f(x) = \\dfrac{2x - 1}{x + 1}$ trên đoạn $[0; 2]$. Xét tính đúng sai của các khẳng định sau:",
+            items: [
+              { key: "a", text: "Hàm số liên tục trên đoạn $[0; 2]$.", correct: true },
+              { key: "b", text: "Đạo hàm $f'(x) = \\dfrac{3}{(x + 1)^2} > 0$ với mọi $x \\in [0; 2]$.", correct: true },
+              { key: "c", text: "Giá trị nhỏ nhất của hàm số trên đoạn $[0; 2]$ đạt tại $x = 2$.", correct: false },
+              { key: "d", text: "Giá trị lớn nhất của hàm số trên đoạn $[0; 2]$ bằng $1$.", correct: true },
+            ],
+            explanation: "Vì $f'(x) > 0$ nên hàm số đồng biến trên $[0; 2]$. Do đó GTNN đạt tại $x = 0$ (ý c Sai) và GTLN là $f(2) = \\dfrac{4 - 1}{2 + 1} = 1$.",
+          },
+        ],
+        short: [
+          {
+            id: "m2_q7",
+            level: "Thông hiểu",
+            question: "Tìm giá trị lớn nhất của hàm số $y = 2x^3 - 6x + 3$ trên đoạn $[-1; 2]$.",
+            answer: "7",
+            explanation: "$y' = 6x^2 - 6 = 0 \\Leftrightarrow x = \\pm 1$. Tính giá trị: $y(-1) = 7$, $y(1) = -1$, $y(2) = 7$. Vậy GTLN bằng $7$.",
+          },
+          {
+            id: "m2_q8",
+            level: "Thông hiểu",
+            question: "Gọi $M$ và $m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số $y = x^3 - 3x + 5$ trên đoạn $[0; 2]$. Tính giá trị của $M + m$.",
+            answer: "10",
+            explanation: "$y' = 3x^2 - 3 = 0 \\Rightarrow x = 1 \\in (0; 2)$. Ta có $y(0) = 5$, $y(1) = 3$, $y(2) = 7 \\Rightarrow M = 7, m = 3$. Vậy $M + m = 10$.",
+          },
+          {
+            id: "m2_q9",
+            level: "Thông hiểu",
+            question: "Tìm giá trị nhỏ nhất của hàm số $y = x + \\dfrac{9}{x}$ trên đoạn $[1; 4]$.",
+            answer: "6",
+            explanation: "$y' = 1 - \\dfrac{9}{x^2} = 0 \\Rightarrow x = 3 \\in (1; 4)$. Ta có $y(1) = 10$, $y(3) = 6$, $y(4) = 6,25$. Vậy GTNN bằng $6$.",
+          },
+          {
+            id: "m2_q10",
+            level: "Thông hiểu",
+            question: "Từ một tấm bìa carton hình vuông cạnh $60\\text{ cm}$, người ta cắt bỏ bốn hình vuông nhỏ bằng nhau cạnh $x\\text{ (cm)}$ ở bốn góc rồi gập lại thành một chiếc hộp không nắp có thể tích $V(x) = x(60 - 2x)^2$. Cần cắt hình vuông cạnh $x$ bằng bao nhiêu $\\text{cm}$ để thể tích chiếc hộp là lớn nhất?",
+            answer: "10",
+            explanation: "Với $0 < x < 30$, ta có $V(x) = 4x^3 - 240x^2 + 3600x$. $V'(x) = 12x^2 - 480x + 3600 = 0 \\Leftrightarrow x = 10$ (nhận) hoặc $x = 30$ (loại). Vậy $x = 10\\text{ cm}$.",
+          },
+        ],
+      },
+    ];
+
+    // =========================================================
+    // 3. STATE MANAGEMENT
+    // =========================================================
+    let activeSectionId = "m1";
+    let theoryExpanded = { m1: true, m2: true };
+    let sectionStates = {};
+
+    function safeGetJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSetJSON(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {
+        console.error("Lỗi lưu localStorage:", e);
+      }
+    }
+
+    function createEmptySectionState() {
+      return {
+        mcq: {},
+        tf: {},
+        short: {},
+        graded: false,
+        score: null,
+        syncStatus: "",
+      };
+    }
+
+    function initStates() {
+      const saved = safeGetJSON(STORAGE_KEYS.BAI2_STATE, {});
+      SECTIONS.forEach((sec) => {
+        sectionStates[sec.id] = saved[sec.id] || createEmptySectionState();
+      });
+    }
+
+    function persistStates() {
+      safeSetJSON(STORAGE_KEYS.BAI2_STATE, sectionStates);
+    }
+
+    // =========================================================
+    // 4. STUDENT INFO SYNC (ĐỒNG BỘ VỚI index.html)
+    // =========================================================
+    const studentNameInput = document.getElementById("studentName");
+    const studentClassInput = document.getElementById("studentClass");
+    const savedBadge = document.getElementById("savedBadge");
+
+    function loadStudentInfo() {
+      const info = safeGetJSON(STORAGE_KEYS.STUDENT, {});
+      studentNameInput.value = info.name || info.hoTen || "";
+      studentClassInput.value = info.className || info.lop || "";
+      updateSavedBadge();
+    }
+
+    function saveStudentInfo() {
+      const name = studentNameInput.value.trim();
+      const className = studentClassInput.value.trim().toUpperCase();
+      safeSetJSON(STORAGE_KEYS.STUDENT, {
+        name,
+        className,
+        hoTen: name,
+        lop: className,
+      });
+      updateSavedBadge();
+    }
+
+    function updateSavedBadge() {
+      const ok = studentNameInput.value.trim().length > 0 && studentClassInput.value.trim().length > 0;
+      savedBadge.classList.toggle("hidden", !ok);
+      savedBadge.classList.toggle("inline-flex", ok);
+    }
+
+    studentNameInput.addEventListener("input", saveStudentInfo);
+    studentClassInput.addEventListener("input", () => {
+      studentClassInput.value = studentClassInput.value.toUpperCase();
+      saveStudentInfo();
+    });
+
+    // =========================================================
+    // 5. TOAST & MODAL HELPERS (KHÔNG DÙNG alert / confirm)
+    // =========================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    const infoModal = document.getElementById("infoModal");
+    const infoModalTitle = document.getElementById("infoModalTitle");
+    const infoModalBody = document.getElementById("infoModalBody");
+    const closeInfoModalBtn = document.getElementById("closeInfoModalBtn");
+
+    function closeInfoModalAndFocus() {
+      infoModal.classList.add("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      const target = !studentNameInput.value.trim() ? studentNameInput : studentClassInput;
+      target.focus();
+      studentNameInput.classList.add("input-highlight");
+      studentClassInput.classList.add("input-highlight");
+      setTimeout(() => {
+        studentNameInput.classList.remove("input-highlight");
+        studentClassInput.classList.remove("input-highlight");
+      }, 2400);
+    }
+
+    closeInfoModalBtn.addEventListener("click", closeInfoModalAndFocus);
+    infoModal.addEventListener("click", (e) => {
+      if (e.target === infoModal) closeInfoModalAndFocus();
+    });
+
+    function showMissingInfoModal() {
+      infoModalTitle.textContent = "Chưa nhập Họ tên hoặc Lớp";
+      infoModalBody.innerHTML =
+        "<p>Em hãy nhập đầy đủ <strong>Họ và tên</strong> và <strong>Lớp</strong> ở phía trên trước khi nộp bài để hệ thống lưu điểm chính xác vào bảng điểm của giáo viên nhé!</p>";
+      infoModal.classList.remove("hidden");
+    }
+
+    // =========================================================
+    // 6. KATEX RENDERER
+    // =========================================================
+    function renderMath(container) {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(container || document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false },
+          ],
+          throwOnError: false,
+        });
+      }
+    }
+
+    // =========================================================
+    // 7. OVERALL SUMMARY & SYNC TO index.html
+    // =========================================================
+    function updateOverallSummary() {
+      const gradedScores = SECTIONS
+        .map((s) => sectionStates[s.id].score)
+        .filter((v) => v !== null && v !== undefined);
+
+      const countEl = document.getElementById("headerProgressCount");
+      const navAvgEl = document.getElementById("navAvgScore");
+      const syncText = document.getElementById("syncSummaryText");
+
+      countEl.textContent = `${gradedScores.length}/2 mục`;
+
+      const progress = safeGetJSON(STORAGE_KEYS.PROGRESS, {});
+      const scores = safeGetJSON(STORAGE_KEYS.SCORES, {});
+
+      if (gradedScores.length > 0) {
+        const avg = gradedScores.reduce((a, b) => a + b, 0) / gradedScores.length;
+        const avgRounded = Number(avg.toFixed(1));
+        navAvgEl.textContent = avgRounded.toFixed(1);
+        syncText.textContent = `Em đã hoàn thành ${gradedScores.length}/2 mục với điểm trung bình ${avgRounded.toFixed(1)}/10đ. Kết quả đã được đồng bộ lên Trang chủ.`;
+
+        progress[LESSON_ID] = avgRounded;
+        scores[LESSON_ID] = avgRounded;
+      } else {
+        navAvgEl.textContent = "--";
+        syncText.textContent = "Hoàn thành từng mục để hệ thống tự động tính điểm trung bình và lưu vào Trang chủ.";
+
+        delete progress[LESSON_ID];
+        delete scores[LESSON_ID];
+      }
+
+      safeSetJSON(STORAGE_KEYS.PROGRESS, progress);
+      safeSetJSON(STORAGE_KEYS.SCORES, scores);
+    }
+
+    // =========================================================
+    // 8. RENDER TABS
+    // =========================================================
+    function renderTabs() {
+      const container = document.getElementById("sectionTabs");
+      container.innerHTML = SECTIONS.map((sec) => {
+        const st = sectionStates[sec.id];
+        const isActive = sec.id === activeSectionId;
+        const badge = st.graded
+          ? `<span class="ml-1.5 px-2 py-0.5 rounded-full text-[11px] font-bold ${isActive ? "bg-white/20 text-white" : "bg-emerald-50 text-emerald-700 border border-emerald-200"}">${st.score.toFixed(1)} đ</span>`
+          : `<span class="ml-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium ${isActive ? "bg-white/15 text-blue-100" : "bg-slate-100 text-slate-500"}">Chưa làm</span>`;
+
+        return `
+          <button
+            type="button"
+            data-sec="${sec.id}"
+            class="shrink-0 inline-flex items-center px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer ${
+              isActive
+                ? "bg-royal text-white shadow-sm"
+                : "bg-slate-50 text-slate-700 hover:bg-blue-50 hover:text-royal"
+            }"
+          >
+            <span>${sec.tabTitle}</span>
+            ${badge}
+          </button>
+        `;
+      }).join("");
+
+      container.querySelectorAll("button[data-sec]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeSectionId = btn.getAttribute("data-sec");
+          renderTabs();
+          renderActiveSection();
+          window.scrollTo({ top: 180, behavior: "smooth" });
+        });
+      });
+    }
+
+    // =========================================================
+    // 9. RENDER ACTIVE SECTION (THEORY + 10 QUESTIONS + RETRY)
+    // =========================================================
+    function renderActiveSection() {
+      const sec = SECTIONS.find((s) => s.id === activeSectionId);
+      const st = sectionStates[sec.id];
+      const isExpanded = theoryExpanded[sec.id];
+      const secIdx = SECTIONS.findIndex((s) => s.id === activeSectionId);
+      const nextSec = SECTIONS[secIdx + 1] || null;
+
+      // Result Banner (với nút 🔄 Làm lại mục này nổi bật ngay trên khung kết quả)
+      let resultBannerHtml = "";
+      if (st.graded) {
+        const isHigh = st.score >= 8.0;
+        const isPass = st.score >= 5.0;
+        const bannerStyle = isHigh
+          ? "bg-emerald-50 border-emerald-300 text-emerald-900"
+          : isPass
+          ? "bg-blue-50 border-blue-300 text-blue-900"
+          : "bg-amber-50 border-amber-300 text-amber-900";
+        const msg = isHigh
+          ? "🎉 Xuất sắc! Em nắm rất vững kiến thức mục này!"
+          : isPass
+          ? "👍 Khá tốt! Em hãy xem lời giải chi tiết và có thể làm lại để đạt điểm tối đa nhé."
+          : "💪 Cố gắng lên nhé! Em hãy đọc kỹ lời giải chi tiết bên dưới rồi bấm Làm lại mục này.";
+
+        const syncLine = st.syncStatus || "✓ Đã lưu điểm vào trình duyệt và gửi lên Google Sheet.";
+
+        resultBannerHtml = `
+          <div id="resultBanner" class="rounded-2xl border-2 p-4 sm:p-5 ${bannerStyle} flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider opacity-80">Kết quả ${sec.tabTitle}</p>
+              <p class="text-base sm:text-lg font-extrabold mt-0.5">${msg}</p>
+              <p id="bannerSyncStatus" class="text-xs mt-1 font-medium opacity-90">${syncLine}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
+              <div class="px-5 py-2.5 rounded-xl bg-white/85 border border-current/15 text-center">
+                <span class="text-2xl sm:text-3xl font-extrabold">${st.score.toFixed(2).replace(/\.00$/, ".0")}</span>
+                <span class="text-sm font-bold opacity-75"> / 10đ</span>
+              </div>
+              <button
+                id="bannerRetryBtn"
+                type="button"
+                class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white text-sm font-bold shadow-sm transition cursor-pointer"
+              >
+                🔄 Làm lại mục này
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // Phần I: Trắc nghiệm nhiều phương án lựa chọn (4 câu x 1.0đ = 4.0đ)
+      const mcqHtml = sec.mcq
+        .map((q, idx) => {
+          const userAns = st.mcq[q.id];
+          const letters = ["A", "B", "C", "D"];
+          const optionsHtml = q.options
+            .map((opt, oIdx) => {
+              const isSelected = userAns === oIdx;
+              let cls = "border-slate-200 bg-white text-slate-700";
+              if (st.graded) {
+                if (oIdx === q.correct) {
+                  cls = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold ring-1 ring-emerald-400";
+                } else if (isSelected && oIdx !== q.correct) {
+                  cls = "border-rose-400 bg-rose-50 text-rose-800 ring-1 ring-rose-300";
+                }
+              } else if (isSelected) {
+                cls = "border-royal bg-blue-50 text-navy font-semibold ring-1 ring-blue-400";
+              }
+              return `
+                <button
+                  type="button"
+                  data-type="mcq"
+                  data-qid="${q.id}"
+                  data-val="${oIdx}"
+                  class="opt-card ${st.graded ? "locked cursor-default" : "cursor-pointer"} text-left w-full px-3.5 py-3 rounded-xl border ${cls} flex items-start gap-2.5 text-sm"
+                >
+                  <span class="w-6 h-6 rounded-full shrink-0 flex items-center justify-center text-xs font-bold ${
+                    isSelected ? "bg-royal text-white" : "bg-slate-100 text-slate-600"
+                  }">${letters[oIdx]}</span>
+                  <span class="pt-0.5 leading-snug">${opt}</span>
+                </button>
+              `;
+            })
+            .join("");
+
+          const expHtml = st.graded
+            ? `<div class="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700">
+                 <span class="font-bold ${userAns === q.correct ? "text-emerald-700" : "text-rose-600"}">
+                   ${userAns === q.correct ? "✓ Chính xác (+1.0đ)" : `✗ Chưa đúng (Đáp án: ${letters[q.correct]})`}
+                 </span> — <strong>Lời giải chi tiết:</strong> ${q.explanation}
+               </div>`
+            : "";
+
+          return `
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-bold text-royal bg-blue-50 px-2.5 py-0.5 rounded-full">Câu ${idx + 1}</span>
+                <span class="text-[11px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">${q.level}</span>
+              </div>
+              <p class="text-sm sm:text-[15px] font-semibold text-slate-800 leading-relaxed mb-3">${q.question}</p>
+              ${q.svg ? `<div class="svg-box my-3">${q.svg}</div>` : ""}
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${optionsHtml}</div>
+              ${expHtml}
+            </div>
+          `;
+        })
+        .join("");
+
+      // Phần II: Trắc nghiệm Đúng / Sai (2 câu x 1.0đ = 2.0đ; thang BGD: 0.1 - 0.25 - 0.5 - 1.0)
+      const tfHtml = sec.tf
+        .map((q, idx) => {
+          const userMap = st.tf[q.id] || {};
+          let rightSubCount = 0;
+          const rowsHtml = q.items
+            .map((item) => {
+              const val = userMap[item.key];
+              if (st.graded && val === item.correct) rightSubCount++;
+
+              const trueCls =
+                val === true
+                  ? st.graded
+                    ? item.correct === true
+                      ? "bg-emerald-600 text-white border-emerald-600"
+                      : "bg-rose-600 text-white border-rose-600"
+                    : "bg-royal text-white border-royal"
+                  : "bg-white text-slate-600 border-slate-300 hover:border-blue-400";
+
+              const falseCls =
+                val === false
+                  ? st.graded
+                    ? item.correct === false
+                      ? "bg-emerald-600 text-white border-emerald-600"
+                      : "bg-rose-600 text-white border-rose-600"
+                    : "bg-royal text-white border-royal"
+                  : "bg-white text-slate-600 border-slate-300 hover:border-blue-400";
+
+              const statusIcon = st.graded
+                ? val === item.correct
+                  ? `<span class="text-emerald-600 font-bold text-xs ml-1">✓</span>`
+                  : `<span class="text-rose-600 font-bold text-xs ml-1">✗ (${item.correct ? "Đúng" : "Sai"})</span>`
+                : "";
+
+              return `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 rounded-xl bg-slate-50/70 border border-slate-200/80">
+                  <div class="text-sm text-slate-800 leading-snug">
+                    <span class="font-bold text-navy mr-1">${item.key})</span>
+                    <span>${item.text}</span>
+                    ${statusIcon}
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      data-type="tf"
+                      data-qid="${q.id}"
+                      data-key="${item.key}"
+                      data-val="true"
+                      class="px-3.5 py-1.5 rounded-lg border text-xs font-bold transition ${st.graded ? "cursor-default" : "cursor-pointer"} ${trueCls}"
+                    >Đúng</button>
+                    <button
+                      type="button"
+                      data-type="tf"
+                      data-qid="${q.id}"
+                      data-key="${item.key}"
+                      data-val="false"
+                      class="px-3.5 py-1.5 rounded-lg border text-xs font-bold transition ${st.graded ? "cursor-default" : "cursor-pointer"} ${falseCls}"
+                    >Sai</button>
+                  </div>
+                </div>
+              `;
+            })
+            .join("");
+
+          const tfPointsMap = [0, 0.1, 0.25, 0.5, 1.0];
+          const earned = tfPointsMap[rightSubCount] || 0;
+          const expHtml = st.graded
+            ? `<div class="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700">
+                 <span class="font-bold ${rightSubCount === 4 ? "text-emerald-700" : "text-blue-700"}">
+                   Đúng ${rightSubCount}/4 ý (+${earned}đ)
+                 </span> — <strong>Lời giải chi tiết:</strong> ${q.explanation}
+               </div>`
+            : "";
+
+          return `
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full">Câu ${idx + 5}</span>
+                <span class="text-[11px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">${q.level}</span>
+              </div>
+              <p class="text-sm sm:text-[15px] font-semibold text-slate-800 leading-relaxed mb-3">${q.question}</p>
+              ${q.svg ? `<div class="svg-box my-3">${q.svg}</div>` : ""}
+              <div class="space-y-2">${rowsHtml}</div>
+              ${expHtml}
+            </div>
+          `;
+        })
+        .join("");
+
+      // Phần III: Trắc nghiệm trả lời ngắn (4 câu x 1.0đ = 4.0đ, tối đa 4 ký tự số)
+      const shortHtml = sec.short
+        .map((q, idx) => {
+          const val = st.short[q.id] || "";
+          const isCorrect = st.graded && normalizeAnswer(val) === normalizeAnswer(q.answer);
+          const inputCls = st.graded
+            ? isCorrect
+              ? "border-emerald-500 bg-emerald-50 text-emerald-900 font-bold"
+              : "border-rose-400 bg-rose-50 text-rose-800 font-bold"
+            : "border-slate-300 bg-white text-slate-800 focus:border-royal focus:ring-2 focus:ring-blue-500/25";
+
+          const expHtml = st.graded
+            ? `<div class="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700">
+                 <span class="font-bold ${isCorrect ? "text-emerald-700" : "text-rose-600"}">
+                   ${isCorrect ? "✓ Chính xác (+1.0đ)" : `✗ Chưa đúng (Đáp án: ${q.answer})`}
+                 </span> — <strong>Lời giải chi tiết:</strong> ${q.explanation}
+               </div>`
+            : "";
+
+          return `
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full">Câu ${idx + 7}</span>
+                <span class="text-[11px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">${q.level}</span>
+              </div>
+              <p class="text-sm sm:text-[15px] font-semibold text-slate-800 leading-relaxed mb-3">${q.question}</p>
+              ${q.svg ? `<div class="svg-box my-3">${q.svg}</div>` : ""}
+              <div class="flex flex-wrap items-center gap-2.5">
+                <label class="text-xs font-semibold text-slate-600">Đáp số:</label>
+                <input
+                  type="text"
+                  maxlength="4"
+                  inputmode="decimal"
+                  data-type="short"
+                  data-qid="${q.id}"
+                  value="${val}"
+                  ${st.graded ? "disabled" : ""}
+                  placeholder="VD: 10"
+                  class="w-32 px-3.5 py-2 rounded-xl border text-center text-base font-bold tracking-wider focus:outline-none transition ${inputCls}"
+                />
+                <span class="text-[11px] text-slate-400">(Tối đa 4 ký tự số)</span>
+              </div>
+              ${expHtml}
+            </div>
+          `;
+        })
+        .join("");
+
+      const container = document.getElementById("sectionContent");
+      container.innerHTML = `
+        ${resultBannerHtml}
+
+        <!-- PHẦN A: TÓM TẮT LÝ THUYẾT -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <button
+            id="toggleTheoryBtn"
+            type="button"
+            class="w-full px-5 py-4 bg-slate-50/80 hover:bg-slate-100/80 flex items-center justify-between gap-3 text-left transition cursor-pointer"
+          >
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-royal text-white text-xs font-extrabold flex items-center justify-center">A</span>
+              <div>
+                <h2 class="text-sm sm:text-base font-bold text-navy">${sec.fullTitle} — Tóm tắt lý thuyết</h2>
+                <p class="text-xs text-slate-500">Nắm vững kiến thức trọng tâm trước khi làm 10 câu luyện tập</p>
+              </div>
+            </div>
+            <span class="text-slate-500 font-bold text-sm shrink-0">${isExpanded ? "Thu gọn ▲" : "Mở rộng ▼"}</span>
+          </button>
+          <div id="theoryBody" class="${isExpanded ? "block" : "hidden"} px-5 py-4 border-t border-slate-200">
+            ${sec.theoryHtml}
+          </div>
+        </section>
+
+        <!-- PHẦN B: BÀI TẬP LUYỆN TẬP -->
+        <section id="quizSectionTop" class="space-y-5">
+          <!-- Phần I -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+              <h3 class="text-sm sm:text-base font-extrabold text-navy">Phần I. Trắc nghiệm nhiều phương án lựa chọn (4 câu)</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-royal border border-blue-200">1.0 điểm / câu • Tổng 4.0đ</span>
+            </div>
+            ${mcqHtml}
+          </div>
+
+          <!-- Phần II -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+              <h3 class="text-sm sm:text-base font-extrabold text-indigo-900">Phần II. Trắc nghiệm Đúng / Sai (2 câu)</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">1 ý: 0.1đ • 2 ý: 0.25đ • 3 ý: 0.5đ • 4 ý: 1.0đ</span>
+            </div>
+            ${tfHtml}
+          </div>
+
+          <!-- Phần III -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+              <h3 class="text-sm sm:text-base font-extrabold text-teal-900">Phần III. Trắc nghiệm trả lời ngắn (4 câu)</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200">1.0 điểm / câu • Tổng 4.0đ</span>
+            </div>
+            ${shortHtml}
+          </div>
+
+          <!-- Action Buttons Bar -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button
+                id="gradeBtn"
+                type="button"
+                ${st.graded ? "disabled" : ""}
+                class="px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm transition ${
+                  st.graded
+                    ? "bg-slate-200 text-slate-500 cursor-not-allowed"
+                    : "bg-royal hover:bg-blue-700 text-white cursor-pointer"
+                }"
+              >
+                ✅ Nộp bài &amp; Lưu điểm
+              </button>
+              <button
+                id="retryBtn"
+                type="button"
+                class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white text-sm font-bold shadow-sm transition cursor-pointer"
+              >
+                🔄 Làm lại mục này
+              </button>
+            </div>
+            ${
+              nextSec
+                ? `<button id="nextSecBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition cursor-pointer">Chuyển sang ${nextSec.tabTitle} →</button>`
+                : `<a href="index.html" class="px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-sm font-semibold transition no-underline">Hoàn thành • Về Trang chủ →</a>`
+            }
+          </div>
+        </section>
+      `;
+
+      // Bind toggle theory
+      document.getElementById("toggleTheoryBtn").addEventListener("click", () => {
+        theoryExpanded[sec.id] = !theoryExpanded[sec.id];
+        renderActiveSection();
+      });
+
+      if (!st.graded) {
+        container.querySelectorAll('button[data-type="mcq"]').forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const qid = btn.getAttribute("data-qid");
+            const val = Number(btn.getAttribute("data-val"));
+            st.mcq[qid] = val;
+            persistStates();
+            renderActiveSection();
+          });
+        });
+
+        container.querySelectorAll('button[data-type="tf"]').forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const qid = btn.getAttribute("data-qid");
+            const key = btn.getAttribute("data-key");
+            const val = btn.getAttribute("data-val") === "true";
+            if (!st.tf[qid]) st.tf[qid] = {};
+            st.tf[qid][key] = val;
+            persistStates();
+            renderActiveSection();
+          });
+        });
+
+        container.querySelectorAll('input[data-type="short"]').forEach((inp) => {
+          inp.addEventListener("input", () => {
+            inp.value = inp.value.replace(/[^0-9.,-]/g, "").slice(0, 4);
+            st.short[inp.getAttribute("data-qid")] = inp.value;
+            persistStates();
+          });
+        });
+
+        const gradeBtn = document.getElementById("gradeBtn");
+        if (gradeBtn) gradeBtn.addEventListener("click", () => handleGradeSection(sec));
+      }
+
+      // Bind retry buttons (both in result banner and bottom action bar)
+      const doRetry = () => handleRetrySection(sec);
+      const retryBtn = document.getElementById("retryBtn");
+      const bannerRetryBtn = document.getElementById("bannerRetryBtn");
+      if (retryBtn) retryBtn.addEventListener("click", doRetry);
+      if (bannerRetryBtn) bannerRetryBtn.addEventListener("click", doRetry);
+
+      const nextBtn = document.getElementById("nextSecBtn");
+      if (nextBtn && nextSec) {
+        nextBtn.addEventListener("click", () => {
+          activeSectionId = nextSec.id;
+          renderTabs();
+          renderActiveSection();
+          window.scrollTo({ top: 180, behavior: "smooth" });
+        });
+      }
+
+      renderMath(container);
+    }
+
+    // =========================================================
+    // 10. RETRY SECTION (LÀM LẠI RIÊNG TỪNG MỤC)
+    // =========================================================
+    function handleRetrySection(sec) {
+      sectionStates[sec.id] = createEmptySectionState();
+      persistStates();
+      updateOverallSummary();
+      renderTabs();
+      renderActiveSection();
+
+      const quizTop = document.getElementById("quizSectionTop");
+      if (quizTop) {
+        quizTop.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      showToast(`Đã làm mới ${sec.tabTitle}. Em hãy làm lại để đạt điểm cao hơn nhé!`);
+    }
+
+    // =========================================================
+    // 11. GRADING & GOOGLE SHEET SUBMISSION
+    // =========================================================
+    function normalizeAnswer(str) {
+      return String(str || "")
+        .trim()
+        .replace(",", ".")
+        .replace(/^\+/, "");
+    }
+
+    function getAppsScriptUrl() {
+      const customUrl = (localStorage.getItem("toan12_apps_script_url") || "").trim();
+      const teacherCfg = safeGetJSON(STORAGE_KEYS.TEACHER, {});
+      const teacherUrl = (teacherCfg.scriptUrl || "").trim();
+      return customUrl || teacherUrl || DEFAULT_APPS_SCRIPT_URL;
+    }
+
+    function setSyncStatusUI(sec, text, pillText, pillType) {
+      if (sec) {
+        sectionStates[sec.id].syncStatus = text;
+        persistStates();
+      }
+      const bannerStatus = document.getElementById("bannerSyncStatus");
+      if (bannerStatus) bannerStatus.textContent = text;
+
+      const pill = document.getElementById("sheetStatusPill");
+      if (pill) {
+        pill.textContent = pillText;
+        pill.className =
+          "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border " +
+          (pillType === "loading"
+            ? "bg-amber-50 text-amber-700 border-amber-200"
+            : pillType === "error"
+            ? "bg-rose-50 text-rose-700 border-rose-200"
+            : "bg-emerald-50 text-emerald-700 border-emerald-200");
+      }
+    }
+
+    function handleGradeSection(sec) {
+      const name = studentNameInput.value.trim();
+      const cls = studentClassInput.value.trim();
+
+      if (!name || !cls) {
+        showMissingInfoModal();
+        return;
+      }
+
+      const st = sectionStates[sec.id];
+      let p1Score = 0;
+      let p1Right = 0;
+      let p2Score = 0;
+      let p2FullRight = 0;
+      let p3Score = 0;
+      let p3Right = 0;
+
+      // Phần I: 4 câu x 1.0đ = 4.0đ
+      sec.mcq.forEach((q) => {
+        if (st.mcq[q.id] === q.correct) {
+          p1Score += 1.0;
+          p1Right++;
+        }
+      });
+
+      // Phần II: 2 câu x 1.0đ = 2.0đ (thang BGD: 0.1 - 0.25 - 0.5 - 1.0)
+      const tfScale = [0, 0.1, 0.25, 0.5, 1.0];
+      sec.tf.forEach((q) => {
+        const u = st.tf[q.id] || {};
+        let c = 0;
+        q.items.forEach((it) => {
+          if (u[it.key] === it.correct) c++;
+        });
+        p2Score += tfScale[c];
+        if (c === 4) p2FullRight++;
+      });
+
+      // Phần III: 4 câu x 1.0đ = 4.0đ
+      sec.short.forEach((q) => {
+        const u = normalizeAnswer(st.short[q.id]);
+        const ans = normalizeAnswer(q.answer);
+        if (u !== "" && u === ans) {
+          p3Score += 1.0;
+          p3Right++;
+        }
+      });
+
+      const total = Math.round((p1Score + p2Score + p3Score) * 100) / 100;
+      st.score = total;
+      st.graded = true;
+      st.syncStatus = "⏳ Đang gửi điểm lên Google Sheet...";
+      persistStates();
+
+      // Lưu lịch sử làm bài (đồng bộ với index.html)
+      const history = safeGetJSON(STORAGE_KEYS.HISTORY, []);
+      history.push({
+        lessonId: LESSON_ID,
+        lessonTitle: `${LESSON_TITLE} (${sec.sheetMuc})`,
+        studentName: name,
+        studentClass: cls,
+        score: st.score,
+        timestamp: new Date().toLocaleString("vi-VN", {
+          hour: "2-digit",
+          minute: "2-digit",
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+        }),
+      });
+      safeSetJSON(STORAGE_KEYS.HISTORY, history);
+
+      updateOverallSummary();
+      renderTabs();
+      renderActiveSection();
+
+      const banner = document.getElementById("resultBanner");
+      if (banner) banner.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      // Gửi POST điểm lên Google Apps Script (tự phân vào sheet "Bài 2")
+      const detailText = `TN: ${p1Right}/4 | ĐS: ${p2FullRight}/2 | TLN: ${p3Right}/4`;
+      submitToGoogleSheet(sec, sec.sheetMuc, st.score, detailText);
+    }
+
+    async function submitToGoogleSheet(secObj, mucLabel, scoreVal, chiTietStr) {
+      const url = getAppsScriptUrl();
+      const hoTen = studentNameInput.value.trim();
+      const lop = studentClassInput.value.trim();
+      if (!url || !hoTen || !lop) return;
+
+      setSyncStatusUI(secObj, "⏳ Đang gửi điểm lên Google Sheet...", "⏳ Đang gửi...", "loading");
+
+      const payload = {
+        hoTen,
+        lop,
+        baiHoc: LESSON_TITLE,
+        muc: mucLabel,
+        diem: Number(Number(scoreVal).toFixed(2)),
+        chiTiet: chiTietStr,
+      };
+
+      try {
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload),
+        });
+        setSyncStatusUI(
+          secObj,
+          "✓ Đã gửi điểm lên Google Sheet thành công (Sheet: Bài 2).",
+          "✓ Đã gửi lên Sheet",
+          "success"
+        );
+        showToast(`✓ Đã gửi điểm (${scoreVal}đ) lên Google Sheet thành công!`);
+      } catch (err) {
+        setSyncStatusUI(
+          secObj,
+          "⚠ Đã lưu điểm trên máy, nhưng chưa gửi được lên mạng.",
+          "⚠ Chưa gửi được",
+          "error"
+        );
+        showToast("Đã lưu điểm trên máy, nhưng chưa gửi được lên mạng. Em kiểm tra lại Wi-Fi nhé!");
+      }
+    }
+
+    document.getElementById("syncSheetBtn").addEventListener("click", () => {
+      const name = studentNameInput.value.trim();
+      const cls = studentClassInput.value.trim();
+      if (!name || !cls) {
+        showMissingInfoModal();
+        return;
+      }
+
+      const gradedScores = SECTIONS
+        .map((s) => sectionStates[s.id].score)
+        .filter((v) => v !== null && v !== undefined);
+      if (gradedScores.length === 0) {
+        showToast("Em hãy nộp bài ít nhất 1 mục trước khi gửi điểm tổng hợp nhé!");
+        return;
+      }
+
+      const avg = Number((gradedScores.reduce((a, b) => a + b, 0) / gradedScores.length).toFixed(2));
+      const summaryDetail = `Mục 1: ${sectionStates.m1.score ?? "--"}đ | Mục 2: ${sectionStates.m2.score ?? "--"}đ`;
+      submitToGoogleSheet(null, `Tổng hợp (${gradedScores.length}/2 mục)`, avg, summaryDetail);
+    });
+
+    // =========================================================
+    // 12. INITIALIZATION
+    // =========================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      initStates();
+      loadStudentInfo();
+      updateOverallSummary();
+      renderTabs();
+      renderActiveSection();
+
+      window.addEventListener("load", () => renderMath(document.body));
+    });
+  </script>
+</body>
+</html>
