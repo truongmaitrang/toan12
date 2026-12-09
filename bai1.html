@@ -1,0 +1,2112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 1. Tính đơn điệu và cực trị của hàm số | Toán 12 KNTT</title>
+
+  <!-- Google Fonts: Be Vietnam Pro & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: '#1e3a8a',
+            royal: '#2563eb',
+            pagebg: '#f4f6fa',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- KaTeX CDN for crisp math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    body {
+      background-color: #f4f6fa;
+      color: #1e293b;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hide scrollbar for horizontal tab bar on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Option card transitions */
+    .opt-card {
+      transition: all 0.16s ease;
+    }
+    .opt-card:hover:not(.locked) {
+      border-color: #93c5fd;
+      background-color: #eff6ff;
+    }
+
+    /* KaTeX font size harmony */
+    .katex {
+      font-size: 1.03em;
+    }
+
+    /* Smooth SVG scaling */
+    .svg-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col">
+
+  <!-- =========================================================
+       1. TOP HEADER BANNER
+       ========================================================= -->
+  <header class="w-full bg-gradient-to-r from-[#1e3a8a] to-[#2563eb] text-white shadow-md">
+    <div class="max-w-[1120px] mx-auto px-4 sm:px-6 py-4 sm:py-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3.5">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <a
+              href="index.html"
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 border border-white/20 text-xs font-semibold text-white transition no-underline"
+            >
+              <span>← Quay lại Trang chủ</span>
+            </a>
+            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.06em] text-blue-100/95">
+              TRƯỜNG TRUNG CẤP KỸ THUẬT VÂN PHONG
+            </span>
+          </div>
+          <h1 class="text-[20px] sm:text-[25px] md:text-[27px] font-extrabold tracking-tight leading-snug text-white">
+            Bài 1. Tính đơn điệu và cực trị của hàm số
+          </h1>
+        </div>
+
+        <!-- Overall Lesson Progress & Score Badge -->
+        <div class="flex items-center gap-3 self-start md:self-center">
+          <div class="px-4 py-2 rounded-xl bg-white/15 border border-white/25 backdrop-blur-sm text-right">
+            <p class="text-[11px] text-blue-100 font-medium">Điểm trung bình Bài 1</p>
+            <p class="text-lg font-extrabold text-white leading-tight">
+              <span id="headerAvgScore">--</span><span class="text-xs font-semibold text-blue-100"> / 10đ</span>
+              <span class="ml-1.5 text-xs font-semibold px-2 py-0.5 rounded-full bg-white/20" id="headerProgressCount">0/4 mục</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN CONTENT
+       ========================================================= -->
+  <main class="flex-1 w-full max-w-[1120px] mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5">
+
+    <!-- =======================================================
+         2. STUDENT INFORMATION BAR
+         ======================================================= -->
+    <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 sm:p-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 text-royal flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-sm sm:text-[15px] font-bold text-slate-800">Thông tin học sinh</h2>
+              <span
+                id="savedBadge"
+                class="hidden items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                </svg>
+                Đã tự động lưu
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Đồng bộ tự động với Trang chủ để lưu điểm vào bảng điểm Google Sheet.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
+          <input
+            id="studentName"
+            type="text"
+            placeholder="Họ và tên học sinh..."
+            class="w-full sm:w-64 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-royal transition"
+          />
+          <input
+            id="studentClass"
+            type="text"
+            placeholder="Lớp (VD: 12A1...)"
+            class="w-full sm:w-44 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-sm font-medium uppercase text-slate-800 placeholder-slate-400 placeholder:normal-case focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-royal transition"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         3. SECTION NAVIGATION TABS (STICKY)
+         ======================================================= -->
+    <nav class="sticky top-2 z-30 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200 shadow-sm p-2">
+      <div id="sectionTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <!-- Rendered by JS -->
+      </div>
+    </nav>
+
+    <!-- =======================================================
+         4. ACTIVE SUBSECTION CONTAINER (THEORY + 10 QUESTIONS)
+         ======================================================= -->
+    <div id="sectionContent" class="space-y-5">
+      <!-- Rendered dynamically by JS -->
+    </div>
+
+    <!-- =======================================================
+         5. OVERALL LESSON SUMMARY & GOOGLE SHEET SYNC BAR
+         ======================================================= -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h3 class="text-sm sm:text-base font-bold text-slate-800 flex items-center gap-2">
+            <span>Tổng kết Bài 1 &amp; Đồng bộ Google Sheet</span>
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1" id="syncSummaryText">
+            Hoàn thành từng mục để hệ thống tự động tính điểm trung bình và lưu vào Trang chủ.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            id="syncSheetBtn"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-sm font-semibold shadow-sm transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
+            </svg>
+            <span>Gửi điểm lên Google Sheet</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full border-t border-slate-200/80 bg-white/70 mt-6">
+    <div class="max-w-[1120px] mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>© 2026 Trường Trung cấp Kỹ thuật Vân Phong • Toán 12 Kết nối tri thức</span>
+      <span>Bài 1: Tính đơn điệu và cực trị của hàm số (40 câu luyện tập)</span>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL: THÔNG BÁO / HƯỚNG DẪN CẤU HÌNH GOOGLE SHEET
+       ========================================================= -->
+  <div id="infoModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[2px]">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md p-6">
+      <div class="flex items-start gap-3">
+        <div id="infoModalIcon" class="w-10 h-10 rounded-full bg-blue-50 text-royal flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+          </svg>
+        </div>
+        <div class="flex-1">
+          <h3 id="infoModalTitle" class="font-bold text-slate-800 text-base">Thông báo</h3>
+          <div id="infoModalBody" class="text-sm text-slate-600 mt-1.5 space-y-2"></div>
+        </div>
+      </div>
+      <div class="mt-5 flex justify-end">
+        <button
+          id="closeInfoModalBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-royal hover:bg-blue-700 text-white text-sm font-semibold transition cursor-pointer"
+        >
+          Đã hiểu
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-lg"></div>
+
+  <!-- =========================================================
+       JAVASCRIPT: DATA, SVGs, GRADING, LOCALSTORAGE & SYNC
+       ========================================================= -->
+  <script>
+    // =========================================================
+    // 0. CẤU HÌNH GOOGLE APPS SCRIPT (GIÁO VIÊN CÓ THỂ DÁN URL TẠI ĐÂY)
+    // =========================================================
+    const GOOGLE_SCRIPT_URL = ""; // Hoặc cấu hình trực tiếp trong nút "Lịch sử điểm & GV" ở Trang chủ
+
+    const LESSON_ID = "bai1";
+    const LESSON_TITLE = "Bài 1. Tính đơn điệu và cực trị của hàm số";
+
+    const STORAGE_KEYS = {
+      STUDENT: "toan12_student_info",
+      PROGRESS: "toan12_progress",
+      SCORES: "toan12_scores",
+      HISTORY: "toan12_history",
+      TEACHER: "toan12_teacher_config",
+      BAI1_STATE: "toan12_bai1_sections_state",
+    };
+
+    // =========================================================
+    // 1. HELPER SVG DIAGRAMS (TEXTBOOK-STANDARD)
+    // =========================================================
+    const SVGS = {
+      // Theory 1a: Rising vs Falling
+      theory1a: `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-3">
+          <div class="bg-white border border-slate-200 rounded-xl p-3 text-center">
+            <svg viewBox="0 0 220 135" class="w-full max-w-[220px] mx-auto">
+              <defs>
+                <marker id="arr-t1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+                </marker>
+              </defs>
+              <line x1="20" y1="110" x2="205" y2="110" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr-t1)"/>
+              <line x1="40" y1="125" x2="40" y2="12" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr-t1)"/>
+              <text x="200" y="124" font-size="12" font-style="italic" fill="#1e293b">x</text>
+              <text x="26" y="18" font-size="12" font-style="italic" fill="#1e293b">y</text>
+              <text x="27" y="123" font-size="11" fill="#1e293b">O</text>
+              <path d="M 55 98 Q 115 75 180 26" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="85" y1="110" x2="85" y2="85" stroke="#94a3b8" stroke-dasharray="3,3"/>
+              <line x1="150" y1="110" x2="150" y2="48" stroke="#94a3b8" stroke-dasharray="3,3"/>
+              <text x="80" y="124" font-size="11" font-style="italic" fill="#475569">x₁</text>
+              <text x="145" y="124" font-size="11" font-style="italic" fill="#475569">x₂</text>
+            </svg>
+            <p class="text-xs font-semibold text-blue-700 mt-1">Đồng biến: Đồ thị đi lên (trái → phải)</p>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-3 text-center">
+            <svg viewBox="0 0 220 135" class="w-full max-w-[220px] mx-auto">
+              <defs>
+                <marker id="arr-t2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+                </marker>
+              </defs>
+              <line x1="20" y1="110" x2="205" y2="110" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr-t2)"/>
+              <line x1="40" y1="125" x2="40" y2="12" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr-t2)"/>
+              <text x="200" y="124" font-size="12" font-style="italic" fill="#1e293b">x</text>
+              <text x="26" y="18" font-size="12" font-style="italic" fill="#1e293b">y</text>
+              <text x="27" y="123" font-size="11" fill="#1e293b">O</text>
+              <path d="M 55 28 Q 115 60 180 98" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="85" y1="110" x2="85" y2="47" stroke="#94a3b8" stroke-dasharray="3,3"/>
+              <line x1="150" y1="110" x2="150" y2="82" stroke="#94a3b8" stroke-dasharray="3,3"/>
+              <text x="80" y="124" font-size="11" font-style="italic" fill="#475569">x₁</text>
+              <text x="145" y="124" font-size="11" font-style="italic" fill="#475569">x₂</text>
+            </svg>
+            <p class="text-xs font-semibold text-rose-600 mt-1">Nghịch biến: Đồ thị đi xuống (trái → phải)</p>
+          </div>
+        </div>
+      `,
+
+      // Q1a-1: Parabola y = x^2
+      q1a_1: `
+        <svg viewBox="0 0 240 165" class="w-full max-w-[240px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs>
+            <marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+            </marker>
+          </defs>
+          <line x1="20" y1="135" x2="225" y2="135" stroke="#1e293b" stroke-width="1.5" marker-end="url(#a1)"/>
+          <line x1="120" y1="155" x2="120" y2="12" stroke="#1e293b" stroke-width="1.5" marker-end="url(#a1)"/>
+          <text x="218" y="150" font-size="12" font-style="italic">x</text>
+          <text x="128" y="20" font-size="12" font-style="italic">y</text>
+          <text x="106" y="150" font-size="11">O</text>
+          <path d="M 55 25 Q 120 245 185 25" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+          <circle cx="120" cy="135" r="3.5" fill="#dc2626"/>
+          <text x="172" y="38" font-size="12" font-style="italic" fill="#2563eb" font-weight="600">y = x²</text>
+        </svg>
+      `,
+
+      // Q1a-3: Cubic y = x^3 - 3x^2 + 2 (max (0;2), min (2;-2))
+      q1a_3: `
+        <svg viewBox="0 0 250 175" class="w-full max-w-[250px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs>
+            <marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+            </marker>
+          </defs>
+          <line x1="20" y1="90" x2="235" y2="90" stroke="#1e293b" stroke-width="1.5" marker-end="url(#a3)"/>
+          <line x1="95" y1="165" x2="95" y2="12" stroke="#1e293b" stroke-width="1.5" marker-end="url(#a3)"/>
+          <text x="228" y="105" font-size="12" font-style="italic">x</text>
+          <text x="103" y="20" font-size="12" font-style="italic">y</text>
+          <text x="82" y="104" font-size="11">O</text>
+          <!-- Dashed lines for (2; -2) -->
+          <line x1="155" y1="90" x2="155" y2="135" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <line x1="95" y1="135" x2="155" y2="135" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <text x="152" y="83" font-size="11" font-weight="600">2</text>
+          <text x="76" y="139" font-size="11" font-weight="600">-2</text>
+          <text x="82" y="49" font-size="11" font-weight="600">2</text>
+          <!-- Cubic curve -->
+          <path d="M 55 155 C 72 80, 82 45, 95 45 C 118 45, 132 135, 155 135 C 170 135, 185 85, 200 22" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+          <circle cx="95" cy="45" r="3.5" fill="#dc2626"/>
+          <circle cx="155" cy="135" r="3.5" fill="#dc2626"/>
+        </svg>
+      `,
+
+      // Q1a-5: V-shape y = |x|
+      q1a_5: `
+        <svg viewBox="0 0 240 155" class="w-full max-w-[240px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs>
+            <marker id="a5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+            </marker>
+          </defs>
+          <line x1="20" y1="125" x2="225" y2="125" stroke="#1e293b" stroke-width="1.5" marker-end="url(#a5)"/>
+          <line x1="120" y1="145" x2="120" y2="12" stroke="#1e293b" stroke-width="1.5" marker-end="url(#a5)"/>
+          <text x="218" y="140" font-size="12" font-style="italic">x</text>
+          <text x="128" y="20" font-size="12" font-style="italic">y</text>
+          <text x="106" y="140" font-size="11">O</text>
+          <polyline points="40,45 120,125 200,45" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="120" cy="125" r="3.5" fill="#dc2626"/>
+          <text x="172" y="42" font-size="12" font-style="italic" fill="#2563eb" font-weight="600">y = |x|</text>
+        </svg>
+      `,
+
+      // Q1a-8: Cubic rising (-inf,-1), falling (-1,2), rising (2,+inf)
+      q1a_8: `
+        <svg viewBox="0 0 260 175" class="w-full max-w-[260px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs>
+            <marker id="a8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+            </marker>
+          </defs>
+          <line x1="18" y1="95" x2="245" y2="95" stroke="#1e293b" stroke-width="1.5" marker-end="url(#a8)"/>
+          <line x1="115" y1="165" x2="115" y2="12" stroke="#1e293b" stroke-width="1.5" marker-end="url(#a8)"/>
+          <text x="238" y="110" font-size="12" font-style="italic">x</text>
+          <text x="123" y="20" font-size="12" font-style="italic">y</text>
+          <text x="102" y="109" font-size="11">O</text>
+          <!-- Ticks x = -1 (x=80) and x = 2 (x=185) -->
+          <line x1="80" y1="95" x2="80" y2="42" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <line x1="185" y1="95" x2="185" y2="138" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <text x="72" y="110" font-size="11" font-weight="600">-1</text>
+          <text x="182" y="88" font-size="11" font-weight="600">2</text>
+          <path d="M 38 152 C 55 95, 65 42, 80 42 C 110 42, 155 138, 185 138 C 202 138, 215 95, 228 24" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+          <circle cx="80" cy="42" r="3.5" fill="#dc2626"/>
+          <circle cx="185" cy="138" r="3.5" fill="#dc2626"/>
+        </svg>
+      `,
+
+      // Q1b-1: BBT x: -inf, -1, 2, +inf; f': +, 0, -, 0, +; f: -inf / 4 \ -1 / +inf
+      q1b_1: `
+        <svg viewBox="0 0 420 140" class="w-full max-w-[420px] bg-white rounded-xl border border-slate-200">
+          <defs>
+            <marker id="ba1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+            </marker>
+          </defs>
+          <!-- Grid -->
+          <rect x="1" y="1" width="418" height="138" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+          <line x1="65" y1="1" x2="65" y2="139" stroke="#334155" stroke-width="1.2"/>
+          <line x1="1" y1="34" x2="419" y2="34" stroke="#334155" stroke-width="1.2"/>
+          <line x1="1" y1="66" x2="419" y2="66" stroke="#334155" stroke-width="1.2"/>
+          <!-- Row headers -->
+          <text x="32" y="22" text-anchor="middle" font-size="13" font-style="italic" font-weight="600">x</text>
+          <text x="32" y="54" text-anchor="middle" font-size="13" font-style="italic" font-weight="600">f'(x)</text>
+          <text x="32" y="106" text-anchor="middle" font-size="13" font-style="italic" font-weight="600">f(x)</text>
+          <!-- Row 1: x -->
+          <text x="86" y="22" text-anchor="middle" font-size="13">−∞</text>
+          <text x="180" y="22" text-anchor="middle" font-size="13" font-weight="600">−1</text>
+          <text x="295" y="22" text-anchor="middle" font-size="13" font-weight="600">2</text>
+          <text x="396" y="22" text-anchor="middle" font-size="13">+∞</text>
+          <!-- Row 2: f'(x) -->
+          <text x="132" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="#2563eb">+</text>
+          <text x="180" y="54" text-anchor="middle" font-size="13" font-weight="600">0</text>
+          <text x="237" y="54" text-anchor="middle" font-size="16" font-weight="700" fill="#dc2626">−</text>
+          <text x="295" y="54" text-anchor="middle" font-size="13" font-weight="600">0</text>
+          <text x="346" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="#2563eb">+</text>
+          <!-- Row 3: f(x) -->
+          <text x="86" y="128" text-anchor="middle" font-size="13">−∞</text>
+          <text x="180" y="84" text-anchor="middle" font-size="13" font-weight="700">4</text>
+          <text x="295" y="128" text-anchor="middle" font-size="13" font-weight="700">−1</text>
+          <text x="396" y="84" text-anchor="middle" font-size="13">+∞</text>
+          <!-- Arrows -->
+          <line x1="100" y1="120" x2="168" y2="85" stroke="#1e293b" stroke-width="1.4" marker-end="url(#ba1)"/>
+          <line x1="192" y1="86" x2="280" y2="120" stroke="#1e293b" stroke-width="1.4" marker-end="url(#ba1)"/>
+          <line x1="310" y1="120" x2="380" y2="85" stroke="#1e293b" stroke-width="1.4" marker-end="url(#ba1)"/>
+        </svg>
+      `,
+
+      // Q1b-2: BBT with || at x = 1, f' < 0 on both sides
+      q1b_2: `
+        <svg viewBox="0 0 380 140" class="w-full max-w-[380px] bg-white rounded-xl border border-slate-200">
+          <defs>
+            <marker id="ba2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+            </marker>
+          </defs>
+          <rect x="1" y="1" width="378" height="138" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+          <line x1="65" y1="1" x2="65" y2="139" stroke="#334155" stroke-width="1.2"/>
+          <line x1="1" y1="34" x2="379" y2="34" stroke="#334155" stroke-width="1.2"/>
+          <line x1="1" y1="66" x2="379" y2="66" stroke="#334155" stroke-width="1.2"/>
+          <text x="32" y="22" text-anchor="middle" font-size="13" font-style="italic" font-weight="600">x</text>
+          <text x="32" y="54" text-anchor="middle" font-size="13" font-style="italic" font-weight="600">f'(x)</text>
+          <text x="32" y="106" text-anchor="middle" font-size="13" font-style="italic" font-weight="600">f(x)</text>
+          <!-- x -->
+          <text x="88" y="22" text-anchor="middle" font-size="13">−∞</text>
+          <text x="220" y="22" text-anchor="middle" font-size="13" font-weight="600">1</text>
+          <text x="355" y="22" text-anchor="middle" font-size="13">+∞</text>
+          <!-- Double vertical bar at x = 1 -->
+          <line x1="217" y1="34" x2="217" y2="139" stroke="#334155" stroke-width="1.2"/>
+          <line x1="223" y1="34" x2="223" y2="139" stroke="#334155" stroke-width="1.2"/>
+          <!-- f'(x) -->
+          <text x="150" y="54" text-anchor="middle" font-size="16" font-weight="700" fill="#dc2626">−</text>
+          <text x="290" y="54" text-anchor="middle" font-size="16" font-weight="700" fill="#dc2626">−</text>
+          <!-- f(x) -->
+          <text x="88" y="84" text-anchor="middle" font-size="13" font-weight="600">2</text>
+          <text x="198" y="128" text-anchor="middle" font-size="13">−∞</text>
+          <text x="244" y="84" text-anchor="middle" font-size="13">+∞</text>
+          <text x="355" y="128" text-anchor="middle" font-size="13" font-weight="600">2</text>
+          <line x1="100" y1="86" x2="184" y2="120" stroke="#1e293b" stroke-width="1.4" marker-end="url(#ba2)"/>
+          <line x1="258" y1="86" x2="342" y2="120" stroke="#1e293b" stroke-width="1.4" marker-end="url(#ba2)"/>
+        </svg>
+      `,
+
+      // Q1b-6: BBT of y = (x^2 - 2x + 5)/(x - 1)
+      q1b_6: `
+        <svg viewBox="0 0 480 142" class="w-full max-w-[480px] bg-white rounded-xl border border-slate-200">
+          <defs>
+            <marker id="ba6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+            </marker>
+          </defs>
+          <rect x="1" y="1" width="478" height="140" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+          <line x1="55" y1="1" x2="55" y2="141" stroke="#334155" stroke-width="1.2"/>
+          <line x1="1" y1="34" x2="479" y2="34" stroke="#334155" stroke-width="1.2"/>
+          <line x1="1" y1="66" x2="479" y2="66" stroke="#334155" stroke-width="1.2"/>
+          <text x="28" y="22" text-anchor="middle" font-size="13" font-style="italic" font-weight="600">x</text>
+          <text x="28" y="54" text-anchor="middle" font-size="13" font-style="italic" font-weight="600">y'</text>
+          <text x="28" y="106" text-anchor="middle" font-size="13" font-style="italic" font-weight="600">y</text>
+          <!-- x values -->
+          <text x="76" y="22" text-anchor="middle" font-size="12">−∞</text>
+          <text x="165" y="22" text-anchor="middle" font-size="12" font-weight="600">−1</text>
+          <text x="265" y="22" text-anchor="middle" font-size="12" font-weight="600">1</text>
+          <text x="365" y="22" text-anchor="middle" font-size="12" font-weight="600">3</text>
+          <text x="458" y="22" text-anchor="middle" font-size="12">+∞</text>
+          <!-- Double bar at x = 1 -->
+          <line x1="262" y1="34" x2="262" y2="141" stroke="#334155" stroke-width="1.2"/>
+          <line x1="268" y1="34" x2="268" y2="141" stroke="#334155" stroke-width="1.2"/>
+          <!-- y' -->
+          <text x="120" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="#2563eb">+</text>
+          <text x="165" y="54" text-anchor="middle" font-size="12" font-weight="600">0</text>
+          <text x="215" y="54" text-anchor="middle" font-size="16" font-weight="700" fill="#dc2626">−</text>
+          <text x="315" y="54" text-anchor="middle" font-size="16" font-weight="700" fill="#dc2626">−</text>
+          <text x="365" y="54" text-anchor="middle" font-size="12" font-weight="600">0</text>
+          <text x="415" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="#2563eb">+</text>
+          <!-- y -->
+          <text x="76" y="130" text-anchor="middle" font-size="12">−∞</text>
+          <text x="165" y="84" text-anchor="middle" font-size="12" font-weight="700">−4</text>
+          <text x="245" y="130" text-anchor="middle" font-size="12">−∞</text>
+          <text x="286" y="84" text-anchor="middle" font-size="12">+∞</text>
+          <text x="365" y="130" text-anchor="middle" font-size="12" font-weight="700">4</text>
+          <text x="458" y="84" text-anchor="middle" font-size="12">+∞</text>
+          <!-- Arrows -->
+          <line x1="90" y1="122" x2="152" y2="85" stroke="#1e293b" stroke-width="1.3" marker-end="url(#ba6)"/>
+          <line x1="178" y1="86" x2="232" y2="122" stroke="#1e293b" stroke-width="1.3" marker-end="url(#ba6)"/>
+          <line x1="298" y1="86" x2="353" y2="122" stroke="#1e293b" stroke-width="1.3" marker-end="url(#ba6)"/>
+          <line x1="378" y1="122" x2="444" y2="85" stroke="#1e293b" stroke-width="1.3" marker-end="url(#ba6)"/>
+        </svg>
+      `,
+
+      // Q1b-7: BBT x: -inf, 0, 4, +inf; f': -, 0, +, 0, -; f: +inf \ -2 / 5 \ -inf
+      q1b_7: `
+        <svg viewBox="0 0 420 140" class="w-full max-w-[420px] bg-white rounded-xl border border-slate-200">
+          <defs>
+            <marker id="ba7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+            </marker>
+          </defs>
+          <rect x="1" y="1" width="418" height="138" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+          <line x1="65" y1="1" x2="65" y2="139" stroke="#334155" stroke-width="1.2"/>
+          <line x1="1" y1="34" x2="419" y2="34" stroke="#334155" stroke-width="1.2"/>
+          <line x1="1" y1="66" x2="419" y2="66" stroke="#334155" stroke-width="1.2"/>
+          <text x="32" y="22" text-anchor="middle" font-size="13" font-style="italic" font-weight="600">x</text>
+          <text x="32" y="54" text-anchor="middle" font-size="13" font-style="italic" font-weight="600">f'(x)</text>
+          <text x="32" y="106" text-anchor="middle" font-size="13" font-style="italic" font-weight="600">f(x)</text>
+          <text x="86" y="22" text-anchor="middle" font-size="13">−∞</text>
+          <text x="180" y="22" text-anchor="middle" font-size="13" font-weight="600">0</text>
+          <text x="295" y="22" text-anchor="middle" font-size="13" font-weight="600">4</text>
+          <text x="396" y="22" text-anchor="middle" font-size="13">+∞</text>
+          <text x="132" y="54" text-anchor="middle" font-size="16" font-weight="700" fill="#dc2626">−</text>
+          <text x="180" y="54" text-anchor="middle" font-size="13" font-weight="600">0</text>
+          <text x="237" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="#2563eb">+</text>
+          <text x="295" y="54" text-anchor="middle" font-size="13" font-weight="600">0</text>
+          <text x="346" y="54" text-anchor="middle" font-size="16" font-weight="700" fill="#dc2626">−</text>
+          <text x="86" y="84" text-anchor="middle" font-size="13">+∞</text>
+          <text x="180" y="128" text-anchor="middle" font-size="13" font-weight="700">−2</text>
+          <text x="295" y="84" text-anchor="middle" font-size="13" font-weight="700">5</text>
+          <text x="396" y="128" text-anchor="middle" font-size="13">−∞</text>
+          <line x1="100" y1="86" x2="168" y2="120" stroke="#1e293b" stroke-width="1.4" marker-end="url(#ba7)"/>
+          <line x1="194" y1="120" x2="282" y2="85" stroke="#1e293b" stroke-width="1.4" marker-end="url(#ba7)"/>
+          <line x1="308" y1="86" x2="380" y2="120" stroke="#1e293b" stroke-width="1.4" marker-end="url(#ba7)"/>
+        </svg>
+      `,
+
+      // Theory 2a: Labeled extrema graph
+      theory2a: `
+        <div class="bg-white border border-slate-200 rounded-xl p-3 my-3">
+          <svg viewBox="0 0 320 165" class="w-full max-w-[320px] mx-auto">
+            <defs>
+              <marker id="at2a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+              </marker>
+            </defs>
+            <line x1="25" y1="128" x2="300" y2="128" stroke="#1e293b" stroke-width="1.5" marker-end="url(#at2a)"/>
+            <line x1="55" y1="150" x2="55" y2="14" stroke="#1e293b" stroke-width="1.5" marker-end="url(#at2a)"/>
+            <text x="294" y="143" font-size="12" font-style="italic">x</text>
+            <text x="42" y="20" font-size="12" font-style="italic">y</text>
+            <text x="42" y="142" font-size="11">O</text>
+            <!-- Curve -->
+            <path d="M 75 112 C 98 62, 118 38, 140 38 C 168 38, 198 106, 228 106 C 250 106, 268 72, 282 32" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+            <!-- Projections for Max -->
+            <line x1="140" y1="38" x2="140" y2="128" stroke="#94a3b8" stroke-dasharray="3,3"/>
+            <line x1="55" y1="38" x2="140" y2="38" stroke="#94a3b8" stroke-dasharray="3,3"/>
+            <circle cx="140" cy="38" r="4" fill="#dc2626"/>
+            <text x="132" y="143" font-size="11" font-weight="700" fill="#dc2626">xCĐ</text>
+            <text x="26" y="42" font-size="11" font-weight="700" fill="#dc2626">yCĐ</text>
+            <text x="148" y="33" font-size="11" font-weight="700" fill="#1e293b">M₀(xCĐ; yCĐ)</text>
+            <!-- Min dot -->
+            <circle cx="228" cy="106" r="4" fill="#16a34a"/>
+            <text x="208" y="121" font-size="10.5" font-weight="700" fill="#16a34a">Cực tiểu</text>
+          </svg>
+        </div>
+      `,
+
+      // Q2a-1: Cubic max (-1; 3), min (1; -1)
+      q2a_1: `
+        <svg viewBox="0 0 250 175" class="w-full max-w-[250px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs><marker id="c2a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/></marker></defs>
+          <line x1="20" y1="115" x2="235" y2="115" stroke="#1e293b" stroke-width="1.5" marker-end="url(#c2a1)"/>
+          <line x1="125" y1="165" x2="125" y2="12" stroke="#1e293b" stroke-width="1.5" marker-end="url(#c2a1)"/>
+          <text x="228" y="130" font-size="12" font-style="italic">x</text>
+          <text x="133" y="20" font-size="12" font-style="italic">y</text>
+          <text x="112" y="129" font-size="11">O</text>
+          <!-- Max (-1; 3) at (85, 42), Min (1; -1) at (165, 140) -->
+          <line x1="85" y1="42" x2="85" y2="115" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <line x1="85" y1="42" x2="125" y2="42" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <line x1="165" y1="115" x2="165" y2="140" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <line x1="125" y1="140" x2="165" y2="140" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <text x="77" y="130" font-size="11" font-weight="600">-1</text>
+          <text x="162" y="108" font-size="11" font-weight="600">1</text>
+          <text x="132" y="46" font-size="11" font-weight="600">3</text>
+          <text x="108" y="144" font-size="11" font-weight="600">-1</text>
+          <path d="M 48 158 C 62 92, 72 42, 85 42 C 110 42, 140 140, 165 140 C 180 140, 192 92, 206 25" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+          <circle cx="85" cy="42" r="3.5" fill="#dc2626"/>
+          <circle cx="165" cy="140" r="3.5" fill="#dc2626"/>
+        </svg>
+      `,
+
+      // Q2a-2: Cubic max (0; 2), min (2; -2)
+      q2a_2: `
+        <svg viewBox="0 0 250 175" class="w-full max-w-[250px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs><marker id="c2a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/></marker></defs>
+          <line x1="20" y1="90" x2="235" y2="90" stroke="#1e293b" stroke-width="1.5" marker-end="url(#c2a2)"/>
+          <line x1="95" y1="165" x2="95" y2="12" stroke="#1e293b" stroke-width="1.5" marker-end="url(#c2a2)"/>
+          <text x="228" y="105" font-size="12" font-style="italic">x</text>
+          <text x="103" y="20" font-size="12" font-style="italic">y</text>
+          <text x="82" y="104" font-size="11">O</text>
+          <line x1="155" y1="90" x2="155" y2="135" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <line x1="95" y1="135" x2="155" y2="135" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <text x="152" y="83" font-size="11" font-weight="600">2</text>
+          <text x="76" y="139" font-size="11" font-weight="600">-2</text>
+          <text x="82" y="49" font-size="11" font-weight="600">2</text>
+          <path d="M 55 155 C 72 80, 82 45, 95 45 C 118 45, 132 135, 155 135 C 170 135, 185 85, 200 22" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+          <circle cx="95" cy="45" r="3.5" fill="#dc2626"/>
+          <circle cx="155" cy="135" r="3.5" fill="#dc2626"/>
+        </svg>
+      `,
+
+      // Q2a-3: W-shaped quartic mins (-1;2), (1;2), max (0;3)
+      q2a_3: `
+        <svg viewBox="0 0 250 175" class="w-full max-w-[250px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs><marker id="c2a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/></marker></defs>
+          <line x1="20" y1="145" x2="235" y2="145" stroke="#1e293b" stroke-width="1.5" marker-end="url(#c2a3)"/>
+          <line x1="125" y1="165" x2="125" y2="12" stroke="#1e293b" stroke-width="1.5" marker-end="url(#c2a3)"/>
+          <text x="228" y="160" font-size="12" font-style="italic">x</text>
+          <text x="133" y="20" font-size="12" font-style="italic">y</text>
+          <text x="112" y="159" font-size="11">O</text>
+          <!-- (-1;2) at (80, 95), (0;3) at (125, 68), (1;2) at (170, 95) -->
+          <line x1="80" y1="95" x2="80" y2="145" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <line x1="170" y1="95" x2="170" y2="145" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <line x1="80" y1="95" x2="170" y2="95" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <text x="72" y="160" font-size="11" font-weight="600">-1</text>
+          <text x="167" y="160" font-size="11" font-weight="600">1</text>
+          <text x="113" y="99" font-size="11" font-weight="600">2</text>
+          <text x="113" y="65" font-size="11" font-weight="600">3</text>
+          <path d="M 48 25 C 58 75, 68 95, 80 95 C 98 95, 108 68, 125 68 C 142 68, 152 95, 170 95 C 182 95, 192 75, 202 25" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+          <circle cx="80" cy="95" r="3.5" fill="#dc2626"/>
+          <circle cx="125" cy="68" r="3.5" fill="#dc2626"/>
+          <circle cx="170" cy="95" r="3.5" fill="#dc2626"/>
+        </svg>
+      `,
+
+      // Q2a-5: y = x^3 + 3x^2 - 4, max (-2; 0), min (0; -4)
+      q2a_5: `
+        <svg viewBox="0 0 250 175" class="w-full max-w-[250px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs><marker id="c2a5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/></marker></defs>
+          <line x1="20" y1="68" x2="235" y2="68" stroke="#1e293b" stroke-width="1.5" marker-end="url(#c2a5)"/>
+          <line x1="150" y1="165" x2="150" y2="12" stroke="#1e293b" stroke-width="1.5" marker-end="url(#c2a5)"/>
+          <text x="228" y="83" font-size="12" font-style="italic">x</text>
+          <text x="158" y="20" font-size="12" font-style="italic">y</text>
+          <text x="137" y="82" font-size="11">O</text>
+          <text x="82" y="58" font-size="11" font-weight="600">-2</text>
+          <text x="157" y="138" font-size="11" font-weight="600">-4</text>
+          <path d="M 52 152 C 66 95, 76 68, 90 68 C 115 68, 128 134, 150 134 C 168 134, 182 88, 198 22" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+          <circle cx="90" cy="68" r="3.5" fill="#dc2626"/>
+          <circle cx="150" cy="134" r="3.5" fill="#dc2626"/>
+        </svg>
+      `,
+
+      // Q2a-6: M-shaped quartic maxes (-1;4), (1;4), min (0;1)
+      q2a_6: `
+        <svg viewBox="0 0 250 175" class="w-full max-w-[250px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs><marker id="c2a6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/></marker></defs>
+          <line x1="20" y1="138" x2="235" y2="138" stroke="#1e293b" stroke-width="1.5" marker-end="url(#c2a6)"/>
+          <line x1="125" y1="165" x2="125" y2="12" stroke="#1e293b" stroke-width="1.5" marker-end="url(#c2a6)"/>
+          <text x="228" y="153" font-size="12" font-style="italic">x</text>
+          <text x="133" y="20" font-size="12" font-style="italic">y</text>
+          <text x="112" y="152" font-size="11">O</text>
+          <line x1="80" y1="45" x2="80" y2="138" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <line x1="170" y1="45" x2="170" y2="138" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <line x1="80" y1="45" x2="170" y2="45" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <text x="72" y="153" font-size="11" font-weight="600">-1</text>
+          <text x="167" y="153" font-size="11" font-weight="600">1</text>
+          <text x="113" y="42" font-size="11" font-weight="600">4</text>
+          <text x="113" y="114" font-size="11" font-weight="600">1</text>
+          <path d="M 52 158 C 60 85, 68 45, 80 45 C 98 45, 108 110, 125 110 C 142 110, 152 45, 170 45 C 182 45, 190 85, 198 158" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+          <circle cx="80" cy="45" r="3.5" fill="#dc2626"/>
+          <circle cx="125" cy="110" r="3.5" fill="#dc2626"/>
+          <circle cx="170" cy="45" r="3.5" fill="#dc2626"/>
+        </svg>
+      `,
+
+      // Q2a-7: Cubic max (-1; 5), min (2; -3)
+      q2a_7: `
+        <svg viewBox="0 0 250 175" class="w-full max-w-[250px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs><marker id="c2a7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/></marker></defs>
+          <line x1="20" y1="102" x2="235" y2="102" stroke="#1e293b" stroke-width="1.5" marker-end="url(#c2a7)"/>
+          <line x1="110" y1="165" x2="110" y2="12" stroke="#1e293b" stroke-width="1.5" marker-end="url(#c2a7)"/>
+          <text x="228" y="117" font-size="12" font-style="italic">x</text>
+          <text x="118" y="20" font-size="12" font-style="italic">y</text>
+          <text x="97" y="116" font-size="11">O</text>
+          <line x1="75" y1="38" x2="75" y2="102" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <line x1="75" y1="38" x2="110" y2="38" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <line x1="175" y1="102" x2="175" y2="142" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <line x1="110" y1="142" x2="175" y2="142" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <text x="67" y="117" font-size="11" font-weight="600">-1</text>
+          <text x="172" y="95" font-size="11" font-weight="600">2</text>
+          <text x="117" y="42" font-size="11" font-weight="600">5</text>
+          <text x="92" y="146" font-size="11" font-weight="600">-3</text>
+          <path d="M 42 156 C 55 88, 62 38, 75 38 C 108 38, 145 142, 175 142 C 190 142, 202 95, 215 24" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+          <circle cx="75" cy="38" r="3.5" fill="#dc2626"/>
+          <circle cx="175" cy="142" r="3.5" fill="#dc2626"/>
+        </svg>
+      `,
+
+      // Q2a-8: Cubic max (1; 4), min (3; 0)
+      q2a_8: `
+        <svg viewBox="0 0 250 175" class="w-full max-w-[250px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs><marker id="c2a8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/></marker></defs>
+          <line x1="20" y1="128" x2="235" y2="128" stroke="#1e293b" stroke-width="1.5" marker-end="url(#c2a8)"/>
+          <line x1="65" y1="160" x2="65" y2="12" stroke="#1e293b" stroke-width="1.5" marker-end="url(#c2a8)"/>
+          <text x="228" y="143" font-size="12" font-style="italic">x</text>
+          <text x="73" y="20" font-size="12" font-style="italic">y</text>
+          <text x="52" y="142" font-size="11">O</text>
+          <line x1="110" y1="45" x2="110" y2="128" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <line x1="65" y1="45" x2="110" y2="45" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <text x="107" y="143" font-size="11" font-weight="600">1</text>
+          <text x="172" y="143" font-size="11" font-weight="600">3</text>
+          <text x="52" y="49" font-size="11" font-weight="600">4</text>
+          <path d="M 75 152 C 88 92, 96 45, 110 45 C 135 45, 152 128, 175 128 C 192 128, 204 88, 215 26" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+          <circle cx="110" cy="45" r="3.5" fill="#dc2626"/>
+          <circle cx="175" cy="128" r="3.5" fill="#dc2626"/>
+        </svg>
+      `,
+
+      // Q2a-9: Cubic max (0; 6), min (2; 2)
+      q2a_9: `
+        <svg viewBox="0 0 250 175" class="w-full max-w-[250px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs><marker id="c2a9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/></marker></defs>
+          <line x1="20" y1="142" x2="235" y2="142" stroke="#1e293b" stroke-width="1.5" marker-end="url(#c2a9)"/>
+          <line x1="95" y1="162" x2="95" y2="12" stroke="#1e293b" stroke-width="1.5" marker-end="url(#c2a9)"/>
+          <text x="228" y="156" font-size="12" font-style="italic">x</text>
+          <text x="103" y="20" font-size="12" font-style="italic">y</text>
+          <text x="82" y="155" font-size="11">O</text>
+          <line x1="160" y1="104" x2="160" y2="142" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <line x1="95" y1="104" x2="160" y2="104" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <text x="157" y="156" font-size="11" font-weight="600">2</text>
+          <text x="82" y="108" font-size="11" font-weight="600">2</text>
+          <text x="82" y="46" font-size="11" font-weight="600">6</text>
+          <path d="M 55 152 C 70 85, 80 42, 95 42 C 122 42, 138 104, 160 104 C 178 104, 192 68, 206 20" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+          <circle cx="95" cy="42" r="3.5" fill="#dc2626"/>
+          <circle cx="160" cy="104" r="3.5" fill="#dc2626"/>
+        </svg>
+      `,
+
+      // Theory 2b: Two mini BBTs
+      theory2b: `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-3">
+          <div class="bg-white border border-slate-200 rounded-xl p-2.5">
+            <svg viewBox="0 0 240 112" class="w-full max-w-[240px] mx-auto">
+              <defs><marker id="mt1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/></marker></defs>
+              <rect x="1" y="1" width="238" height="110" fill="none" stroke="#cbd5e1"/>
+              <line x1="48" y1="1" x2="48" y2="111" stroke="#334155"/>
+              <line x1="1" y1="28" x2="239" y2="28" stroke="#334155"/>
+              <line x1="1" y1="54" x2="239" y2="54" stroke="#334155"/>
+              <text x="24" y="19" text-anchor="middle" font-size="12" font-style="italic">x</text>
+              <text x="24" y="45" text-anchor="middle" font-size="12" font-style="italic">f'(x)</text>
+              <text x="24" y="86" text-anchor="middle" font-size="12" font-style="italic">f(x)</text>
+              <text x="144" y="19" text-anchor="middle" font-size="12" font-weight="700">x₀</text>
+              <text x="95" y="46" text-anchor="middle" font-size="15" font-weight="700" fill="#dc2626">−</text>
+              <text x="144" y="45" text-anchor="middle" font-size="12">0</text>
+              <text x="192" y="46" text-anchor="middle" font-size="15" font-weight="700" fill="#2563eb">+</text>
+              <line x1="72" y1="66" x2="128" y2="96" stroke="#1e293b" stroke-width="1.3" marker-end="url(#mt1)"/>
+              <line x1="160" y1="96" x2="215" y2="66" stroke="#1e293b" stroke-width="1.3" marker-end="url(#mt1)"/>
+              <text x="144" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#16a34a">f(x₀) CT</text>
+            </svg>
+            <p class="text-xs text-center font-semibold text-emerald-700 mt-1">Đổi dấu (− → +): Cực tiểu</p>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-2.5">
+            <svg viewBox="0 0 240 112" class="w-full max-w-[240px] mx-auto">
+              <defs><marker id="mt2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/></marker></defs>
+              <rect x="1" y="1" width="238" height="110" fill="none" stroke="#cbd5e1"/>
+              <line x1="48" y1="1" x2="48" y2="111" stroke="#334155"/>
+              <line x1="1" y1="28" x2="239" y2="28" stroke="#334155"/>
+              <line x1="1" y1="54" x2="239" y2="54" stroke="#334155"/>
+              <text x="24" y="19" text-anchor="middle" font-size="12" font-style="italic">x</text>
+              <text x="24" y="45" text-anchor="middle" font-size="12" font-style="italic">f'(x)</text>
+              <text x="24" y="86" text-anchor="middle" font-size="12" font-style="italic">f(x)</text>
+              <text x="144" y="19" text-anchor="middle" font-size="12" font-weight="700">x₀</text>
+              <text x="95" y="46" text-anchor="middle" font-size="15" font-weight="700" fill="#2563eb">+</text>
+              <text x="144" y="45" text-anchor="middle" font-size="12">0</text>
+              <text x="192" y="46" text-anchor="middle" font-size="15" font-weight="700" fill="#dc2626">−</text>
+              <line x1="72" y1="96" x2="128" y2="66" stroke="#1e293b" stroke-width="1.3" marker-end="url(#mt2)"/>
+              <line x1="160" y1="66" x2="215" y2="96" stroke="#1e293b" stroke-width="1.3" marker-end="url(#mt2)"/>
+              <text x="144" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">f(x₀) CĐ</text>
+            </svg>
+            <p class="text-xs text-center font-semibold text-rose-600 mt-1">Đổi dấu (+ → −): Cực đại</p>
+          </div>
+        </div>
+      `,
+
+      // Q2b-1: BBT x: -inf, -2, 1, +inf; f': +, 0, -, 0, +; f: -inf / 3 \ -5 / +inf
+      q2b_1: `
+        <svg viewBox="0 0 420 140" class="w-full max-w-[420px] bg-white rounded-xl border border-slate-200">
+          <defs><marker id="b2b1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/></marker></defs>
+          <rect x="1" y="1" width="418" height="138" fill="none" stroke="#cbd5e1"/>
+          <line x1="65" y1="1" x2="65" y2="139" stroke="#334155" stroke-width="1.2"/>
+          <line x1="1" y1="34" x2="419" y2="34" stroke="#334155" stroke-width="1.2"/>
+          <line x1="1" y1="66" x2="419" y2="66" stroke="#334155" stroke-width="1.2"/>
+          <text x="32" y="22" text-anchor="middle" font-size="13" font-style="italic" font-weight="600">x</text>
+          <text x="32" y="54" text-anchor="middle" font-size="13" font-style="italic" font-weight="600">f'(x)</text>
+          <text x="32" y="106" text-anchor="middle" font-size="13" font-style="italic" font-weight="600">f(x)</text>
+          <text x="86" y="22" text-anchor="middle" font-size="13">−∞</text>
+          <text x="180" y="22" text-anchor="middle" font-size="13" font-weight="600">−2</text>
+          <text x="295" y="22" text-anchor="middle" font-size="13" font-weight="600">1</text>
+          <text x="396" y="22" text-anchor="middle" font-size="13">+∞</text>
+          <text x="132" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="#2563eb">+</text>
+          <text x="180" y="54" text-anchor="middle" font-size="13" font-weight="600">0</text>
+          <text x="237" y="54" text-anchor="middle" font-size="16" font-weight="700" fill="#dc2626">−</text>
+          <text x="295" y="54" text-anchor="middle" font-size="13" font-weight="600">0</text>
+          <text x="346" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="#2563eb">+</text>
+          <text x="86" y="128" text-anchor="middle" font-size="13">−∞</text>
+          <text x="180" y="84" text-anchor="middle" font-size="13" font-weight="700">3</text>
+          <text x="295" y="128" text-anchor="middle" font-size="13" font-weight="700">−5</text>
+          <text x="396" y="84" text-anchor="middle" font-size="13">+∞</text>
+          <line x1="100" y1="120" x2="168" y2="85" stroke="#1e293b" stroke-width="1.4" marker-end="url(#b2b1)"/>
+          <line x1="192" y1="86" x2="280" y2="120" stroke="#1e293b" stroke-width="1.4" marker-end="url(#b2b1)"/>
+          <line x1="310" y1="120" x2="380" y2="85" stroke="#1e293b" stroke-width="1.4" marker-end="url(#b2b1)"/>
+        </svg>
+      `,
+
+      // Q2b-2: Sign table of f'(x): -inf, -1, 0, 2, +inf; f': -, 0, +, 0, +, 0, -
+      q2b_2: `
+        <svg viewBox="0 0 440 72" class="w-full max-w-[440px] bg-white rounded-xl border border-slate-200">
+          <rect x="1" y="1" width="438" height="70" fill="none" stroke="#cbd5e1"/>
+          <line x1="65" y1="1" x2="65" y2="71" stroke="#334155" stroke-width="1.2"/>
+          <line x1="1" y1="36" x2="439" y2="36" stroke="#334155" stroke-width="1.2"/>
+          <text x="32" y="23" text-anchor="middle" font-size="13" font-style="italic" font-weight="600">x</text>
+          <text x="32" y="58" text-anchor="middle" font-size="13" font-style="italic" font-weight="600">f'(x)</text>
+          <!-- x -->
+          <text x="86" y="23" text-anchor="middle" font-size="13">−∞</text>
+          <text x="160" y="23" text-anchor="middle" font-size="13" font-weight="600">−1</text>
+          <text x="250" y="23" text-anchor="middle" font-size="13" font-weight="600">0</text>
+          <text x="340" y="23" text-anchor="middle" font-size="13" font-weight="600">2</text>
+          <text x="418" y="23" text-anchor="middle" font-size="13">+∞</text>
+          <!-- f'(x) -->
+          <text x="122" y="58" text-anchor="middle" font-size="16" font-weight="700" fill="#dc2626">−</text>
+          <text x="160" y="58" text-anchor="middle" font-size="13" font-weight="600">0</text>
+          <text x="205" y="58" text-anchor="middle" font-size="15" font-weight="700" fill="#2563eb">+</text>
+          <text x="250" y="58" text-anchor="middle" font-size="13" font-weight="600">0</text>
+          <text x="295" y="58" text-anchor="middle" font-size="15" font-weight="700" fill="#2563eb">+</text>
+          <text x="340" y="58" text-anchor="middle" font-size="13" font-weight="600">0</text>
+          <text x="380" y="58" text-anchor="middle" font-size="16" font-weight="700" fill="#dc2626">−</text>
+        </svg>
+      `,
+    };
+
+    // =========================================================
+    // 2. DỮ LIỆU 4 MỤC (LÝ THUYẾT + 40 CÂU HỎI CHUẨN SGK)
+    // =========================================================
+    const SECTIONS = [
+      // -------------------------------------------------------
+      // MỤC 1a
+      // -------------------------------------------------------
+      {
+        id: "1a",
+        shortTitle: "1a. Khái niệm tính đơn điệu",
+        fullTitle: "Mục 1a. Khái niệm tính đơn điệu của hàm số",
+        theoryHtml: `
+          <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+            <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/80">
+              <p class="font-bold text-navy mb-1">1. Định nghĩa trên tập $K$ (khoảng, đoạn hoặc nửa khoảng):</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li>Hàm số $y = f(x)$ <strong>đồng biến</strong> trên $K$ nếu $\\forall x_1, x_2 \\in K, x_1 < x_2 \\Rightarrow f(x_1) < f(x_2)$ (đồ thị <strong>đi lên</strong> từ trái sang phải).</li>
+                <li>Hàm số $y = f(x)$ <strong>nghịch biến</strong> trên $K$ nếu $\\forall x_1, x_2 \\in K, x_1 < x_2 \\Rightarrow f(x_1) > f(x_2)$ (đồ thị <strong>đi xuống</strong> từ trái sang phải).</li>
+              </ul>
+            </div>
+            ${SVGS.theory1a}
+            <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80">
+              <p class="font-bold text-emerald-800 mb-1">2. Ghi nhớ nhanh (Định lí về dấu của đạo hàm trên khoảng $K$):</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li>Nếu $f'(x) > 0$ với mọi $x \\in K$ thì hàm số $f(x)$ <strong>đồng biến</strong> trên khoảng $K$.</li>
+                <li>Nếu $f'(x) < 0$ với mọi $x \\in K$ thì hàm số $f(x)$ <strong>nghịch biến</strong> trên khoảng $K$.</li>
+                <li>Mở rộng: Nếu $f'(x) \\ge 0$ (hoặc $f'(x) \\le 0$) với mọi $x \\in K$ và $f'(x) = 0$ chỉ tại một số hữu hạn điểm thì hàm số vẫn đồng biến (nghịch biến) trên $K$. Nếu $f'(x) = 0, \\forall x \\in K$ thì hàm số không đổi trên $K$.</li>
+              </ul>
+            </div>
+          </div>
+        `,
+        mcq: [
+          {
+            id: "1a_q1",
+            level: "Nhận biết",
+            question: "Quan sát đồ thị hàm số $y = x^2$ như hình vẽ. Hàm số đồng biến trên khoảng nào dưới đây?",
+            svg: SVGS.q1a_1,
+            options: ["$(-\\infty; 0)$", "$(0; +\\infty)$", "$(-\\infty; +\\infty)$", "$(-1; 1)$"],
+            correct: 1,
+            explanation: "Trên khoảng $(0; +\\infty)$, đồ thị hàm số đi lên từ trái sang phải nên hàm số đồng biến trên $(0; +\\infty)$.",
+          },
+          {
+            id: "1a_q2",
+            level: "Nhận biết",
+            question: "Cho hàm số $y = f(x)$ có đạo hàm trên khoảng $K$. Khẳng định nào sau đây là đúng?",
+            options: [
+              "Nếu $f'(x) < 0$ với mọi $x \\in K$ thì hàm số đồng biến trên $K$.",
+              "Nếu $f'(x) > 0$ với mọi $x \\in K$ thì hàm số nghịch biến trên $K$.",
+              "Nếu $f'(x) > 0$ với mọi $x \\in K$ thì hàm số đồng biến trên $K$.",
+              "Nếu $f'(x) = 0$ với mọi $x \\in K$ thì hàm số đồng biến trên $K$.",
+            ],
+            correct: 2,
+            explanation: "Theo định lí SGK, nếu $f'(x) > 0$ với mọi $x \\in K$ thì hàm số $f(x)$ đồng biến trên khoảng $K$.",
+          },
+          {
+            id: "1a_q3",
+            level: "Nhận biết",
+            question: "Quan sát đồ thị hàm số $y = x^3 - 3x^2 + 2$ như hình vẽ. Hàm số nghịch biến trên khoảng nào?",
+            svg: SVGS.q1a_3,
+            options: ["$(-\\infty; 0)$", "$(0; 2)$", "$(2; +\\infty)$", "$(-2; 2)$"],
+            correct: 1,
+            explanation: "Từ $x = 0$ đến $x = 2$, đồ thị đi xuống từ trái sang phải nên hàm số nghịch biến trên khoảng $(0; 2)$.",
+          },
+          {
+            id: "1a_q4",
+            level: "Thông hiểu",
+            question: "Hàm số $y = x^2 - 4x + 2$ đồng biến trên khoảng nào sau đây?",
+            options: ["$(-\\infty; 2)$", "$(2; +\\infty)$", "$(-\\infty; 4)$", "$(4; +\\infty)$"],
+            correct: 1,
+            explanation: "Ta có $y' = 2x - 4$. Giải $y' > 0 \\Leftrightarrow 2x - 4 > 0 \\Leftrightarrow x > 2$. Vậy hàm số đồng biến trên $(2; +\\infty)$.",
+          },
+        ],
+        tf: [
+          {
+            id: "1a_q5",
+            level: "Nhận biết",
+            question: "Cho hàm số $y = |x|$ có đồ thị như hình vẽ. Xét tính đúng sai của các mệnh đề sau:",
+            svg: SVGS.q1a_5,
+            items: [
+              { key: "a", text: "Tập xác định của hàm số là $\\mathbb{R}$.", correct: true },
+              { key: "b", text: "Trên khoảng $(-\\infty; 0)$, đồ thị hàm số đi xuống từ trái sang phải.", correct: true },
+              { key: "c", text: "Hàm số nghịch biến trên khoảng $(0; +\\infty)$.", correct: false },
+              { key: "d", text: "Hàm số đồng biến trên khoảng $(1; 5)$.", correct: true },
+            ],
+            explanation: "Đồ thị đi xuống trên $(-\\infty; 0)$ (nghịch biến) và đi lên trên $(0; +\\infty)$ (đồng biến). Vì $(1; 5) \\subset (0; +\\infty)$ nên hàm số đồng biến trên $(1; 5)$.",
+          },
+          {
+            id: "1a_q6",
+            level: "Thông hiểu",
+            question: "Cho hàm số $y = -x^2 + 6x - 5$. Xét tính đúng sai của các mệnh đề sau:",
+            items: [
+              { key: "a", text: "Đạo hàm của hàm số là $y' = -2x + 6$.", correct: true },
+              { key: "b", text: "$y' = 0$ khi $x = 3$.", correct: true },
+              { key: "c", text: "Hàm số đồng biến trên khoảng $(3; +\\infty)$.", correct: false },
+              { key: "d", text: "Hàm số đồng biến trên khoảng $(-\\infty; 3)$.", correct: true },
+            ],
+            explanation: "$y' = -2x + 6$. Ta có $y' > 0 \\Leftrightarrow x < 3$ (đồng biến trên $(-\\infty; 3)$) và $y' < 0 \\Leftrightarrow x > 3$ (nghịch biến trên $(3; +\\infty)$).",
+          },
+        ],
+        short: [
+          {
+            id: "1a_q7",
+            level: "Nhận biết",
+            question: "Cho hàm số $y = x^2 - 6x + 5$. Biết hàm số đồng biến trên khoảng $(a; +\\infty)$ và nghịch biến trên khoảng $(-\\infty; a)$. Tìm giá trị của $a$.",
+            answer: "3",
+            explanation: "$y' = 2x - 6 = 0 \\Leftrightarrow x = 3$. $y' > 0$ khi $x > 3$ và $y' < 0$ khi $x < 3$, suy ra $a = 3$.",
+          },
+          {
+            id: "1a_q8",
+            level: "Nhận biết",
+            question: "Quan sát đồ thị hàm số $y = f(x)$ như hình vẽ. Biết hàm số nghịch biến trên khoảng $(a; b)$ lớn nhất. Tính tổng $a + b$.",
+            svg: SVGS.q1a_8,
+            answer: "1",
+            explanation: "Đồ thị đi xuống trên khoảng $(-1; 2)$ nên $a = -1, b = 2 \\Rightarrow a + b = -1 + 2 = 1$.",
+          },
+          {
+            id: "1a_q9",
+            level: "Thông hiểu",
+            question: "Cho hàm số $y = -x^2 + 8x - 7$. Biết hàm số đồng biến trên khoảng $(-\\infty; m)$ và nghịch biến trên khoảng $(m; +\\infty)$. Tìm giá trị của $m$.",
+            answer: "4",
+            explanation: "$y' = -2x + 8 = 0 \\Leftrightarrow x = 4$. $y' > 0$ khi $x < 4$ và $y' < 0$ khi $x > 4$, vậy $m = 4$.",
+          },
+          {
+            id: "1a_q10",
+            level: "Thông hiểu",
+            question: "Cho hàm số $y = f(x)$ có đạo hàm $f'(x) = 2x + 4$ với mọi $x \\in \\mathbb{R}$. Biết hàm số nghịch biến trên $(-\\infty; a)$ và đồng biến trên $(a; +\\infty)$. Tìm giá trị của $a$.",
+            answer: "-2",
+            explanation: "$f'(x) = 2x + 4 = 0 \\Leftrightarrow x = -2$. $f'(x) < 0$ khi $x < -2$ và $f'(x) > 0$ khi $x > -2$, vậy $a = -2$.",
+          },
+        ],
+      },
+
+      // -------------------------------------------------------
+      // MỤC 1b
+      // -------------------------------------------------------
+      {
+        id: "1b",
+        shortTitle: "1b. Xét tính đơn điệu bằng BBT",
+        fullTitle: "Mục 1b. Sử dụng bảng biến thiên xét tính đơn điệu của hàm số",
+        theoryHtml: `
+          <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+            <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/80">
+              <p class="font-bold text-navy mb-1.5">Quy tắc 4 bước xét tính đơn điệu của hàm số $y = f(x)$:</p>
+              <ol class="list-decimal pl-5 space-y-1">
+                <li><strong>Bước 1:</strong> Tìm tập xác định $D$ của hàm số.</li>
+                <li><strong>Bước 2:</strong> Tính đạo hàm $f'(x)$. Tìm các điểm $x_i$ mà tại đó $f'(x) = 0$ hoặc không tồn tại đạo hàm.</li>
+                <li><strong>Bước 3:</strong> Sắp xếp các điểm $x_i$ theo thứ tự tăng dần và lập <strong>Bảng biến thiên (BBT)</strong>.</li>
+                <li><strong>Bước 4:</strong> Nêu kết luận về các khoảng đồng biến ($f'(x) > 0$, mũi tên đi lên) và nghịch biến ($f'(x) < 0$, mũi tên đi xuống).</li>
+              </ol>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200">
+              <p class="font-bold text-amber-800 mb-1">⚠️ Lưu ý dễ nhầm:</p>
+              <p>Khi hàm số không xác định tại $x_0$ (có dấu hai gạch <code>||</code> trong BBT), ta kết luận hàm số đồng biến/nghịch biến trên từng khoảng tách rời nối bằng chữ <strong>"và"</strong>, <strong>KHÔNG</strong> dùng kí hiệu hợp $\\cup$.</p>
+            </div>
+          </div>
+        `,
+        mcq: [
+          {
+            id: "1b_q1",
+            level: "Nhận biết",
+            question: "Cho hàm số $y = f(x)$ có bảng biến thiên như hình vẽ. Hàm số đã cho đồng biến trên khoảng nào dưới đây?",
+            svg: SVGS.q1b_1,
+            options: ["$(-1; 2)$", "$(-\\infty; -1)$", "$(-1; 4)$", "$(-1; +\\infty)$"],
+            correct: 1,
+            explanation: "Dựa vào BBT, trên $(-\\infty; -1)$ có $f'(x) > 0$ (mũi tên đi lên) nên hàm số đồng biến trên $(-\\infty; -1)$.",
+          },
+          {
+            id: "1b_q2",
+            level: "Nhận biết",
+            question: "Cho hàm số $y = f(x)$ có bảng biến thiên như hình vẽ. Kết luận nào sau đây đúng?",
+            svg: SVGS.q1b_2,
+            options: [
+              "Hàm số nghịch biến trên $\\mathbb{R}$.",
+              "Hàm số nghịch biến trên $(-\\infty; 1) \\cup (1; +\\infty)$.",
+              "Hàm số nghịch biến trên các khoảng $(-\\infty; 1)$ và $(1; +\\infty)$.",
+              "Hàm số đồng biến trên các khoảng $(-\\infty; 1)$ và $(1; +\\infty)$.",
+            ],
+            correct: 2,
+            explanation: "Hàm số không xác định tại $x = 1$ và $f'(x) < 0$ trên từng khoảng nên ta kết luận nghịch biến trên các khoảng $(-\\infty; 1)$ và $(1; +\\infty)$ (không dùng dấu $\\cup$).",
+          },
+          {
+            id: "1b_q3",
+            level: "Thông hiểu",
+            question: "Cho hàm số $y = x^3 - 3x + 2$. Hàm số nghịch biến trên khoảng nào dưới đây?",
+            options: ["$(-\\infty; -1)$", "$(-1; 1)$", "$(1; +\\infty)$", "$(0; 2)$"],
+            correct: 1,
+            explanation: "$y' = 3x^2 - 3 = 0 \\Leftrightarrow x = -1$ hoặc $x = 1$. Dấu $y' < 0$ trong khoảng hai nghiệm $(-1; 1)$.",
+          },
+          {
+            id: "1b_q4",
+            level: "Thông hiểu",
+            question: "Cho hàm số $y = \\dfrac{2x - 1}{x + 1}$. Khẳng định nào sau đây đúng?",
+            options: [
+              "Hàm số đồng biến trên các khoảng $(-\\infty; -1)$ và $(-1; +\\infty)$.",
+              "Hàm số nghịch biến trên các khoảng $(-\\infty; -1)$ và $(-1; +\\infty)$.",
+              "Hàm số đồng biến trên $\\mathbb{R}$.",
+              "Hàm số nghịch biến trên $(-\\infty; 1)$.",
+            ],
+            correct: 0,
+            explanation: "TXĐ: $\\mathbb{R} \\setminus \\{-1\\}$. $y' = \\dfrac{2\\cdot 1 - (-1)\\cdot 1}{(x+1)^2} = \\dfrac{3}{(x+1)^2} > 0, \\forall x \\ne -1$.",
+          },
+        ],
+        tf: [
+          {
+            id: "1b_q5",
+            level: "Thông hiểu",
+            question: "Cho hàm số $y = \\dfrac{1}{3}x^3 - 2x^2 + 3x + 1$. Xét tính đúng sai của các mệnh đề sau:",
+            items: [
+              { key: "a", text: "Đạo hàm của hàm số là $y' = x^2 - 4x + 3$.", correct: true },
+              { key: "b", text: "Phương trình $y' = 0$ có hai nghiệm là $x = 1$ và $x = 3$.", correct: true },
+              { key: "c", text: "Hàm số nghịch biến trên khoảng $(1; 3)$.", correct: true },
+              { key: "d", text: "Hàm số đồng biến trên khoảng $(2; 4)$.", correct: false },
+            ],
+            explanation: "$y' = x^2 - 4x + 3 = 0 \\Leftrightarrow x = 1; x = 3$. Hàm đồng biến trên $(-\\infty; 1)$ và $(3; +\\infty)$, nghịch biến trên $(1; 3)$. Trên $(2; 4)$ có phần $(2; 3)$ nghịch biến nên d) Sai.",
+          },
+          {
+            id: "1b_q6",
+            level: "Thông hiểu",
+            question: "Cho hàm số $y = \\dfrac{x^2 - 2x + 5}{x - 1}$ có bảng biến thiên như hình vẽ. Xét tính đúng sai của các mệnh đề sau:",
+            svg: SVGS.q1b_6,
+            items: [
+              { key: "a", text: "Tập xác định của hàm số là $\\mathbb{R} \\setminus \\{1\\}$.", correct: true },
+              { key: "b", text: "Hàm số đồng biến trên khoảng $(-\\infty; -1)$.", correct: true },
+              { key: "c", text: "Hàm số nghịch biến trên khoảng $(-1; 3)$.", correct: false },
+              { key: "d", text: "Hàm số đồng biến trên khoảng $(3; +\\infty)$.", correct: true },
+            ],
+            explanation: "Hàm số không xác định tại $x = 1 \\in (-1; 3)$ nên chỉ nghịch biến trên từng khoảng $(-1; 1)$ và $(1; 3)$, do đó c) Sai.",
+          },
+        ],
+        short: [
+          {
+            id: "1b_q7",
+            level: "Nhận biết",
+            question: "Cho hàm số $y = f(x)$ có bảng biến thiên như hình vẽ. Biết hàm số đồng biến trên khoảng $(a; b)$ lớn nhất. Tính độ dài khoảng đó (giá trị $b - a$).",
+            svg: SVGS.q1b_7,
+            answer: "4",
+            explanation: "Hàm số đồng biến trên $(0; 4)$ nên $a = 0, b = 4 \\Rightarrow b - a = 4 - 0 = 4$.",
+          },
+          {
+            id: "1b_q8",
+            level: "Thông hiểu",
+            question: "Cho hàm số $y = x^3 - 3x^2 + 5$. Biết hàm số nghịch biến trên khoảng $(a; b)$ lớn nhất. Tính tổng $a + b$.",
+            answer: "2",
+            explanation: "$y' = 3x^2 - 6x = 0 \\Leftrightarrow x = 0$ hoặc $x = 2$. $y' < 0$ trên $(0; 2)$ nên $a = 0, b = 2 \\Rightarrow a + b = 2$.",
+          },
+          {
+            id: "1b_q9",
+            level: "Thông hiểu",
+            question: "Cho hàm số $y = -x^3 + 3x^2 - 1$. Hàm số đồng biến trên khoảng $(a; b)$ lớn nhất. Có bao nhiêu số nguyên nằm trong khoảng $(a; b)$?",
+            answer: "1",
+            explanation: "$y' = -3x^2 + 6x = 0 \\Leftrightarrow x = 0$ hoặc $x = 2$. $y' > 0$ trên $(0; 2)$. Trong khoảng $(0; 2)$ chỉ có 1 số nguyên là $x = 1$.",
+          },
+          {
+            id: "1b_q10",
+            level: "Thông hiểu",
+            question: "Cho hàm số $y = \\dfrac{x + 3}{x - 2}$. Biết đạo hàm của hàm số có dạng $y' = \\dfrac{m}{(x - 2)^2}$ với mọi $x \\ne 2$. Tìm giá trị của $m$.",
+            answer: "-5",
+            explanation: "$y' = \\dfrac{1\\cdot(-2) - 3\\cdot 1}{(x-2)^2} = \\dfrac{-5}{(x-2)^2} \\Rightarrow m = -5$.",
+          },
+        ],
+      },
+
+      // -------------------------------------------------------
+      // MỤC 2a
+      // -------------------------------------------------------
+      {
+        id: "2a",
+        shortTitle: "2a. Khái niệm cực trị",
+        fullTitle: "Mục 2a. Khái niệm cực trị của hàm số",
+        theoryHtml: `
+          <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+            <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/80">
+              <p class="font-bold text-navy mb-1">1. Nhận biết trên đồ thị:</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li><strong>Cực đại:</strong> Tại $x_0$, $f(x_0)$ lớn hơn mọi giá trị lân cận (hình ảnh <strong>đỉnh nhô lên</strong>).</li>
+                <li><strong>Cực tiểu:</strong> Tại $x_0$, $f(x_0)$ nhỏ hơn mọi giá trị lân cận (hình ảnh <strong>đáy lõm xuống</strong>).</li>
+              </ul>
+            </div>
+            ${SVGS.theory2a}
+            <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200">
+              <p class="font-bold text-amber-800 mb-1.5">⚠️ Phân biệt 3 khái niệm rất dễ nhầm:</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                <div class="bg-white p-2.5 rounded-lg border border-amber-200/80">
+                  <p class="font-bold text-slate-800">Điểm cực trị của hàm số</p>
+                  <p class="text-royal font-semibold mt-0.5">Là giá trị $x_0$</p>
+                </div>
+                <div class="bg-white p-2.5 rounded-lg border border-amber-200/80">
+                  <p class="font-bold text-slate-800">Giá trị cực trị ($y_{\\text{CĐ}}, y_{\\text{CT}}$)</p>
+                  <p class="text-rose-600 font-semibold mt-0.5">Là giá trị $y_0 = f(x_0)$</p>
+                </div>
+                <div class="bg-white p-2.5 rounded-lg border border-amber-200/80">
+                  <p class="font-bold text-slate-800">Điểm cực trị của đồ thị</p>
+                  <p class="text-emerald-700 font-semibold mt-0.5">Là toạ độ $M_0(x_0; y_0)$</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `,
+        mcq: [
+          {
+            id: "2a_q1",
+            level: "Nhận biết",
+            question: "Quan sát đồ thị hàm số $y = f(x)$ như hình vẽ. Điểm cực đại của <strong>hàm số</strong> là:",
+            svg: SVGS.q2a_1,
+            options: ["$x = -1$", "$x = 1$", "$y = 3$", "$M(-1; 3)$"],
+            correct: 0,
+            explanation: "Điểm cực đại của hàm số là hoành độ của đỉnh cực đại, tức $x = -1$.",
+          },
+          {
+            id: "2a_q2",
+            level: "Nhận biết",
+            question: "Quan sát đồ thị hàm số $y = f(x)$ như hình vẽ. <strong>Giá trị cực tiểu</strong> của hàm số bằng:",
+            svg: SVGS.q2a_2,
+            options: ["$2$", "$0$", "$-2$", "$(2; -2)$"],
+            correct: 2,
+            explanation: "Giá trị cực tiểu là tung độ tại đáy cực tiểu, tức $y_{\\text{CT}} = -2$.",
+          },
+          {
+            id: "2a_q3",
+            level: "Nhận biết",
+            question: "Quan sát đồ thị hàm số $y = f(x)$ như hình vẽ. Hàm số đã cho có bao nhiêu điểm cực trị?",
+            svg: SVGS.q2a_3,
+            options: ["$1$", "$2$", "$3$", "$4$"],
+            correct: 2,
+            explanation: "Đồ thị có 1 đỉnh cực đại tại $x = 0$ và 2 đáy cực tiểu tại $x = -1, x = 1$, tổng cộng 3 điểm cực trị.",
+          },
+          {
+            id: "2a_q4",
+            level: "Thông hiểu",
+            question: "Cho hàm số $y = f(x)$ đạt cực đại tại $x = -2$ và giá trị cực đại là $y_{\\text{CĐ}} = 5$. Toạ độ <strong>điểm cực đại của đồ thị hàm số</strong> là:",
+            options: ["$x = -2$", "$y = 5$", "$M(5; -2)$", "$M(-2; 5)$"],
+            correct: 3,
+            explanation: "Điểm cực đại của đồ thị hàm số là cặp tọa độ $(x_{\\text{CĐ}}; y_{\\text{CĐ}}) = (-2; 5)$.",
+          },
+        ],
+        tf: [
+          {
+            id: "2a_q5",
+            level: "Nhận biết",
+            question: "Quan sát đồ thị hàm số $y = x^3 + 3x^2 - 4$ như hình vẽ. Xét tính đúng sai của các mệnh đề sau:",
+            svg: SVGS.q2a_5,
+            items: [
+              { key: "a", text: "Hàm số đạt cực đại tại $x = -2$.", correct: true },
+              { key: "b", text: "Giá trị cực đại của hàm số bằng $0$.", correct: true },
+              { key: "c", text: "Điểm cực tiểu của hàm số là $x = -4$.", correct: false },
+              { key: "d", text: "Điểm cực tiểu của đồ thị hàm số là $(0; -4)$.", correct: true },
+            ],
+            explanation: "Đáy cực tiểu có toạ độ $(0; -4)$ nên điểm cực tiểu của hàm số là $x = 0$, còn $-4$ là giá trị cực tiểu.",
+          },
+          {
+            id: "2a_q6",
+            level: "Thông hiểu",
+            question: "Quan sát đồ thị hàm số $y = f(x)$ như hình vẽ. Xét tính đúng sai của các mệnh đề sau:",
+            svg: SVGS.q2a_6,
+            items: [
+              { key: "a", text: "Hàm số có $2$ điểm cực đại và $1$ điểm cực tiểu.", correct: true },
+              { key: "b", text: "Giá trị cực tiểu của hàm số là $y_{\\text{CT}} = 1$.", correct: true },
+              { key: "c", text: "Hàm số đạt cực đại tại $x = 4$.", correct: false },
+              { key: "d", text: "Tổng các điểm cực trị của hàm số bằng $0$.", correct: true },
+            ],
+            explanation: "Các điểm cực trị là $x = -1, x = 0, x = 1$ (tổng bằng $0$). Giá trị $4$ là giá trị cực đại, không phải điểm cực đại.",
+          },
+        ],
+        short: [
+          {
+            id: "2a_q7",
+            level: "Nhận biết",
+            question: "Quan sát đồ thị hàm số $y = f(x)$ như hình vẽ. Giá trị cực đại của hàm số bằng bao nhiêu?",
+            svg: SVGS.q2a_7,
+            answer: "5",
+            explanation: "Tung độ đỉnh cực đại là $y_{\\text{CĐ}} = 5$.",
+          },
+          {
+            id: "2a_q8",
+            level: "Nhận biết",
+            question: "Quan sát đồ thị hàm số $y = f(x)$ như hình vẽ. Điểm cực tiểu của hàm số là $x_0$. Tìm $x_0$.",
+            svg: SVGS.q2a_8,
+            answer: "3",
+            explanation: "Hoành độ đáy cực tiểu là $x_0 = 3$.",
+          },
+          {
+            id: "2a_q9",
+            level: "Thông hiểu",
+            question: "Quan sát đồ thị hàm số $y = f(x)$ như hình vẽ. Tính hiệu $y_{\\text{CĐ}} - y_{\\text{CT}}$.",
+            svg: SVGS.q2a_9,
+            answer: "4",
+            explanation: "Ta có $y_{\\text{CĐ}} = 6, y_{\\text{CT}} = 2 \\Rightarrow y_{\\text{CĐ}} - y_{\\text{CT}} = 6 - 2 = 4$.",
+          },
+          {
+            id: "2a_q10",
+            level: "Thông hiểu",
+            question: "Cho hàm số $y = f(x)$ có đồ thị nhận $A(1; 3)$ làm điểm cực đại và $B(-1; -1)$ làm điểm cực tiểu. Tính tổng hoành độ và tung độ của điểm cực đại $A$.",
+            answer: "4",
+            explanation: "Điểm cực đại là $A(1; 3)$ nên tổng hoành độ và tung độ là $1 + 3 = 4$.",
+          },
+        ],
+      },
+
+      // -------------------------------------------------------
+      // MỤC 2b
+      // -------------------------------------------------------
+      {
+        id: "2b",
+        shortTitle: "2b. Cách tìm cực trị",
+        fullTitle: "Mục 2b. Cách tìm cực trị của hàm số",
+        theoryHtml: `
+          <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+            <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/80">
+              <p class="font-bold text-navy mb-1">1. Định lí đổi dấu đạo hàm (khi $f(x)$ liên tục tại $x_0$):</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li>$f'(x)$ đổi dấu từ <strong>$-$ sang $+$</strong> qua $x_0 \\Rightarrow x_0$ là <strong>điểm cực tiểu</strong>.</li>
+                <li>$f'(x)$ đổi dấu từ <strong>$+$ sang $-$</strong> qua $x_0 \\Rightarrow x_0$ là <strong>điểm cực đại</strong>.</li>
+                <li>Nếu $f'(x_0) = 0$ nhưng $f'(x)$ <strong>không đổi dấu</strong> qua $x_0$ (như $y = x^3$ tại $x = 0$) $\\Rightarrow x_0$ <strong>không phải</strong> điểm cực trị.</li>
+              </ul>
+            </div>
+            ${SVGS.theory2b}
+            <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80">
+              <p class="font-bold text-emerald-800 mb-1">2. Quy tắc 4 bước tìm cực trị:</p>
+              <p>(1) Tìm TXĐ $\\rightarrow$ (2) Tính $f'(x)$ và tìm điểm $f'(x) = 0$ hoặc không tồn tại $\\rightarrow$ (3) Lập BBT $\\rightarrow$ (4) Kết luận các cực trị.</p>
+            </div>
+          </div>
+        `,
+        mcq: [
+          {
+            id: "2b_q1",
+            level: "Nhận biết",
+            question: "Cho hàm số $y = f(x)$ liên tục trên $\\mathbb{R}$ có bảng biến thiên như hình vẽ. Hàm số đạt cực tiểu tại điểm nào?",
+            svg: SVGS.q2b_1,
+            options: ["$x = -2$", "$x = 1$", "$x = 3$", "$x = -5$"],
+            correct: 1,
+            explanation: "Qua $x = 1$, $f'(x)$ đổi dấu từ âm ($-$) sang dương ($+$) nên hàm số đạt cực tiểu tại $x = 1$.",
+          },
+          {
+            id: "2b_q2",
+            level: "Nhận biết",
+            question: "Cho hàm số $y = f(x)$ liên tục trên $\\mathbb{R}$ có bảng xét dấu của đạo hàm $f'(x)$ như hình vẽ. Số điểm cực trị của hàm số đã cho là:",
+            svg: SVGS.q2b_2,
+            options: ["$1$", "$2$", "$3$", "$4$"],
+            correct: 1,
+            explanation: "$f'(x)$ đổi dấu tại 2 điểm $x = -1$ ($-$ sang $+$) và $x = 2$ ($+$ sang $-$). Tại $x = 0$ không đổi dấu nên không phải cực trị.",
+          },
+          {
+            id: "2b_q3",
+            level: "Thông hiểu",
+            question: "Hàm số nào dưới đây <strong>không có</strong> cực trị?",
+            options: ["$y = x^2 - 2x$", "$y = x^3 - 3x$", "$y = \\dfrac{x + 1}{x - 1}$", "$y = x^4 - 2x^2$"],
+            correct: 2,
+            explanation: "Hàm số $y = \\dfrac{x + 1}{x - 1}$ có $y' = \\dfrac{-2}{(x-1)^2} < 0$ với mọi $x \\ne 1$ nên không đổi dấu, do đó không có cực trị.",
+          },
+          {
+            id: "2b_q4",
+            level: "Thông hiểu",
+            question: "Giá trị cực đại của hàm số $y = x^3 - 3x + 4$ bằng:",
+            options: ["$-1$", "$2$", "$6$", "$4$"],
+            correct: 2,
+            explanation: "$y' = 3x^2 - 3 = 0 \\Leftrightarrow x = \\pm 1$. Qua $x = -1$, $y'$ đổi dấu từ $+$ sang $-$ nên hàm số đạt cực đại tại $x = -1$ với $y_{\\text{CĐ}} = (-1)^3 - 3(-1) + 4 = 6$.",
+          },
+        ],
+        tf: [
+          {
+            id: "2b_q5",
+            level: "Thông hiểu",
+            question: "Cho hàm số $y = x^3 - 6x^2 + 9x + 1$. Xét tính đúng sai của các mệnh đề sau:",
+            items: [
+              { key: "a", text: "Đạo hàm của hàm số là $y' = 3x^2 - 12x + 9$.", correct: true },
+              { key: "b", text: "Hàm số đạt cực đại tại $x = 1$.", correct: true },
+              { key: "c", text: "Giá trị cực tiểu của hàm số bằng $3$.", correct: false },
+              { key: "d", text: "Điểm cực đại của đồ thị hàm số là $(1; 5)$.", correct: true },
+            ],
+            explanation: "$y' = 3x^2 - 12x + 9 = 0 \\Leftrightarrow x = 1$ hoặc $x = 3$. Cực đại tại $x = 1, y_{\\text{CĐ}} = 5$; cực tiểu tại $x = 3, y_{\\text{CT}} = 1$.",
+          },
+          {
+            id: "2b_q6",
+            level: "Thông hiểu",
+            question: "Cho hàm số $y = x^4 - 2x^2 + 3$. Xét tính đúng sai của các mệnh đề sau:",
+            items: [
+              { key: "a", text: "Phương trình $y' = 0$ có $3$ nghiệm phân biệt.", correct: true },
+              { key: "b", text: "Hàm số có $2$ điểm cực đại và $1$ điểm cực tiểu.", correct: false },
+              { key: "c", text: "Giá trị cực đại của hàm số bằng $3$.", correct: true },
+              { key: "d", text: "Giá trị cực tiểu của hàm số bằng $2$.", correct: true },
+            ],
+            explanation: "$y' = 4x^3 - 4x = 0 \\Leftrightarrow x \\in \\{-1; 0; 1\\}$. Dấu $y'$ là $-, +, -, +$ nên hàm số có 1 điểm cực đại ($x = 0, y_{\\text{CĐ}} = 3$) và 2 điểm cực tiểu ($x = \\pm 1, y_{\\text{CT}} = 2$).",
+          },
+        ],
+        short: [
+          {
+            id: "2b_q7",
+            level: "Nhận biết",
+            question: "Cho hàm số $y = f(x)$ có đạo hàm $f'(x) = (x - 1)(x + 2)$ với mọi $x \\in \\mathbb{R}$. Hàm số đạt cực tiểu tại điểm $x_0$. Tìm giá trị của $x_0$.",
+            answer: "1",
+            explanation: "$f'(x) = 0 \\Leftrightarrow x = -2$ hoặc $x = 1$. $f'(x)$ đổi dấu từ $-$ sang $+$ qua $x = 1$ nên $x_0 = 1$.",
+          },
+          {
+            id: "2b_q8",
+            level: "Thông hiểu",
+            question: "Tìm giá trị cực tiểu của hàm số $y = x^2 - 4x + 7$.",
+            answer: "3",
+            explanation: "$y' = 2x - 4 = 0 \\Leftrightarrow x = 2$. Qua $x = 2$, $y'$ đổi dấu từ $-$ sang $+$ nên $y_{\\text{CT}} = 2^2 - 4\\cdot 2 + 7 = 3$.",
+          },
+          {
+            id: "2b_q9",
+            level: "Thông hiểu",
+            question: "Cho hàm số $y = x^3 - 3x^2 + 2$. Tính tổng giá trị cực đại và giá trị cực tiểu của hàm số ($y_{\\text{CĐ}} + y_{\\text{CT}}$).",
+            answer: "0",
+            explanation: "$y' = 3x^2 - 6x = 0 \\Leftrightarrow x = 0$ hoặc $x = 2$. Ta có $y_{\\text{CĐ}} = y(0) = 2$, $y_{\\text{CT}} = y(2) = -2 \\Rightarrow 2 + (-2) = 0$.",
+          },
+          {
+            id: "2b_q10",
+            level: "Thông hiểu",
+            question: "Một vật được phóng thẳng đứng lên trên có độ cao $h$ (mét) sau $t$ giây được cho bởi công thức $h(t) = 2 + 20t - 5t^2$ ($t \\ge 0$). Hỏi tại thời điểm $t$ bằng bao nhiêu giây thì vật đạt độ cao lớn nhất?",
+            answer: "2",
+            explanation: "$h'(t) = 20 - 10t = 0 \\Leftrightarrow t = 2$. Qua $t = 2$, $h'(t)$ đổi dấu từ $+$ sang $-$ nên vật đạt độ cao lớn nhất tại $t = 2$ giây.",
+          },
+        ],
+      },
+    ];
+
+    // =========================================================
+    // 3. STATE MANAGEMENT
+    // =========================================================
+    let activeSectionId = "1a";
+    let theoryExpanded = { "1a": true, "1b": true, "2a": true, "2b": true };
+
+    // State per section: { mcq: {}, tf: {}, short: {}, graded: false, score: null, correctCount: 0 }
+    let sectionStates = {};
+
+    function safeGetJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSetJSON(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {
+        console.error("Lỗi lưu localStorage:", e);
+      }
+    }
+
+    function initStates() {
+      const saved = safeGetJSON(STORAGE_KEYS.BAI1_STATE, {});
+      SECTIONS.forEach((sec) => {
+        sectionStates[sec.id] = saved[sec.id] || {
+          mcq: {},
+          tf: {},
+          short: {},
+          graded: false,
+          score: null,
+          correctCount: 0,
+        };
+      });
+    }
+
+    function persistStates() {
+      safeSetJSON(STORAGE_KEYS.BAI1_STATE, sectionStates);
+    }
+
+    // =========================================================
+    // 4. STUDENT INFO SYNC (WITH index.html)
+    // =========================================================
+    const studentNameInput = document.getElementById("studentName");
+    const studentClassInput = document.getElementById("studentClass");
+    const savedBadge = document.getElementById("savedBadge");
+
+    function loadStudentInfo() {
+      const info = safeGetJSON(STORAGE_KEYS.STUDENT, {});
+      studentNameInput.value = info.name || info.hoTen || "";
+      studentClassInput.value = info.className || info.lop || "";
+      updateSavedBadge();
+    }
+
+    function saveStudentInfo() {
+      const name = studentNameInput.value.trim();
+      const className = studentClassInput.value.trim().toUpperCase();
+      safeSetJSON(STORAGE_KEYS.STUDENT, { name, className, hoTen: name, lop: className });
+      updateSavedBadge();
+    }
+
+    function updateSavedBadge() {
+      const ok = studentNameInput.value.trim().length > 0 && studentClassInput.value.trim().length > 0;
+      savedBadge.classList.toggle("hidden", !ok);
+      savedBadge.classList.toggle("inline-flex", ok);
+    }
+
+    studentNameInput.addEventListener("input", saveStudentInfo);
+    studentClassInput.addEventListener("input", () => {
+      studentClassInput.value = studentClassInput.value.toUpperCase();
+      saveStudentInfo();
+    });
+
+    // =========================================================
+    // 5. TOAST & MODAL HELPERS (NO alert/confirm)
+    // =========================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 3000);
+    }
+
+    const infoModal = document.getElementById("infoModal");
+    const infoModalTitle = document.getElementById("infoModalTitle");
+    const infoModalBody = document.getElementById("infoModalBody");
+    document.getElementById("closeInfoModalBtn").addEventListener("click", () => infoModal.classList.add("hidden"));
+    infoModal.addEventListener("click", (e) => {
+      if (e.target === infoModal) infoModal.classList.add("hidden");
+    });
+
+    function showInfoModal(title, htmlBody) {
+      infoModalTitle.textContent = title;
+      infoModalBody.innerHTML = htmlBody;
+      infoModal.classList.remove("hidden");
+    }
+
+    // =========================================================
+    // 6. KATEX RENDERER
+    // =========================================================
+    function renderMath(container) {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(container || document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false },
+          ],
+          throwOnError: false,
+        });
+      }
+    }
+
+    // =========================================================
+    // 7. RENDER TABS & HEADER SUMMARY
+    // =========================================================
+    function updateOverallSummary() {
+      const gradedScores = SECTIONS.map((s) => sectionStates[s.id].score).filter((v) => v !== null && v !== undefined);
+      const countEl = document.getElementById("headerProgressCount");
+      const avgEl = document.getElementById("headerAvgScore");
+      const syncText = document.getElementById("syncSummaryText");
+
+      countEl.textContent = `${gradedScores.length}/4 mục`;
+
+      if (gradedScores.length > 0) {
+        const avg = gradedScores.reduce((a, b) => a + b, 0) / gradedScores.length;
+        const avgRounded = Number(avg.toFixed(1));
+        avgEl.textContent = avgRounded.toFixed(1);
+        syncText.textContent = `Em đã hoàn thành ${gradedScores.length}/4 mục với điểm trung bình ${avgRounded.toFixed(1)}/10đ. Kết quả đã được lưu tự động vào Trang chủ.`;
+
+        // Sync to localStorage keys read by index.html
+        const progress = safeGetJSON(STORAGE_KEYS.PROGRESS, {});
+        progress[LESSON_ID] = avgRounded;
+        safeSetJSON(STORAGE_KEYS.PROGRESS, progress);
+
+        const scores = safeGetJSON(STORAGE_KEYS.SCORES, {});
+        scores[LESSON_ID] = {
+          score: avgRounded,
+          date: new Date().toLocaleString("vi-VN"),
+          details: {
+            "1a": sectionStates["1a"].score,
+            "1b": sectionStates["1b"].score,
+            "2a": sectionStates["2a"].score,
+            "2b": sectionStates["2b"].score,
+          },
+        };
+        safeSetJSON(STORAGE_KEYS.SCORES, scores);
+      } else {
+        avgEl.textContent = "--";
+        syncText.textContent = "Hoàn thành từng mục để hệ thống tự động tính điểm trung bình và lưu vào Trang chủ.";
+      }
+    }
+
+    function renderTabs() {
+      const container = document.getElementById("sectionTabs");
+      container.innerHTML = SECTIONS.map((sec) => {
+        const st = sectionStates[sec.id];
+        const isActive = sec.id === activeSectionId;
+        const badge = st.graded
+          ? `<span class="ml-1.5 px-2 py-0.5 rounded-full text-[11px] font-bold ${isActive ? "bg-white/20 text-white" : "bg-emerald-50 text-emerald-700 border border-emerald-200"}">${st.score.toFixed(1)}/10đ</span>`
+          : `<span class="ml-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium ${isActive ? "bg-white/15 text-blue-100" : "bg-slate-100 text-slate-500"}">Chưa làm</span>`;
+
+        return `
+          <button
+            type="button"
+            data-sec="${sec.id}"
+            class="shrink-0 inline-flex items-center px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer ${
+              isActive
+                ? "bg-royal text-white shadow-sm"
+                : "bg-slate-50 text-slate-700 hover:bg-blue-50 hover:text-royal"
+            }"
+          >
+            <span>${sec.shortTitle}</span>
+            ${badge}
+          </button>
+        `;
+      }).join("");
+
+      container.querySelectorAll("button[data-sec]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeSectionId = btn.getAttribute("data-sec");
+          renderTabs();
+          renderActiveSection();
+          window.scrollTo({ top: 180, behavior: "smooth" });
+        });
+      });
+    }
+
+    // =========================================================
+    // 8. RENDER ACTIVE SECTION (THEORY + 3 PARTS OF QUIZ)
+    // =========================================================
+    function renderActiveSection() {
+      const sec = SECTIONS.find((s) => s.id === activeSectionId);
+      const st = sectionStates[sec.id];
+      const isExpanded = theoryExpanded[sec.id];
+      const secIdx = SECTIONS.findIndex((s) => s.id === activeSectionId);
+      const nextSec = SECTIONS[secIdx + 1] || null;
+
+      // Result Banner (if graded)
+      let resultBannerHtml = "";
+      if (st.graded) {
+        const isHigh = st.score >= 8.0;
+        const isPass = st.score >= 5.0;
+        const bannerStyle = isHigh
+          ? "bg-emerald-50 border-emerald-300 text-emerald-900"
+          : isPass
+          ? "bg-blue-50 border-blue-300 text-blue-900"
+          : "bg-amber-50 border-amber-300 text-amber-900";
+        const msg = isHigh
+          ? "🎉 Xuất sắc! Em nắm rất vững kiến thức mục này!"
+          : isPass
+          ? "👍 Khá tốt! Em hãy xem lại các câu chưa đúng để đạt điểm tối đa nhé."
+          : "💪 Cố gắng lên nhé! Em hãy đọc kỹ phần giải thích bên dưới và làm lại mục này.";
+
+        resultBannerHtml = `
+          <div id="resultBanner" class="rounded-2xl border-2 p-4 sm:p-5 ${bannerStyle} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider opacity-80">Kết quả ${sec.shortTitle}</p>
+              <p class="text-base sm:text-lg font-extrabold mt-0.5">${msg}</p>
+            </div>
+            <div class="px-5 py-2.5 rounded-xl bg-white/80 border border-current/15 text-center shrink-0">
+              <span class="text-2xl sm:text-3xl font-extrabold">${st.score.toFixed(2).replace(/\.00$/, ".0")}</span>
+              <span class="text-sm font-bold opacity-75"> / 10đ</span>
+            </div>
+          </div>
+        `;
+      }
+
+      // Phần I: MCQ (4 câu)
+      const mcqHtml = sec.mcq
+        .map((q, idx) => {
+          const userAns = st.mcq[q.id];
+          const letters = ["A", "B", "C", "D"];
+          const optionsHtml = q.options
+            .map((opt, oIdx) => {
+              const isSelected = userAns === oIdx;
+              let cls = "border-slate-200 bg-white text-slate-700";
+              if (st.graded) {
+                if (oIdx === q.correct) {
+                  cls = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold ring-1 ring-emerald-400";
+                } else if (isSelected && oIdx !== q.correct) {
+                  cls = "border-rose-400 bg-rose-50 text-rose-800 ring-1 ring-rose-300";
+                }
+              } else if (isSelected) {
+                cls = "border-royal bg-blue-50 text-navy font-semibold ring-1 ring-blue-400";
+              }
+              return `
+                <button
+                  type="button"
+                  data-type="mcq"
+                  data-qid="${q.id}"
+                  data-val="${oIdx}"
+                  class="opt-card ${st.graded ? "locked cursor-default" : "cursor-pointer"} text-left w-full px-3.5 py-3 rounded-xl border ${cls} flex items-start gap-2.5 text-sm"
+                >
+                  <span class="w-6 h-6 rounded-full shrink-0 flex items-center justify-center text-xs font-bold ${
+                    isSelected ? "bg-royal text-white" : "bg-slate-100 text-slate-600"
+                  }">${letters[oIdx]}</span>
+                  <span class="pt-0.5 leading-snug">${opt}</span>
+                </button>
+              `;
+            })
+            .join("");
+
+          const expHtml = st.graded
+            ? `<div class="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700">
+                 <span class="font-bold ${userAns === q.correct ? "text-emerald-700" : "text-rose-600"}">
+                   ${userAns === q.correct ? "✓ Chính xác (+0.75đ)" : `✗ Chưa đúng (Đáp án: ${letters[q.correct]})`}
+                 </span> — ${q.explanation}
+               </div>`
+            : "";
+
+          return `
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-bold text-royal bg-blue-50 px-2.5 py-0.5 rounded-full">Câu ${idx + 1}</span>
+                <span class="text-[11px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">${q.level}</span>
+              </div>
+              <p class="text-sm sm:text-[15px] font-semibold text-slate-800 leading-relaxed mb-3">${q.question}</p>
+              ${q.svg ? `<div class="svg-box my-3">${q.svg}</div>` : ""}
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${optionsHtml}</div>
+              ${expHtml}
+            </div>
+          `;
+        })
+        .join("");
+
+      // Phần II: Đúng / Sai (2 câu)
+      const tfHtml = sec.tf
+        .map((q, idx) => {
+          const userMap = st.tf[q.id] || {};
+          let rightSubCount = 0;
+          const rowsHtml = q.items
+            .map((item) => {
+              const val = userMap[item.key]; // true | false | undefined
+              if (st.graded && val === item.correct) rightSubCount++;
+
+              const trueCls =
+                val === true
+                  ? st.graded
+                    ? item.correct === true
+                      ? "bg-emerald-600 text-white border-emerald-600"
+                      : "bg-rose-600 text-white border-rose-600"
+                    : "bg-royal text-white border-royal"
+                  : "bg-white text-slate-600 border-slate-300 hover:border-blue-400";
+
+              const falseCls =
+                val === false
+                  ? st.graded
+                    ? item.correct === false
+                      ? "bg-emerald-600 text-white border-emerald-600"
+                      : "bg-rose-600 text-white border-rose-600"
+                    : "bg-royal text-white border-royal"
+                  : "bg-white text-slate-600 border-slate-300 hover:border-blue-400";
+
+              const statusIcon = st.graded
+                ? val === item.correct
+                  ? `<span class="text-emerald-600 font-bold text-xs ml-1">✓</span>`
+                  : `<span class="text-rose-600 font-bold text-xs ml-1">✗ (${item.correct ? "Đúng" : "Sai"})</span>`
+                : "";
+
+              return `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 rounded-xl bg-slate-50/70 border border-slate-200/80">
+                  <div class="text-sm text-slate-800 leading-snug">
+                    <span class="font-bold text-navy mr-1">${item.key})</span>
+                    <span>${item.text}</span>
+                    ${statusIcon}
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      data-type="tf"
+                      data-qid="${q.id}"
+                      data-key="${item.key}"
+                      data-val="true"
+                      class="px-3.5 py-1.5 rounded-lg border text-xs font-bold transition ${st.graded ? "cursor-default" : "cursor-pointer"} ${trueCls}"
+                    >Đúng</button>
+                    <button
+                      type="button"
+                      data-type="tf"
+                      data-qid="${q.id}"
+                      data-key="${item.key}"
+                      data-val="false"
+                      class="px-3.5 py-1.5 rounded-lg border text-xs font-bold transition ${st.graded ? "cursor-default" : "cursor-pointer"} ${falseCls}"
+                    >Sai</button>
+                  </div>
+                </div>
+              `;
+            })
+            .join("");
+
+          const tfPointsMap = [0, 0.15, 0.375, 0.75, 1.5];
+          const earned = tfPointsMap[rightSubCount] || 0;
+          const expHtml = st.graded
+            ? `<div class="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700">
+                 <span class="font-bold ${rightSubCount === 4 ? "text-emerald-700" : "text-blue-700"}">
+                   Đúng ${rightSubCount}/4 ý (+${earned}đ)
+                 </span> — ${q.explanation}
+               </div>`
+            : "";
+
+          return `
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full">Câu ${idx + 5}</span>
+                <span class="text-[11px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">${q.level}</span>
+              </div>
+              <p class="text-sm sm:text-[15px] font-semibold text-slate-800 leading-relaxed mb-3">${q.question}</p>
+              ${q.svg ? `<div class="svg-box my-3">${q.svg}</div>` : ""}
+              <div class="space-y-2">${rowsHtml}</div>
+              ${expHtml}
+            </div>
+          `;
+        })
+        .join("");
+
+      // Phần III: Trả lời ngắn (4 câu)
+      const shortHtml = sec.short
+        .map((q, idx) => {
+          const val = st.short[q.id] || "";
+          const isCorrect = st.graded && normalizeAnswer(val) === normalizeAnswer(q.answer);
+          const inputCls = st.graded
+            ? isCorrect
+              ? "border-emerald-500 bg-emerald-50 text-emerald-900 font-bold"
+              : "border-rose-400 bg-rose-50 text-rose-800 font-bold"
+            : "border-slate-300 bg-white text-slate-800 focus:border-royal focus:ring-2 focus:ring-blue-500/25";
+
+          const expHtml = st.graded
+            ? `<div class="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700">
+                 <span class="font-bold ${isCorrect ? "text-emerald-700" : "text-rose-600"}">
+                   ${isCorrect ? "✓ Chính xác (+1.0đ)" : `✗ Chưa đúng (Đáp án: ${q.answer})`}
+                 </span> — ${q.explanation}
+               </div>`
+            : "";
+
+          return `
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full">Câu ${idx + 7}</span>
+                <span class="text-[11px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">${q.level}</span>
+              </div>
+              <p class="text-sm sm:text-[15px] font-semibold text-slate-800 leading-relaxed mb-3">${q.question}</p>
+              ${q.svg ? `<div class="svg-box my-3">${q.svg}</div>` : ""}
+              <div class="flex flex-wrap items-center gap-2.5">
+                <label class="text-xs font-semibold text-slate-600">Đáp số:</label>
+                <input
+                  type="text"
+                  maxlength="4"
+                  inputmode="decimal"
+                  data-type="short"
+                  data-qid="${q.id}"
+                  value="${val}"
+                  ${st.graded ? "disabled" : ""}
+                  placeholder="VD: -2"
+                  class="w-32 px-3.5 py-2 rounded-xl border text-center text-base font-bold tracking-wider focus:outline-none transition ${inputCls}"
+                />
+                <span class="text-[11px] text-slate-400">(Tối đa 4 ký tự số)</span>
+              </div>
+              ${expHtml}
+            </div>
+          `;
+        })
+        .join("");
+
+      const container = document.getElementById("sectionContent");
+      container.innerHTML = `
+        ${resultBannerHtml}
+
+        <!-- PHẦN A: TÓM TẮT LÝ THUYẾT -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <button
+            id="toggleTheoryBtn"
+            type="button"
+            class="w-full px-5 py-4 bg-slate-50/80 hover:bg-slate-100/80 flex items-center justify-between gap-3 text-left transition cursor-pointer"
+          >
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-royal text-white text-xs font-extrabold flex items-center justify-center">A</span>
+              <div>
+                <h2 class="text-sm sm:text-base font-bold text-navy">${sec.fullTitle} — Tóm tắt lý thuyết</h2>
+                <p class="text-xs text-slate-500">Đọc nhanh kiến thức trọng tâm trước khi làm 10 câu luyện tập</p>
+              </div>
+            </div>
+            <span class="text-slate-500 font-bold text-sm shrink-0">${isExpanded ? "Thu gọn ▲" : "Mở rộng ▼"}</span>
+          </button>
+          <div id="theoryBody" class="${isExpanded ? "block" : "hidden"} px-5 py-4 border-t border-slate-200">
+            ${sec.theoryHtml}
+          </div>
+        </section>
+
+        <!-- PHẦN B: BÀI TẬP LUYỆN TẬP -->
+        <section class="space-y-5">
+          <!-- Phần I -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+              <h3 class="text-sm sm:text-base font-extrabold text-navy">Phần I. Trắc nghiệm nhiều phương án lựa chọn (4 câu)</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-royal border border-blue-200">0.75 điểm / câu • Tổng 3.0đ</span>
+            </div>
+            ${mcqHtml}
+          </div>
+
+          <!-- Phần II -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+              <h3 class="text-sm sm:text-base font-extrabold text-indigo-900">Phần II. Trắc nghiệm Đúng / Sai (2 câu)</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">1 ý: 0.15đ • 2 ý: 0.375đ • 3 ý: 0.75đ • 4 ý: 1.5đ</span>
+            </div>
+            ${tfHtml}
+          </div>
+
+          <!-- Phần III -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+              <h3 class="text-sm sm:text-base font-extrabold text-teal-900">Phần III. Trắc nghiệm trả lời ngắn (4 câu)</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200">1.0 điểm / câu • Tổng 4.0đ</span>
+            </div>
+            ${shortHtml}
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+            <div class="flex flex-wrap items-center gap-2.5">
+              ${
+                !st.graded
+                  ? `<button id="gradeBtn" type="button" class="px-5 py-2.5 rounded-xl bg-royal hover:bg-blue-700 text-white text-sm font-bold shadow-sm transition cursor-pointer">✓ Chấm điểm mục này</button>`
+                  : `<button id="retryBtn" type="button" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold shadow-sm transition cursor-pointer">↺ Làm lại mục này</button>`
+              }
+            </div>
+            ${
+              nextSec
+                ? `<button id="nextSecBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition cursor-pointer">Chuyển sang ${nextSec.shortTitle} →</button>`
+                : `<a href="index.html" class="px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-sm font-semibold transition no-underline">Hoàn thành • Về Trang chủ →</a>`
+            }
+          </div>
+        </section>
+      `;
+
+      // Bind events
+      document.getElementById("toggleTheoryBtn").addEventListener("click", () => {
+        theoryExpanded[sec.id] = !theoryExpanded[sec.id];
+        renderActiveSection();
+      });
+
+      if (!st.graded) {
+        container.querySelectorAll('button[data-type="mcq"]').forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const qid = btn.getAttribute("data-qid");
+            const val = Number(btn.getAttribute("data-val"));
+            st.mcq[qid] = val;
+            persistStates();
+            renderActiveSection();
+          });
+        });
+
+        container.querySelectorAll('button[data-type="tf"]').forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const qid = btn.getAttribute("data-qid");
+            const key = btn.getAttribute("data-key");
+            const val = btn.getAttribute("data-val") === "true";
+            if (!st.tf[qid]) st.tf[qid] = {};
+            st.tf[qid][key] = val;
+            persistStates();
+            renderActiveSection();
+          });
+        });
+
+        container.querySelectorAll('input[data-type="short"]').forEach((inp) => {
+          inp.addEventListener("input", () => {
+            // Allow only digits, minus, dot, comma
+            inp.value = inp.value.replace(/[^0-9.,-]/g, "").slice(0, 4);
+            st.short[inp.getAttribute("data-qid")] = inp.value;
+            persistStates();
+          });
+        });
+
+        const gradeBtn = document.getElementById("gradeBtn");
+        if (gradeBtn) gradeBtn.addEventListener("click", () => gradeSection(sec));
+      } else {
+        const retryBtn = document.getElementById("retryBtn");
+        if (retryBtn) {
+          retryBtn.addEventListener("click", () => {
+            sectionStates[sec.id] = { mcq: {}, tf: {}, short: {}, graded: false, score: null, correctCount: 0 };
+            persistStates();
+            updateOverallSummary();
+            renderTabs();
+            renderActiveSection();
+            showToast(`Đã làm mới ${sec.shortTitle}. Chúc em làm bài tốt!`);
+          });
+        }
+      }
+
+      const nextBtn = document.getElementById("nextSecBtn");
+      if (nextBtn && nextSec) {
+        nextBtn.addEventListener("click", () => {
+          activeSectionId = nextSec.id;
+          renderTabs();
+          renderActiveSection();
+          window.scrollTo({ top: 180, behavior: "smooth" });
+        });
+      }
+
+      // Render KaTeX math
+      renderMath(container);
+    }
+
+    // =========================================================
+    // 9. GRADING & GOOGLE SHEET SUBMISSION
+    // =========================================================
+    function normalizeAnswer(str) {
+      return String(str || "")
+        .trim()
+        .replace(",", ".")
+        .replace(/^\+/, "");
+    }
+
+    function gradeSection(sec) {
+      const st = sectionStates[sec.id];
+      let total = 0;
+
+      // Phần I: 0.75đ / câu
+      sec.mcq.forEach((q) => {
+        if (st.mcq[q.id] === q.correct) total += 0.75;
+      });
+
+      // Phần II: BGD rule (0, 0.15, 0.375, 0.75, 1.5)
+      const tfScale = [0, 0.15, 0.375, 0.75, 1.5];
+      sec.tf.forEach((q) => {
+        const u = st.tf[q.id] || {};
+        let c = 0;
+        q.items.forEach((it) => {
+          if (u[it.key] === it.correct) c++;
+        });
+        total += tfScale[c];
+      });
+
+      // Phần III: 1.0đ / câu
+      sec.short.forEach((q) => {
+        const u = normalizeAnswer(st.short[q.id]);
+        const ans = normalizeAnswer(q.answer);
+        if (u !== "" && u === ans) total += 1.0;
+      });
+
+      st.score = Math.round(total * 100) / 100;
+      st.graded = true;
+      persistStates();
+
+      // Save to history list for index.html modal
+      const history = safeGetJSON(STORAGE_KEYS.HISTORY, []);
+      history.push({
+        lessonId: LESSON_ID,
+        lessonTitle: `${LESSON_TITLE} (${sec.shortTitle})`,
+        studentName: studentNameInput.value.trim() || "Chưa nhập tên",
+        studentClass: studentClassInput.value.trim() || "--",
+        score: st.score,
+        timestamp: new Date().toLocaleString("vi-VN", {
+          hour: "2-digit",
+          minute: "2-digit",
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+        }),
+      });
+      safeSetJSON(STORAGE_KEYS.HISTORY, history);
+
+      updateOverallSummary();
+      renderTabs();
+      renderActiveSection();
+
+      const banner = document.getElementById("resultBanner");
+      if (banner) banner.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      // Auto-submit if Apps Script URL is already configured
+      const scriptUrl = getScriptUrl();
+      if (scriptUrl) {
+        submitToGoogleSheet(scriptUrl, sec.shortTitle, st.score, true);
+      }
+    }
+
+    function getScriptUrl() {
+      const teacherCfg = safeGetJSON(STORAGE_KEYS.TEACHER, {});
+      return (
+        teacherCfg.scriptUrl ||
+        localStorage.getItem("toan12_script_url") ||
+        GOOGLE_SCRIPT_URL ||
+        ""
+      ).trim();
+    }
+
+    async function submitToGoogleSheet(url, sectionLabel, scoreVal, silent = false) {
+      const name = studentNameInput.value.trim();
+      const cls = studentClassInput.value.trim();
+      if (!name || !cls) {
+        if (!silent) {
+          showInfoModal(
+            "Chưa nhập thông tin học sinh",
+            "<p>Em vui lòng nhập đầy đủ <strong>Họ và tên</strong> và <strong>Lớp</strong> ở phía trên trước khi gửi điểm lên Google Sheet nhé!</p>"
+          );
+        }
+        return;
+      }
+
+      const payload = {
+        timestamp: new Date().toLocaleString("vi-VN"),
+        studentName: name,
+        studentClass: cls,
+        lessonId: LESSON_ID,
+        lessonTitle: `${LESSON_TITLE} - ${sectionLabel}`,
+        score: scoreVal,
+      };
+
+      try {
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        showToast("Đã gửi điểm lên Google Sheet thành công!");
+      } catch (err) {
+        if (!silent) {
+          showToast("Không thể gửi điểm lúc này. Vui lòng kiểm tra kết nối mạng.");
+        }
+      }
+    }
+
+    document.getElementById("syncSheetBtn").addEventListener("click", () => {
+      const url = getScriptUrl();
+      if (!url) {
+        showInfoModal(
+          "Chưa cấu hình Google Sheet",
+          `<p>Giáo viên chưa gắn đường dẫn <strong>Google Apps Script Web App URL</strong>.</p>
+           <p class="text-xs bg-slate-50 p-3 rounded-xl border border-slate-200">
+             <strong>Hướng dẫn cho Giáo viên:</strong> Quay lại <strong>Trang chủ</strong> → bấm nút <strong>Lịch sử điểm &amp; GV</strong> → chọn tab <strong>Dành cho Giáo viên</strong> (PIN: <code>1234</code>) → dán Web App URL và bấm <strong>Lưu cấu hình</strong>.
+           </p>`
+        );
+        return;
+      }
+
+      const gradedScores = SECTIONS.map((s) => sectionStates[s.id].score).filter((v) => v !== null && v !== undefined);
+      if (gradedScores.length === 0) {
+        showToast("Em hãy chấm điểm ít nhất 1 mục trước khi gửi nhé!");
+        return;
+      }
+      const avg = Number((gradedScores.reduce((a, b) => a + b, 0) / gradedScores.length).toFixed(1));
+      submitToGoogleSheet(url, `Trung bình ${gradedScores.length}/4 mục`, avg, false);
+    });
+
+    // =========================================================
+    // 10. INITIALIZATION
+    // =========================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      initStates();
+      loadStudentInfo();
+      updateOverallSummary();
+      renderTabs();
+      renderActiveSection();
+
+      // Re-run KaTeX once scripts finish loading
+      window.addEventListener("load", () => renderMath(document.body));
+    });
+  </script>
+</body>
+</html>
