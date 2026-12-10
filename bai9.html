@@ -1,0 +1,2130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 9. Khoảng biến thiên và khoảng tứ phân vị | Toán 12 KNTT</title>
+
+  <!-- Google Fonts: Be Vietnam Pro & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: '#1e3a8a',
+            royal: '#2563eb',
+            pagebg: '#f4f6fa',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- KaTeX CDN for crisp math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --quiz-scale: 1;
+    }
+
+    body {
+      background-color: #f4f6fa;
+      color: #1e293b;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .opt-card {
+      transition: all 0.16s ease;
+    }
+    .opt-card:hover:not(.locked) {
+      border-color: #93c5fd;
+      background-color: #eff6ff;
+    }
+
+    /* Font chữ tối ưu trên điện thoại & điều chỉnh được bằng A-/A+ */
+    .quiz-q-text {
+      font-size: calc(15.5px * var(--quiz-scale));
+      line-height: 1.62;
+    }
+    .quiz-opt-text {
+      font-size: calc(15px * var(--quiz-scale));
+      line-height: 1.5;
+    }
+    .quiz-theory-text {
+      font-size: calc(14.5px * var(--quiz-scale));
+      line-height: 1.65;
+    }
+    .quiz-exp-text {
+      font-size: calc(14px * var(--quiz-scale));
+      line-height: 1.55;
+    }
+
+    @media (min-width: 640px) {
+      .quiz-q-text { font-size: calc(16px * var(--quiz-scale)); }
+      .quiz-opt-text { font-size: calc(15.5px * var(--quiz-scale)); }
+      .quiz-theory-text { font-size: calc(15px * var(--quiz-scale)); }
+    }
+
+    .katex {
+      font-size: 1.05em;
+    }
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      max-width: 100%;
+      padding: 4px 0;
+    }
+
+    /* Bảng số liệu ghép nhóm gọn đẹp, cuộn mượt trên điện thoại */
+    .stat-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 10px 0 12px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+    }
+    .stat-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: calc(13.5px * var(--quiz-scale));
+      text-align: center;
+      min-width: 340px;
+    }
+    .stat-table th,
+    .stat-table td {
+      padding: 8px 10px;
+      border: 1px solid #e2e8f0;
+      white-space: nowrap;
+    }
+    .stat-table thead th {
+      background-color: #eff6ff;
+      color: #1e3a8a;
+      font-weight: 700;
+    }
+    .stat-table tbody th {
+      background-color: #f8fafc;
+      color: #334155;
+      font-weight: 700;
+      text-align: left;
+    }
+    .stat-table td {
+      color: #1e293b;
+      font-weight: 600;
+    }
+
+    /* Khung hình vẽ SVG sắc nét + hỗ trợ chạm phóng to */
+    .svg-box {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+    }
+    .svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .svg-zoomable {
+      position: relative;
+      cursor: zoom-in;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .svg-zoomable:hover {
+      border-color: #60a5fa;
+      box-shadow: 0 4px 14px -4px rgba(37, 99, 235, 0.18);
+    }
+
+    /* Tránh Safari iPhone tự zoom khi chạm vào ô nhập liệu */
+    input[type="text"] {
+      font-size: 16px;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.35); }
+      50% { box-shadow: 0 0 0 5px rgba(239, 68, 68, 0.12); }
+    }
+    .input-highlight {
+      border-color: #ef4444 !important;
+      animation: pulseRing 1.2s ease-in-out 2;
+    }
+  </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col">
+
+  <!-- =========================================================
+       1. TOP HEADER BANNER
+       ========================================================= -->
+  <header class="w-full bg-gradient-to-r from-[#1e3a8a] to-[#2563eb] text-white shadow-md">
+    <div class="max-w-[1120px] mx-auto px-3.5 sm:px-6 py-4 sm:py-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3.5">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <a
+              href="index.html"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/20 text-xs sm:text-sm font-semibold text-white transition no-underline"
+            >
+              <span>← Trang chủ</span>
+            </a>
+            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.05em] text-blue-100/95">
+              TRƯỜNG TRUNG CẤP KỸ THUẬT VÂN PHONG
+            </span>
+          </div>
+          <h1 class="text-[19px] sm:text-[25px] md:text-[27px] font-extrabold tracking-tight leading-snug text-white">
+            Bài 9. Khoảng biến thiên và khoảng tứ phân vị
+          </h1>
+          <p class="text-xs sm:text-sm text-blue-100/90 mt-0.5">
+            Chương III • Toán 12 – Kết nối tri thức với cuộc sống
+          </p>
+        </div>
+
+        <!-- Overall Lesson Progress & Score Badge -->
+        <div class="flex items-center gap-3 self-start md:self-center">
+          <div class="px-4 py-2 rounded-xl bg-white/15 border border-white/25 backdrop-blur-sm text-left md:text-right">
+            <p class="text-[11px] text-blue-100 font-medium">Điểm TB Bài 9</p>
+            <p class="text-lg font-extrabold text-white leading-tight">
+              <span id="headerAvgScore">--</span><span class="text-xs font-semibold text-blue-100"> / 10đ</span>
+              <span class="ml-1.5 text-xs font-semibold px-2 py-0.5 rounded-full bg-white/20" id="headerProgressCount">0/2 mục</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN CONTENT
+       ========================================================= -->
+  <main class="flex-1 w-full max-w-[1120px] mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-5">
+
+    <!-- =======================================================
+         2. STUDENT INFORMATION BAR
+         ======================================================= -->
+    <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3.5 sm:p-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 text-royal flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-[15px] sm:text-base font-bold text-slate-800">Thông tin học sinh</h2>
+              <span
+                id="savedBadge"
+                class="hidden items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                </svg>
+                Đã tự động lưu
+              </span>
+            </div>
+            <p class="text-xs sm:text-[13px] text-slate-500 mt-0.5">
+              Tự động đồng bộ với Trang chủ và gửi điểm vào sheet <strong>Bài 9</strong> trên Google Sheet khi nộp bài.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
+          <input
+            id="studentName"
+            type="text"
+            placeholder="Họ và tên học sinh..."
+            class="w-full sm:w-64 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-base text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-royal transition"
+          />
+          <input
+            id="studentClass"
+            type="text"
+            placeholder="Lớp (VD: 12A1...)"
+            class="w-full sm:w-44 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-base font-medium uppercase text-slate-800 placeholder-slate-400 placeholder:normal-case focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-royal transition"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         3. SECTION NAVIGATION TABS + CỠ CHỮ CHO ĐIỆN THOẠI (STICKY)
+         ======================================================= -->
+    <nav class="sticky top-2 z-30 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200 shadow-sm p-2">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div id="sectionTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0">
+          <!-- Rendered by JS -->
+        </div>
+        <!-- Nút chỉnh cỡ chữ tiện lợi trên điện thoại -->
+        <div class="flex items-center justify-between sm:justify-end gap-2 px-1 pt-1.5 sm:pt-0 border-t sm:border-t-0 border-slate-100 shrink-0">
+          <span class="text-xs font-medium text-slate-500 sm:hidden">Cỡ chữ trên màn hình:</span>
+          <div class="inline-flex items-center rounded-xl bg-slate-100 p-0.5 border border-slate-200">
+            <button
+              id="fontDecBtn"
+              type="button"
+              title="Giảm cỡ chữ"
+              class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-700 hover:bg-white transition cursor-pointer"
+            >A−</button>
+            <span id="fontScaleLabel" class="px-2 text-[11px] font-bold text-navy select-none">100%</span>
+            <button
+              id="fontIncBtn"
+              type="button"
+              title="Tăng cỡ chữ"
+              class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-700 hover:bg-white transition cursor-pointer"
+            >A+</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- =======================================================
+         4. ACTIVE SUBSECTION CONTAINER (THEORY + 18 QUESTIONS)
+         ======================================================= -->
+    <div id="sectionContent" class="space-y-5">
+      <!-- Rendered dynamically by JS -->
+    </div>
+
+    <!-- =======================================================
+         5. OVERALL LESSON SUMMARY & GOOGLE SHEET SYNC BAR
+         ======================================================= -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h3 class="text-sm sm:text-base font-bold text-slate-800 flex flex-wrap items-center gap-2">
+            <span>Tổng kết Bài 9 &amp; Đồng bộ Google Sheet</span>
+            <span id="sheetStatusPill" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              ● Đã kết nối Sheet
+            </span>
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1" id="syncSummaryText">
+            Hoàn thành từng mục để hệ thống tự động tính điểm trung bình và lưu vào Trang chủ.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            id="retryAllBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white text-sm font-bold shadow-sm transition cursor-pointer"
+          >
+            <span>🔄 Làm lại cả Bài 9 (Đảo đề)</span>
+          </button>
+          <button
+            id="syncSheetBtn"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-sm font-semibold shadow-sm transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
+            </svg>
+            <span>Gửi lại điểm tổng hợp</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Xác nhận làm lại cả bài (không dùng confirm) -->
+      <div id="retryAllConfirmBox" class="hidden mt-3.5 p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <span class="text-xs sm:text-sm font-medium text-amber-900">
+          Em có muốn làm lại toàn bộ 2 mục của Bài 9 với bộ câu hỏi và đáp án được đảo mới hoàn toàn không?
+        </span>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="cancelRetryAllBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 cursor-pointer">Huỷ</button>
+          <button id="confirmRetryAllBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white cursor-pointer">Đồng ý làm lại</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full border-t border-slate-200/80 bg-white/70 mt-6">
+    <div class="max-w-[1120px] mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>© 2026 Trường Trung cấp Kỹ thuật Vân Phong • Toán 12 Kết nối tri thức</span>
+      <span>Bài 9: Khoảng biến thiên và khoảng tứ phân vị (36 câu luyện tập)</span>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL: NHẮC NHẬP THÔNG TIN HỌC SINH (KHÔNG DÙNG alert)
+       ========================================================= -->
+  <div id="infoModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[2px]">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md p-6">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+          </svg>
+        </div>
+        <div class="flex-1">
+          <h3 id="infoModalTitle" class="font-bold text-slate-800 text-base">Chưa nhập thông tin học sinh</h3>
+          <div id="infoModalBody" class="text-sm text-slate-600 mt-1.5 space-y-2"></div>
+        </div>
+      </div>
+      <div class="mt-5 flex justify-end">
+        <button
+          id="closeInfoModalBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-royal hover:bg-blue-700 text-white text-sm font-semibold transition cursor-pointer"
+        >
+          Nhập thông tin ngay
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: PHÓNG TO HÌNH VẼ TRÊN ĐIỆN THOẠI
+       ========================================================= -->
+  <div id="svgZoomModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-900/75 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <span class="text-sm font-bold text-navy">🔍 Xem rõ sơ đồ minh hoạ</span>
+        <button
+          id="closeSvgZoomBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition cursor-pointer"
+        >
+          ✕ Đóng
+        </button>
+      </div>
+      <div id="svgZoomBody" class="p-4 sm:p-6 overflow-auto flex items-center justify-center bg-white"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-lg"></div>
+
+  <!-- =========================================================
+       JAVASCRIPT: DATA, SVGs, GRADING (4-2-4), RETRY & SHEET SYNC
+       ========================================================= -->
+  <script>
+    // =========================================================
+    // 0. CẤU HÌNH GOOGLE APPS SCRIPT & LOCALSTORAGE
+    // =========================================================
+    const DEFAULT_SCRIPT_URL =
+      "https://script.google.com/macros/s/AKfycbxaPbm3T1Oo_lBM0-lbz_ess_wTcw6jXq2-sbiIOiGxSKzYg7s--xu485bi7j5f1GIwPA/exec";
+
+    const LESSON_ID = "bai9";
+    const LESSON_TITLE = "Bài 9. Khoảng biến thiên và khoảng tứ phân vị";
+
+    const STORAGE_KEYS = {
+      STUDENT: "toan12_student_info",
+      PROGRESS: "toan12_progress",
+      SCORES: "toan12_scores",
+      HISTORY: "toan12_history",
+      TEACHER: "toan12_teacher_config",
+      BAI9_SECTIONS: "toan12_bai9_sections",
+    };
+
+    // =========================================================
+    // 1. SƠ ĐỒ SVG MINH HOẠ TRỰC QUAN & BẢNG SỐ LIỆU CHUẨN SGK
+    // =========================================================
+    const SVGS = {
+      // Sơ đồ trục số minh hoạ khoảng biến thiên R = a_{k+1} - a_1
+      rangeDiagram: `
+        <svg viewBox="0 0 380 120" class="w-full max-w-[400px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs>
+            <marker id="ar-rng" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+            </marker>
+          </defs>
+          <!-- Mũi tên đo khoảng biến thiên R -->
+          <line x1="48" y1="30" x2="332" y2="30" stroke="#2563eb" stroke-width="2.2" marker-start="url(#ar-rng)" marker-end="url(#ar-rng)"/>
+          <rect x="135" y="14" width="110" height="24" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+          <text x="190" y="30" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e3a8a">R = aₖ₊₁ − a₁</text>
+
+          <!-- Trục số chia các nhóm -->
+          <line x1="22" y1="68" x2="358" y2="68" stroke="#334155" stroke-width="2"/>
+          <!-- Các đoạn nhóm -->
+          <rect x="46" y="54" width="66" height="28" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+          <rect x="112" y="54" width="66" height="28" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+          <rect x="178" y="54" width="90" height="28" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="4,3"/>
+          <rect x="268" y="54" width="66" height="28" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+
+          <text x="79" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">m₁ &gt; 0</text>
+          <text x="145" y="72" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">m₂</text>
+          <text x="223" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">...</text>
+          <text x="301" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">mₖ &gt; 0</text>
+
+          <!-- Các đầu mút -->
+          <circle cx="46" cy="68" r="4" fill="#dc2626"/>
+          <circle cx="334" cy="68" r="4" fill="#dc2626"/>
+          <text x="46" y="102" text-anchor="middle" font-size="12.5" font-weight="800" fill="#dc2626">a₁</text>
+          <text x="112" y="102" text-anchor="middle" font-size="11.5" font-weight="600" fill="#475569">a₂</text>
+          <text x="268" y="102" text-anchor="middle" font-size="11.5" font-weight="600" fill="#475569">aₖ</text>
+          <text x="334" y="102" text-anchor="middle" font-size="12.5" font-weight="800" fill="#dc2626">aₖ₊₁</text>
+        </svg>
+      `,
+
+      // Sơ đồ chia 4 phần bằng nhau minh hoạ Q1, Q2, Q3 và khoảng tứ phân vị ΔQ = Q3 - Q1
+      iqrDiagram: `
+        <svg viewBox="0 0 380 128" class="w-full max-w-[400px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs>
+            <marker id="ar-iqr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+            </marker>
+          </defs>
+          <!-- Mũi tên đo khoảng tứ phân vị ΔQ -->
+          <line x1="112" y1="28" x2="268" y2="28" stroke="#0f766e" stroke-width="2.4" marker-start="url(#ar-iqr)" marker-end="url(#ar-iqr)"/>
+          <rect x="132" y="12" width="116" height="24" rx="8" fill="#f0fdfa" stroke="#5eead4"/>
+          <text x="190" y="28" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f766e">ΔQ = Q₃ − Q₁</text>
+
+          <!-- 4 khoảng 25% -->
+          <rect x="34" y="56" width="78" height="30" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+          <rect x="112" y="56" width="78" height="30" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.6"/>
+          <rect x="190" y="56" width="78" height="30" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.6"/>
+          <rect x="268" y="56" width="78" height="30" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+
+          <text x="73" y="75" text-anchor="middle" font-size="11.5" font-weight="700" fill="#64748b">25%</text>
+          <text x="151" y="75" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">25%</text>
+          <text x="229" y="75" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">25%</text>
+          <text x="307" y="75" text-anchor="middle" font-size="11.5" font-weight="700" fill="#64748b">25%</text>
+
+          <!-- Các mốc Q1, Q2, Q3 -->
+          <circle cx="112" cy="71" r="4.5" fill="#dc2626"/>
+          <circle cx="190" cy="71" r="4" fill="#2563eb"/>
+          <circle cx="268" cy="71" r="4.5" fill="#dc2626"/>
+
+          <text x="112" y="106" text-anchor="middle" font-size="12.5" font-weight="800" fill="#dc2626">Q₁</text>
+          <text x="190" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">Q₂ (Me)</text>
+          <text x="268" y="106" text-anchor="middle" font-size="12.5" font-weight="800" fill="#dc2626">Q₃</text>
+          <text x="190" y="122" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Nửa giữa (50% số liệu) — không bị ảnh hưởng bởi giá trị ngoại lệ</text>
+        </svg>
+      `,
+    };
+
+    // Hàm tạo nhanh bảng số liệu ghép nhóm đẹp & cuộn mượt trên điện thoại
+    function makeTable(rowTitle, cols, rows) {
+      const thCols = cols.map((c) => `<th>${c}</th>`).join("");
+      const bodyRows = rows
+        .map(
+          (r) =>
+            `<tr><th>${r.label}</th>${r.values.map((v) => `<td>${v}</td>`).join("")}</tr>`
+        )
+        .join("");
+      return `
+        <div class="stat-table-wrap">
+          <table class="stat-table">
+            <thead>
+              <tr>
+                <th style="text-align:left;">${rowTitle}</th>
+                ${thCols}
+              </tr>
+            </thead>
+            <tbody>${bodyRows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // Các bảng số liệu tái sử dụng chuẩn SGK Toán 12 KNTT (trang 75-86)
+    const TABLES = {
+      test12C: makeTable("Thời gian (phút)", ["$[25;30)$", "$[30;35)$", "$[35;40)$", "$[40;45)$"], [
+        { label: "Số học sinh", values: [8, 16, 4, 2] },
+      ]),
+      clinicX: makeTable("Thời gian (phút)", ["$[0;5)$", "$[5;10)$", "$[10;15)$", "$[15;20)$"], [
+        { label: "Số bệnh nhân", values: [3, 12, 15, 8] },
+      ]),
+      temp2022: makeTable("Nhiệt độ ($^\\circ\\text{C}$)", ["$[28;30)$", "$[30;32)$", "$[32;34)$", "$[34;36)$", "$[36;38)$", "$[38;40)$"], [
+        { label: "Số ngày (6/2022)", values: [2, 3, 4, 11, 8, 2] },
+      ]),
+      temp2021: makeTable("Nhiệt độ ($^\\circ\\text{C}$)", ["$[28;30)$", "$[30;32)$", "$[32;34)$", "$[34;36)$", "$[36;38)$", "$[38;40)$"], [
+        { label: "Số ngày (6/2021)", values: [0, 2, 8, 5, 6, 9] },
+      ]),
+      mxhTo1: makeTable("Thời gian (phút)", ["$[0;10)$", "$[10;30)$", "$[30;60)$", "$[60;90)$"], [
+        { label: "Số học sinh Tổ 1", values: [2, 4, 3, 1] },
+      ]),
+      mxhTo2: makeTable("Thời gian (phút)", ["$[0;10)$", "$[10;30)$", "$[30;60)$", "$[60;90)$"], [
+        { label: "Số học sinh Tổ 2", values: [5, 1, 3, 0] },
+      ]),
+      tigers: makeTable("Tuổi thọ (năm)", ["$[14;15)$", "$[15;16)$", "$[16;17)$", "$[17;18)$", "$[18;19)$"], [
+        { label: "Số con hổ", values: [3, 1, 8, 6, 2] },
+      ]),
+      height12B: makeTable("Chiều cao (cm)", ["$[145;150)$", "$[150;155)$", "$[155;160)$", "$[160;165)$", "$[165;170)$", "$[170;175)$"], [
+        { label: "Số HS lớp 12B", values: [0, 0, 17, 10, 9, 6] },
+      ]),
+      height12AB: makeTable("Chiều cao (cm)", ["$[145;150)$", "$[150;155)$", "$[155;160)$", "$[160;165)$", "$[165;170)$", "$[170;175)$"], [
+        { label: "Số HS lớp 12A", values: [1, 0, 15, 12, 10, 5] },
+        { label: "Số HS lớp 12B", values: [0, 0, 17, 10, 9, 6] },
+      ]),
+      incomeA: makeTable("Thu nhập (triệu)", ["$[5;8)$", "$[8;11)$", "$[11;14)$", "$[14;17)$", "$[17;20)$"], [
+        { label: "Số người", values: [20, 35, 45, 35, 20] },
+      ]),
+      phoneCall: makeTable("Thời gian (phút)", ["$[0;1)$", "$[1;2)$", "$[2;3)$", "$[3;4)$", "$[4;5)$"], [
+        { label: "Số cuộc gọi", values: [8, 17, 25, 20, 10] },
+      ]),
+      battery: makeTable("Thời gian (giờ)", ["$[5;5{,}5)$", "$[5{,}5;6)$", "$[6;6{,}5)$", "$[6{,}5;7)$", "$[7;7{,}5)$"], [
+        { label: "Số điện thoại", values: [2, 8, 15, 10, 5] },
+      ]),
+      // Bảng số đẹp cho Mục 2 (Khoảng tứ phân vị)
+      score40: makeTable("Điểm kiểm tra", ["$[2;4)$", "$[4;6)$", "$[6;8)$", "$[8;10)$"], [
+        { label: "Số học sinh", values: [5, 10, 20, 5] },
+      ]),
+      run20: makeTable("Thời gian (giây)", ["$[10;12)$", "$[12;14)$", "$[14;16)$", "$[16;18)$"], [
+        { label: "Số học sinh", values: [3, 4, 10, 3] },
+      ]),
+      selfStudy40: makeTable("Thời gian (phút)", ["$[0;20)$", "$[20;40)$", "$[40;60)$", "$[60;80)$"], [
+        { label: "Số học sinh", values: [6, 8, 20, 6] },
+      ]),
+      reading40: makeTable("Thời gian (giờ)", ["$[0;2)$", "$[2;4)$", "$[4;6)$", "$[6;8)$", "$[8;10)$"], [
+        { label: "Số học sinh", values: [5, 10, 10, 10, 5] },
+      ]),
+      weight20: makeTable("Cân nặng (kg)", ["$[40;45)$", "$[45;50)$", "$[50;55)$", "$[55;60)$"], [
+        { label: "Số học sinh", values: [3, 5, 8, 4] },
+      ]),
+      tree20: makeTable("Chiều cao (cm)", ["$[10;20)$", "$[20;30)$", "$[30;40)$", "$[40;50)$"], [
+        { label: "Số cây giống", values: [3, 4, 10, 3] },
+      ]),
+      jog40: makeTable("Quãng đường (km)", ["$[0;2)$", "$[2;4)$", "$[4;6)$", "$[6;8)$", "$[8;10)$"], [
+        { label: "Số người", values: [4, 8, 12, 12, 4] },
+      ]),
+    };
+
+    // =========================================================
+    // 2. DỮ LIỆU 2 MỤC CỦA BÀI 9 (LÝ THUYẾT + 36 CÂU: 12-2-4 / MỤC)
+    // =========================================================
+    const SECTIONS = [
+      // -------------------------------------------------------
+      // MỤC 1: KHOẢNG BIẾN THIÊN
+      // -------------------------------------------------------
+      {
+        id: "m1",
+        shortTitle: "Mục 1. Khoảng biến thiên",
+        fullTitle: "1. Khoảng biến thiên của mẫu số liệu ghép nhóm",
+        theoryHtml: `
+          <div class="space-y-3 quiz-theory-text text-slate-700">
+            <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/80">
+              <p class="font-bold text-navy mb-1.5">1. Định nghĩa và công thức:</p>
+              <p class="mb-1.5">Cho mẫu số liệu ghép nhóm gồm các nhóm $[a_1; a_2),\\; [a_2; a_3),\\; \\dots,\\; [a_k; a_{k+1})$ với tần số tương ứng $m_1, m_2, \\dots, m_k$ trong đó $m_1 > 0$ và $m_k > 0$:</p>
+              <p class="text-center font-bold text-navy py-1">$$R = a_{k+1} - a_1$$</p>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                <strong>Lưu ý quan trọng:</strong> Nếu nhóm đầu hoặc nhóm cuối có tần số bằng $0$, ta <strong>bỏ qua các nhóm có tần số $0$</strong> đó rồi mới lấy đầu mút phải nhóm cuối trừ đầu mút trái nhóm đầu (có tần số dương).
+              </p>
+            </div>
+            <div class="svg-zoomable bg-white border border-slate-200 rounded-xl p-3 text-center">
+              ${SVGS.rangeDiagram}
+              <p class="text-xs font-semibold text-slate-600 mt-1">Minh hoạ khoảng biến thiên $R = a_{k+1} - a_1$ — chạm vào hình để phóng to</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80">
+              <p class="font-bold text-emerald-800 mb-1.5">2. Ý nghĩa:</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li>Khoảng biến thiên $R$ của mẫu số liệu ghép nhóm là giá trị <strong>xấp xỉ</strong> (và luôn <strong>lớn hơn</strong>) khoảng biến thiên của mẫu số liệu gốc.</li>
+                <li>Dùng để đo <strong>mức độ phân tán</strong> của mẫu số liệu: $R$ càng lớn thì mẫu số liệu càng phân tán (biến động nhiều hơn).</li>
+                <li><em>Hạn chế:</em> Khoảng biến thiên chỉ phụ thuộc hai đầu mút nên dễ bị ảnh hưởng bởi các giá trị bất thường (quá lớn hoặc quá nhỏ).</li>
+              </ul>
+            </div>
+          </div>
+        `,
+        mcq: [
+          {
+            id: "m1_q1",
+            level: "Nhận biết",
+            question: "Cho mẫu số liệu ghép nhóm gồm các nhóm $[a_1; a_2),\\; [a_2; a_3),\\; \\dots,\\; [a_k; a_{k+1})$ với các tần số $m_1 > 0$ và $m_k > 0$. Khoảng biến thiên $R$ của mẫu số liệu ghép nhóm này là:",
+            options: [
+              "$R = a_{k+1} - a_1$",
+              "$R = a_k - a_1$",
+              "$R = a_{k+1} - a_2$",
+              "$R = m_k - m_1$",
+            ],
+            correct: 0,
+            explanation: "Theo định nghĩa SGK, khoảng biến thiên của mẫu số liệu ghép nhóm bằng đầu mút phải nhóm cuối trừ đầu mút trái nhóm đầu: $R = a_{k+1} - a_1$.",
+          },
+          {
+            id: "m1_q2",
+            level: "Nhận biết",
+            question: "Khi so sánh hai mẫu số liệu ghép nhóm có cùng đơn vị đo bằng khoảng biến thiên $R$, khẳng định nào sau đây là đúng?",
+            options: [
+              "Khoảng biến thiên càng lớn thì mẫu số liệu càng phân tán.",
+              "Khoảng biến thiên càng lớn thì mẫu số liệu càng tập trung.",
+              "Khoảng biến thiên dùng để đo xu thế trung tâm của mẫu số liệu.",
+              "Khoảng biến thiên luôn bằng $0$.",
+            ],
+            correct: 0,
+            explanation: "Khoảng biến thiên dùng để đo mức độ phân tán của mẫu số liệu ghép nhóm; khoảng biến thiên càng lớn thì mẫu số liệu càng phân tán.",
+          },
+          {
+            id: "m1_q3",
+            level: "Nhận biết",
+            question: "Thời gian hoàn thành bài kiểm tra môn Toán của học sinh lớp 12C được cho bởi bảng sau:" + TABLES.test12C + "Khoảng biến thiên $R$ của mẫu số liệu ghép nhóm trên bằng:",
+            options: [
+              "$20$",
+              "$15$",
+              "$25$",
+              "$14$",
+            ],
+            correct: 0,
+            explanation: "Nhóm đầu là $[25; 30)$ (tần số $8 > 0$), nhóm cuối là $[40; 45)$ (tần số $2 > 0$). Vậy $R = 45 - 25 = 20$.",
+          },
+          {
+            id: "m1_q4",
+            level: "Nhận biết",
+            question: "Thời gian chờ khám bệnh của các bệnh nhân tại phòng khám X được cho bởi bảng sau:" + TABLES.clinicX + "Khoảng biến thiên $R$ của mẫu số liệu ghép nhóm này là:",
+            options: [
+              "$20$",
+              "$15$",
+              "$12$",
+              "$5$",
+            ],
+            correct: 0,
+            explanation: "Nhóm đầu tiên là $[0; 5)$ và nhóm cuối cùng là $[15; 20)$ đều có tần số dương. Vậy $R = 20 - 0 = 20$.",
+          },
+          {
+            id: "m1_q5",
+            level: "Nhận biết",
+            question: "Thống kê số ngày trong tháng 6/2022 tại Hà Nội theo nhiệt độ cao nhất trong ngày:" + TABLES.temp2022 + "Khoảng biến thiên $R$ của mẫu số liệu ghép nhóm trên là:",
+            options: [
+              "$12$",
+              "$10$",
+              "$9$",
+              "$14$",
+            ],
+            correct: 0,
+            explanation: "Cả nhóm đầu $[28; 30)$ và nhóm cuối $[38; 40)$ đều có tần số bằng $2 > 0$. Vậy $R = 40 - 28 = 12$.",
+          },
+          {
+            id: "m1_q6",
+            level: "Nhận biết",
+            question: "Thống kê thời gian sử dụng mạng xã hội trong ngày của học sinh Tổ 1 lớp 12A:" + TABLES.mxhTo1 + "Khoảng biến thiên $R_1$ của mẫu số liệu ghép nhóm trên bằng:",
+            options: [
+              "$90$",
+              "$60$",
+              "$80$",
+              "$30$",
+            ],
+            correct: 0,
+            explanation: "Nhóm đầu là $[0; 10)$ (tần số $2 > 0$) và nhóm cuối là $[60; 90)$ (tần số $1 > 0$). Vậy $R_1 = 90 - 0 = 90$.",
+          },
+          {
+            id: "m1_q7",
+            level: "Thông hiểu",
+            question: "Thống kê thời gian sử dụng mạng xã hội trong ngày của học sinh Tổ 2 lớp 12A:" + TABLES.mxhTo2 + "Khoảng biến thiên $R_2$ của mẫu số liệu ghép nhóm trên bằng:",
+            options: [
+              "$60$",
+              "$90$",
+              "$50$",
+              "$30$",
+            ],
+            correct: 0,
+            explanation: "Chú ý nhóm $[60; 90)$ có tần số bằng $0$ nên ta bỏ qua. Nhóm cuối có tần số dương là $[30; 60)$. Vậy $R_2 = 60 - 0 = 60$.",
+          },
+          {
+            id: "m1_q8",
+            level: "Thông hiểu",
+            question: "Thống kê số ngày trong tháng 6/2021 tại Hà Nội theo nhiệt độ cao nhất trong ngày:" + TABLES.temp2021 + "Khoảng biến thiên $R$ của mẫu số liệu ghép nhóm trên bằng:",
+            options: [
+              "$10$",
+              "$12$",
+              "$8$",
+              "$9$",
+            ],
+            correct: 0,
+            explanation: "Nhóm $[28; 30)$ có tần số bằng $0$ nên nhóm đầu tiên có tần số dương là $[30; 32)$. Nhóm cuối là $[38; 40)$. Vậy $R = 40 - 30 = 10$.",
+          },
+          {
+            id: "m1_q9",
+            level: "Nhận biết",
+            question: "Một vườn thú ghi lại tuổi thọ (năm) của $20$ con hổ như bảng sau:" + TABLES.tigers + "Khoảng biến thiên của mẫu số liệu ghép nhóm này là:",
+            options: [
+              "$5$",
+              "$4$",
+              "$6$",
+              "$3$",
+            ],
+            correct: 0,
+            explanation: "Nhóm đầu $[14; 15)$ có tần số $3 > 0$, nhóm cuối $[18; 19)$ có tần số $2 > 0$. Vậy $R = 19 - 14 = 5$.",
+          },
+          {
+            id: "m1_q10",
+            level: "Nhận biết",
+            question: "Biết khoảng biến thiên về thời gian sử dụng mạng xã hội của Tổ 1 là $R_1 = 90$ phút và của Tổ 2 là $R_2 = 60$ phút. Kết luận nào sau đây là đúng?",
+            options: [
+              "Thời gian sử dụng mạng xã hội của Tổ 1 phân tán hơn Tổ 2.",
+              "Thời gian sử dụng mạng xã hội của Tổ 2 phân tán hơn Tổ 1.",
+              "Thời gian sử dụng mạng xã hội của hai tổ có độ phân tán như nhau.",
+              "Số học sinh của Tổ 1 nhiều hơn Tổ 2.",
+            ],
+            correct: 0,
+            explanation: "Vì $R_1 = 90 > R_2 = 60$ nên thời gian sử dụng mạng xã hội trong ngày của Tổ 1 phân tán hơn Tổ 2.",
+          },
+          {
+            id: "m1_q11",
+            level: "Thông hiểu",
+            question: "So sánh khoảng biến thiên $R$ của mẫu số liệu ghép nhóm với khoảng biến thiên $R_{\\text{gốc}}$ của mẫu số liệu gốc tương ứng, khẳng định nào sau đây là đúng?",
+            options: [
+              "$R$ luôn lớn hơn khoảng biến thiên của mẫu số liệu gốc ($R > R_{\\text{gốc}}$).",
+              "$R$ luôn nhỏ hơn khoảng biến thiên của mẫu số liệu gốc ($R < R_{\\text{gốc}}$).",
+              "$R$ luôn bằng đúng khoảng biến thiên của mẫu số liệu gốc ($R = R_{\\text{gốc}}$).",
+              "$R$ luôn bằng một nửa khoảng biến thiên của mẫu số liệu gốc.",
+            ],
+            correct: 0,
+            explanation: "Vì mọi giá trị $x_i$ đều thoả mãn $a_1 \\le x_i < a_{k+1}$ nên $x_{\\max} - x_{\\min} < a_{k+1} - a_1$, tức khoảng biến thiên mẫu ghép nhóm lớn hơn khoảng biến thiên mẫu gốc.",
+          },
+          {
+            id: "m1_q12",
+            level: "Thông hiểu",
+            question: "Bảng sau cho biết chiều cao của học sinh lớp 12B:" + TABLES.height12B + "Khoảng biến thiên về chiều cao của học sinh lớp 12B bằng:",
+            options: [
+              "$20\\text{ cm}$",
+              "$30\\text{ cm}$",
+              "$25\\text{ cm}$",
+              "$15\\text{ cm}$",
+            ],
+            correct: 0,
+            explanation: "Hai nhóm đầu $[145;150)$ và $[150;155)$ có tần số bằng $0$ nên nhóm đầu có tần số dương là $[155;160)$, nhóm cuối là $[170;175)$. Vậy $R = 175 - 155 = 20\\text{ cm}$.",
+          },
+        ],
+        tf: [
+          {
+            id: "m1_tf1",
+            level: "Thông hiểu",
+            question: "Thời gian hoàn thành bài kiểm tra môn Toán của lớp 12C được cho trong bảng sau:" + TABLES.test12C + "Xét tính đúng sai của các khẳng định sau:",
+            items: [
+              { key: "a", text: "Cỡ mẫu của mẫu số liệu là $n = 30$.", correct: true },
+              { key: "b", text: "Đầu mút trái nhóm đầu tiên là $25$ và đầu mút phải nhóm cuối cùng là $45$.", correct: true },
+              { key: "c", text: "Khoảng biến thiên của mẫu số liệu ghép nhóm là $R = 20$ (phút).", correct: true },
+              { key: "d", text: "Nếu biết bạn làm nhanh nhất mất $27$ phút và chậm nhất mất $43$ phút thì khoảng biến thiên của mẫu số liệu gốc là $18$ phút.", correct: false },
+            ],
+            explanation: "Cỡ mẫu $n = 8+16+4+2 = 30$; $R = 45 - 25 = 20$. Khoảng biến thiên mẫu gốc là $43 - 27 = 16$ phút $\\ne 18$, nên ý d) sai.",
+          },
+          {
+            id: "m1_tf2",
+            level: "Thông hiểu",
+            question: "Bảng sau cho biết chiều cao (cm) của học sinh lớp 12A và lớp 12B:" + TABLES.height12AB + "Xét tính đúng sai của các khẳng định sau:",
+            items: [
+              { key: "a", text: "Khoảng biến thiên về chiều cao của học sinh lớp 12A là $R_A = 30\\text{ cm}$.", correct: true },
+              { key: "b", text: "Khoảng biến thiên về chiều cao của học sinh lớp 12B là $R_B = 20\\text{ cm}$.", correct: true },
+              { key: "c", text: "Khoảng biến thiên về chiều cao của lớp 12A lớn hơn lớp 12B là $10\\text{ cm}$.", correct: true },
+              { key: "d", text: "Khoảng biến thiên không bị ảnh hưởng bởi giá trị bất thường (1 học sinh lớp 12A cao dưới $150\\text{ cm}$).", correct: false },
+            ],
+            explanation: "Ta có $R_A = 175 - 145 = 30\\text{ cm}$ và $R_B = 175 - 155 = 20\\text{ cm}$. Khoảng biến thiên bị ảnh hưởng rất mạnh bởi giá trị ngoại lệ ở nhóm $[145;150)$ nên ý d) sai.",
+          },
+        ],
+        short: [
+          {
+            id: "m1_s1",
+            level: "Nhận biết",
+            question: "Thu nhập theo tháng (triệu đồng) của người lao động ở nhà máy A được cho bởi bảng sau:" + TABLES.incomeA + "Tính khoảng biến thiên $R$ (triệu đồng) của mẫu số liệu ghép nhóm trên.",
+            answer: "15",
+            explanation: "Ta có nhóm đầu $[5; 8)$ và nhóm cuối $[17; 20)$ đều có tần số dương. Vậy $R = 20 - 5 = 15$.",
+          },
+          {
+            id: "m1_s2",
+            level: "Nhận biết",
+            question: "Thời gian đàm thoại của một số cuộc gọi được thống kê như bảng sau:" + TABLES.phoneCall + "Tính khoảng biến thiên $R$ (phút) của mẫu số liệu ghép nhóm trên.",
+            answer: "5",
+            explanation: "Nhóm đầu là $[0; 1)$ và nhóm cuối là $[4; 5)$ đều có tần số dương. Vậy $R = 5 - 0 = 5$.",
+          },
+          {
+            id: "m1_s3",
+            level: "Thông hiểu",
+            question: "Thời gian nghe nhạc liên tục của $40$ chiếc điện thoại khi sạc đầy pin được thống kê như bảng sau:" + TABLES.battery + "Tính khoảng biến thiên $R$ (giờ) của mẫu số liệu ghép nhóm trên.",
+            answer: "2.5",
+            explanation: "Ta có đầu mút trái nhóm đầu là $5$, đầu mút phải nhóm cuối là $7{,}5$. Vậy $R = 7{,}5 - 5 = 2{,}5$.",
+          },
+          {
+            id: "m1_s4",
+            level: "Thông hiểu",
+            question: "Một mẫu số liệu ghép nhóm có nhóm đầu tiên (tần số dương) là $[10; 20)$ và khoảng biến thiên $R = 50$. Đầu mút phải của nhóm cuối cùng (có tần số dương) bằng bao nhiêu?",
+            answer: "60",
+            explanation: "Vì $R = a_{k+1} - a_1 \\Rightarrow a_{k+1} = a_1 + R = 10 + 50 = 60$.",
+          },
+        ],
+      },
+
+      // -------------------------------------------------------
+      // MỤC 2: KHOẢNG TỨ PHÂN VỊ
+      // -------------------------------------------------------
+      {
+        id: "m2",
+        shortTitle: "Mục 2. Khoảng tứ phân vị",
+        fullTitle: "2. Khoảng tứ phân vị của mẫu số liệu ghép nhóm",
+        theoryHtml: `
+          <div class="space-y-3 quiz-theory-text text-slate-700">
+            <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/80">
+              <p class="font-bold text-navy mb-1.5">1. Công thức tính tứ phân vị và khoảng tứ phân vị:</p>
+              <p class="mb-1">Xét mẫu số liệu ghép nhóm cỡ $n = m_1 + m_2 + \\dots + m_k$. Tứ phân vị thứ $r$ ($r \\in \\{1; 2; 3\\}$) là:</p>
+              <p class="text-center font-bold text-navy py-1">$$Q_r = a_p + \\frac{\\dfrac{r \\cdot n}{4} - (m_1 + \\dots + m_{p-1})}{m_p} \\cdot (a_{p+1} - a_p)$$</p>
+              <p class="text-xs sm:text-sm text-slate-600 mb-2">Trong đó $[a_p; a_{p+1})$ là <strong>nhóm chứa tứ phân vị thứ $r$</strong> (nhóm đầu tiên có tần số tích luỹ lớn hơn hoặc bằng $\\dfrac{r \\cdot n}{4}$).</p>
+              <p class="font-bold text-teal-800">• Khoảng tứ phân vị (kí hiệu $\\Delta_Q$): $\\quad \\Delta_Q = Q_3 - Q_1$</p>
+            </div>
+            <div class="svg-zoomable bg-white border border-slate-200 rounded-xl p-3 text-center">
+              ${SVGS.iqrDiagram}
+              <p class="text-xs font-semibold text-slate-600 mt-1">Minh hoạ $Q_1, Q_2, Q_3$ và khoảng tứ phân vị $\\Delta_Q = Q_3 - Q_1$ — chạm vào hình để phóng to</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80">
+              <p class="font-bold text-emerald-800 mb-1.5">2. Ý nghĩa và ưu điểm nổi bật:</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li>Khoảng tứ phân vị $\\Delta_Q$ xấp xỉ cho khoảng tứ phân vị của mẫu gốc, dùng để đo mức độ phân tán: $\\Delta_Q$ càng lớn thì mẫu số liệu càng phân tán.</li>
+                <li>Do $\\Delta_Q$ chỉ phụ thuộc vào <strong>nửa giữa ($50\\%$)</strong> của mẫu số liệu nên <strong>không bị ảnh hưởng bởi các giá trị bất thường</strong> (giá trị ngoại lệ).</li>
+              </ul>
+            </div>
+          </div>
+        `,
+        mcq: [
+          {
+            id: "m2_q1",
+            level: "Nhận biết",
+            question: "Khoảng tứ phân vị $\\Delta_Q$ của mẫu số liệu ghép nhóm được tính theo công thức nào sau đây?",
+            options: [
+              "$\\Delta_Q = Q_3 - Q_1$",
+              "$\\Delta_Q = Q_3 + Q_1$",
+              "$\\Delta_Q = Q_2 - Q_1$",
+              "$\\Delta_Q = Q_3 - Q_2$",
+            ],
+            correct: 0,
+            explanation: "Khoảng tứ phân vị là hiệu giữa tứ phân vị thứ ba $Q_3$ và tứ phân vị thứ nhất $Q_1$: $\\Delta_Q = Q_3 - Q_1$.",
+          },
+          {
+            id: "m2_q2",
+            level: "Nhận biết",
+            question: "Với mẫu số liệu ghép nhóm có cỡ mẫu $n$, nếu nhóm $[a_p; a_{p+1})$ chứa tứ phân vị thứ nhất $Q_1$ thì công thức tính $Q_1$ là:",
+            options: [
+              "$Q_1 = a_p + \\dfrac{\\frac{n}{4} - (m_1 + \\dots + m_{p-1})}{m_p} \\cdot (a_{p+1} - a_p)$",
+              "$Q_1 = a_p + \\dfrac{\\frac{3n}{4} - (m_1 + \\dots + m_{p-1})}{m_p} \\cdot (a_{p+1} - a_p)$",
+              "$Q_1 = a_p + \\dfrac{\\frac{n}{2} - (m_1 + \\dots + m_{p-1})}{m_p} \\cdot (a_{p+1} - a_p)$",
+              "$Q_1 = a_{p+1} - a_p$",
+            ],
+            correct: 0,
+            explanation: "Thay $r = 1$ vào công thức tứ phân vị thứ $r$, ta có tỉ số vị trí là $\\dfrac{n}{4}$.",
+          },
+          {
+            id: "m2_q3",
+            level: "Nhận biết",
+            question: "Nhận xét nào sau đây là đúng về khoảng tứ phân vị $\\Delta_Q$ của mẫu số liệu ghép nhóm?",
+            options: [
+              "Chỉ phụ thuộc vào nửa giữa của mẫu số liệu nên không bị ảnh hưởng bởi các giá trị bất thường.",
+              "Phụ thuộc hoàn toàn vào giá trị lớn nhất và giá trị nhỏ nhất của mẫu số liệu.",
+              "Luôn lớn hơn khoảng biến thiên $R$ của mẫu số liệu đó.",
+              "Chỉ phụ thuộc vào tần số của nhóm đầu tiên và nhóm cuối cùng.",
+            ],
+            correct: 0,
+            explanation: "Vì $Q_1$ và $Q_3$ cắt bỏ $25\\%$ đầu và $25\\%$ cuối nên $\\Delta_Q$ chỉ phụ thuộc nửa giữa ($50\\%$) và không bị ảnh hưởng bởi giá trị bất thường.",
+          },
+          {
+            id: "m2_q4",
+            level: "Nhận biết",
+            question: "Cho một mẫu số liệu ghép nhóm có tứ phân vị thứ nhất $Q_1 = 12$ và tứ phân vị thứ ba $Q_3 = 20$. Khoảng tứ phân vị $\\Delta_Q$ của mẫu số liệu đó bằng:",
+            options: [
+              "$8$",
+              "$32$",
+              "$16$",
+              "$4$",
+            ],
+            correct: 0,
+            explanation: "Ta có $\\Delta_Q = Q_3 - Q_1 = 20 - 12 = 8$.",
+          },
+          {
+            id: "m2_q5",
+            level: "Nhận biết",
+            question: "Cho một mẫu số liệu ghép nhóm có $Q_1 = 7{,}5$ và $Q_3 = 14{,}5$. Khoảng tứ phân vị $\\Delta_Q$ của mẫu số liệu đó bằng:",
+            options: [
+              "$7$",
+              "$22$",
+              "$11$",
+              "$6{,}5$",
+            ],
+            correct: 0,
+            explanation: "Ta có $\\Delta_Q = Q_3 - Q_1 = 14{,}5 - 7{,}5 = 7$.",
+          },
+          {
+            id: "m2_q6",
+            level: "Nhận biết",
+            question: "Thống kê thời gian chờ khám bệnh cho thấy khoảng tứ phân vị ở phòng khám X là $6{,}79$ phút, còn ở phòng khám Y là $9{,}23$ phút. Khẳng định nào sau đây là đúng?",
+            options: [
+              "Thời gian chờ của bệnh nhân tại phòng khám Y phân tán hơn tại phòng khám X.",
+              "Thời gian chờ của bệnh nhân tại phòng khám X phân tán hơn tại phòng khám Y.",
+              "Thời gian chờ của bệnh nhân tại hai phòng khám có độ phân tán như nhau.",
+              "Số bệnh nhân tại phòng khám Y nhiều hơn tại phòng khám X.",
+            ],
+            correct: 0,
+            explanation: "Vì $9{,}23 > 6{,}79$ nên thời gian chờ khám bệnh tại phòng khám Y phân tán hơn tại phòng khám X.",
+          },
+          {
+            id: "m2_q7",
+            level: "Nhận biết",
+            question: "Một vườn thú ghi lại tuổi thọ (năm) của $20$ con hổ như bảng sau:" + TABLES.tigers + "Nhóm chứa tứ phân vị thứ nhất $Q_1$ là:",
+            options: [
+              "$[16; 17)$",
+              "$[14; 15)$",
+              "$[15; 16)$",
+              "$[17; 18)$",
+            ],
+            correct: 0,
+            explanation: "Cỡ mẫu $n = 20 \\Rightarrow \\dfrac{n}{4} = 5$. Tần số tích luỹ các nhóm lần lượt là $3;\\; 4;\\; 12;\\; 18;\\; 20$. Vì $4 < 5 \\le 12$ nên nhóm chứa $Q_1$ là $[16; 17)$.",
+          },
+          {
+            id: "m2_q8",
+            level: "Nhận biết",
+            question: "Với bảng tuổi thọ của $20$ con hổ:" + TABLES.tigers + "Nhóm chứa tứ phân vị thứ ba $Q_3$ là:",
+            options: [
+              "$[17; 18)$",
+              "$[15; 16)$",
+              "$[16; 17)$",
+              "$[18; 19)$",
+            ],
+            correct: 0,
+            explanation: "Ta có $\\dfrac{3n}{4} = 15$. Tần số tích luỹ là $3;\\; 4;\\; 12;\\; 18;\\; 20$. Vì $12 < 15 \\le 18$ nên nhóm chứa $Q_3$ là $[17; 18)$.",
+          },
+          {
+            id: "m2_q9",
+            level: "Thông hiểu",
+            question: "Điểm kiểm tra môn Toán của $40$ học sinh được cho trong bảng sau:" + TABLES.score40 + "Tứ phân vị thứ nhất $Q_1$ của mẫu số liệu ghép nhóm trên bằng:",
+            options: [
+              "$5$",
+              "$4{,}5$",
+              "$5{,}5$",
+              "$6$",
+            ],
+            correct: 0,
+            explanation: "Cỡ mẫu $n = 40 \\Rightarrow \\dfrac{n}{4} = 10$. Tích luỹ: $5;\\; 15;\\; 35;\\; 40$, suy ra $Q_1 \\in [4; 6)$. Vậy $Q_1 = 4 + \\dfrac{10 - 5}{10} \\cdot 2 = 5$.",
+          },
+          {
+            id: "m2_q10",
+            level: "Thông hiểu",
+            question: "Điểm kiểm tra môn Toán của $40$ học sinh được cho trong bảng sau:" + TABLES.score40 + "Tứ phân vị thứ ba $Q_3$ của mẫu số liệu ghép nhóm trên bằng:",
+            options: [
+              "$7{,}5$",
+              "$7$",
+              "$8$",
+              "$6{,}5$",
+            ],
+            correct: 0,
+            explanation: "Ta có $\\dfrac{3n}{4} = 30$. Tích luỹ: $5;\\; 15;\\; 35;\\; 40$, suy ra $Q_3 \\in [6; 8)$. Vậy $Q_3 = 6 + \\dfrac{30 - 15}{20} \\cdot 2 = 7{,}5$.",
+          },
+          {
+            id: "m2_q11",
+            level: "Thông hiểu",
+            question: "Thời gian chạy cự li ngắn (giây) của $20$ học sinh được cho bởi bảng sau:" + TABLES.run20 + "Khoảng tứ phân vị $\\Delta_Q$ của mẫu số liệu ghép nhóm trên bằng:",
+            options: [
+              "$2{,}6$",
+              "$3{,}2$",
+              "$2{,}0$",
+              "$4{,}0$",
+            ],
+            correct: 0,
+            explanation: "Ta có $n = 20$; $Q_1 = 12 + \\dfrac{5 - 3}{4} \\cdot 2 = 13$ và $Q_3 = 14 + \\dfrac{15 - 7}{10} \\cdot 2 = 15{,}6$. Suy ra $\\Delta_Q = 15{,}6 - 13 = 2{,}6$.",
+          },
+          {
+            id: "m2_q12",
+            level: "Nhận biết",
+            question: "Khi mẫu số liệu ghép nhóm có xuất hiện giá trị bất thường (quá thấp hoặc quá cao nằm tách biệt ở đầu hoặc cuối bảng), số đặc trưng nào sau đây thích hợp hơn để so sánh độ phân tán?",
+            options: [
+              "Khoảng tứ phân vị $\\Delta_Q$.",
+              "Khoảng biến thiên $R$.",
+              "Giá trị lớn nhất của mẫu số liệu.",
+              "Giá trị nhỏ nhất của mẫu số liệu.",
+            ],
+            correct: 0,
+            explanation: "Khoảng tứ phân vị $\\Delta_Q$ không bị ảnh hưởng bởi giá trị bất thường nên thích hợp hơn khoảng biến thiên $R$.",
+          },
+        ],
+        tf: [
+          {
+            id: "m2_tf1",
+            level: "Thông hiểu",
+            question: "Thống kê thời gian tự học mỗi ngày (phút) của $40$ học sinh được cho trong bảng sau:" + TABLES.selfStudy40 + "Xét tính đúng sai của các khẳng định sau:",
+            items: [
+              { key: "a", text: "Cỡ mẫu là $n = 40$ và nhóm chứa tứ phân vị thứ nhất $Q_1$ là $[20; 40)$.", correct: true },
+              { key: "b", text: "Tứ phân vị thứ nhất của mẫu số liệu là $Q_1 = 30$.", correct: true },
+              { key: "c", text: "Tứ phân vị thứ ba của mẫu số liệu là $Q_3 = 56$.", correct: true },
+              { key: "d", text: "Khoảng tứ phân vị của mẫu số liệu là $\\Delta_Q = 36$.", correct: false },
+            ],
+            explanation: "Ta có $Q_1 = 20 + \\dfrac{10 - 6}{8}\\cdot 20 = 30$ và $Q_3 = 40 + \\dfrac{30 - 14}{20}\\cdot 20 = 56$. Suy ra $\\Delta_Q = 56 - 30 = 26 \\ne 36$ (ý d sai).",
+          },
+          {
+            id: "m2_tf2",
+            level: "Thông hiểu",
+            question: "Thống kê thời gian đọc sách trong tuần (giờ) của $40$ học sinh như bảng sau:" + TABLES.reading40 + "Xét tính đúng sai của các khẳng định sau:",
+            items: [
+              { key: "a", text: "Nhóm chứa tứ phân vị thứ nhất $Q_1$ là $[2; 4)$.", correct: true },
+              { key: "b", text: "Tứ phân vị thứ nhất là $Q_1 = 3$ và tứ phân vị thứ ba là $Q_3 = 7$.", correct: true },
+              { key: "c", text: "Khoảng tứ phân vị của mẫu số liệu là $\\Delta_Q = 4$.", correct: true },
+              { key: "d", text: "Khoảng tứ phân vị $\\Delta_Q$ lớn hơn khoảng biến thiên $R$ của mẫu số liệu này.", correct: false },
+            ],
+            explanation: "Ta có $Q_1 = 2 + \\dfrac{10-5}{10}\\cdot 2 = 3$, $Q_3 = 6 + \\dfrac{30-25}{10}\\cdot 2 = 7$, $\\Delta_Q = 4$, còn $R = 10 - 0 = 10$. Vì $4 < 10$ nên ý d) sai.",
+          },
+        ],
+        short: [
+          {
+            id: "m2_s1",
+            level: "Nhận biết",
+            question: "Cho mẫu số liệu ghép nhóm có tứ phân vị thứ nhất $Q_1 = 15{,}5$ và tứ phân vị thứ ba $Q_3 = 24{,}5$. Tính khoảng tứ phân vị $\\Delta_Q$.",
+            answer: "9",
+            explanation: "Ta có $\\Delta_Q = Q_3 - Q_1 = 24{,}5 - 15{,}5 = 9$.",
+          },
+          {
+            id: "m2_s2",
+            level: "Thông hiểu",
+            question: "Cân nặng (kg) của $20$ học sinh được thống kê như bảng sau:" + TABLES.weight20 + "Tính tứ phân vị thứ nhất $Q_1$ của mẫu số liệu ghép nhóm trên.",
+            answer: "47",
+            explanation: "Ta có $n = 20 \\Rightarrow \\dfrac{n}{4} = 5$. Nhóm chứa $Q_1$ là $[45; 50)$. Vậy $Q_1 = 45 + \\dfrac{5 - 3}{5}\\cdot 5 = 47$.",
+          },
+          {
+            id: "m2_s3",
+            level: "Thông hiểu",
+            question: "Chiều cao (cm) của $20$ cây giống được thống kê như bảng sau:" + TABLES.tree20 + "Tính tứ phân vị thứ ba $Q_3$ của mẫu số liệu ghép nhóm trên.",
+            answer: "38",
+            explanation: "Ta có $n = 20 \\Rightarrow \\dfrac{3n}{4} = 15$. Tích luỹ: $3;\\; 7;\\; 17;\\; 20$, suy ra $Q_3 \\in [30; 40)$. Vậy $Q_3 = 30 + \\dfrac{15 - 7}{10}\\cdot 10 = 38$.",
+          },
+          {
+            id: "m2_s4",
+            level: "Thông hiểu",
+            question: "Quãng đường chạy bộ buổi sáng (km) của $40$ người được thống kê như bảng sau:" + TABLES.jog40 + "Tính khoảng tứ phân vị $\\Delta_Q$ của mẫu số liệu ghép nhóm trên.",
+            answer: "3.5",
+            explanation: "Ta có $n = 40$; $Q_1 = 2 + \\dfrac{10 - 4}{8}\\cdot 2 = 3{,}5$ và $Q_3 = 6 + \\dfrac{30 - 24}{12}\\cdot 2 = 7$. Vậy $\\Delta_Q = 7 - 3{,}5 = 3{,}5$.",
+          },
+        ],
+      },
+    ];
+
+    // =========================================================
+    // 3. STATE MANAGEMENT & ĐẢO CÂU HỎI + ĐÁP ÁN MỖI LẦN LÀM
+    // =========================================================
+    let activeSectionId = "m1";
+    let theoryExpanded = { m1: true, m2: true };
+    let sectionStates = {};
+
+    function fisherYatesShuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // Đảo mảng chỉ số câu hỏi sao cho khác lần trước (nếu có >= 2 phần tử)
+    function shuffleIndicesDifferent(length, prevOrder) {
+      const base = Array.from({ length }, (_, i) => i);
+      if (length <= 1) return base;
+      const prevKey = Array.isArray(prevOrder) ? prevOrder.join(",") : "";
+      for (let t = 0; t < 20; t++) {
+        const shuffled = fisherYatesShuffle(base);
+        if (shuffled.join(",") !== prevKey) return shuffled;
+      }
+      return base.slice(1).concat(base[0]);
+    }
+
+    // Đảo thứ tự 4 đáp án A/B/C/D cho mỗi câu Phần I (12 câu), đảm bảo phân bố đều A, B, C, D
+    function generateBalancedMcqOptOrder(sec, prevOptOrder) {
+      const n = sec.mcq.length;
+      const minPerLetter = Math.max(1, Math.floor(n / 4) - 1);
+      const maxPerLetter = Math.ceil(n / 4) + 1;
+
+      for (let attempt = 0; attempt < 80; attempt++) {
+        const orderMap = {};
+        const counts = [0, 0, 0, 0];
+        let diffFromPrev = 0;
+        sec.mcq.forEach((q) => {
+          const perm = fisherYatesShuffle([0, 1, 2, 3]);
+          orderMap[q.id] = perm;
+          const correctPos = perm.indexOf(q.correct);
+          if (correctPos >= 0) counts[correctPos]++;
+          if (!prevOptOrder || !prevOptOrder[q.id] || prevOptOrder[q.id].join(",") !== perm.join(",")) {
+            diffFromPrev++;
+          }
+        });
+        const minCount = Math.min(...counts);
+        const maxCount = Math.max(...counts);
+        if (minCount >= minPerLetter && maxCount <= maxPerLetter && diffFromPrev >= Math.ceil(n / 2)) {
+          return orderMap;
+        }
+      }
+      // Fallback rải đều 4 vị trí A, B, C, D
+      const targetPool = [];
+      for (let i = 0; i < n; i++) targetPool.push(i % 4);
+      const targetPositions = fisherYatesShuffle(targetPool);
+      const orderMap = {};
+      sec.mcq.forEach((q, idx) => {
+        const wrongOrigs = fisherYatesShuffle([0, 1, 2, 3].filter((i) => i !== q.correct));
+        const perm = [];
+        let wPtr = 0;
+        for (let pos = 0; pos < 4; pos++) {
+          perm[pos] = pos === targetPositions[idx] ? q.correct : wrongOrigs[wPtr++];
+        }
+        orderMap[q.id] = perm;
+      });
+      return orderMap;
+    }
+
+    function safeGetJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSetJSON(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {
+        console.error("Lỗi lưu localStorage:", e);
+      }
+    }
+
+    function createEmptySectionState(sec, prevState) {
+      return {
+        mcq: {},
+        tf: {},
+        short: {},
+        mcqQOrder: shuffleIndicesDifferent(sec.mcq.length, prevState && prevState.mcqQOrder),
+        tfQOrder: shuffleIndicesDifferent(sec.tf.length, prevState && prevState.tfQOrder),
+        shortQOrder: shuffleIndicesDifferent(sec.short.length, prevState && prevState.shortQOrder),
+        mcqOptOrder: generateBalancedMcqOptOrder(sec, prevState && prevState.mcqOptOrder),
+        attempt: prevState && prevState.attempt ? prevState.attempt + 1 : 1,
+        graded: false,
+        score: null,
+        syncStatus: "",
+      };
+    }
+
+    function initStates() {
+      const saved = safeGetJSON(STORAGE_KEYS.BAI9_SECTIONS, {});
+      SECTIONS.forEach((sec) => {
+        const s = saved[sec.id];
+        if (
+          s &&
+          Array.isArray(s.mcqQOrder) &&
+          s.mcqQOrder.length === sec.mcq.length &&
+          Array.isArray(s.tfQOrder) &&
+          s.tfQOrder.length === sec.tf.length &&
+          Array.isArray(s.shortQOrder) &&
+          s.shortQOrder.length === sec.short.length &&
+          s.mcqOptOrder
+        ) {
+          if (!s.attempt) s.attempt = 1;
+          sectionStates[sec.id] = s;
+        } else {
+          sectionStates[sec.id] = createEmptySectionState(sec, null);
+        }
+      });
+      persistStates();
+    }
+
+    function persistStates() {
+      safeSetJSON(STORAGE_KEYS.BAI9_SECTIONS, sectionStates);
+    }
+
+    // =========================================================
+    // 4. STUDENT INFO SYNC (ĐỒNG BỘ VỚI index.html)
+    // =========================================================
+    const studentNameInput = document.getElementById("studentName");
+    const studentClassInput = document.getElementById("studentClass");
+    const savedBadge = document.getElementById("savedBadge");
+
+    function loadStudentInfo() {
+      const info = safeGetJSON(STORAGE_KEYS.STUDENT, {});
+      studentNameInput.value = info.name || info.hoTen || "";
+      studentClassInput.value = info.className || info.lop || "";
+      updateSavedBadge();
+    }
+
+    function saveStudentInfo() {
+      const name = studentNameInput.value.trim();
+      const className = studentClassInput.value.trim().toUpperCase();
+      safeSetJSON(STORAGE_KEYS.STUDENT, {
+        name,
+        className,
+        hoTen: name,
+        lop: className,
+      });
+      updateSavedBadge();
+    }
+
+    function updateSavedBadge() {
+      const ok = studentNameInput.value.trim().length > 0 && studentClassInput.value.trim().length > 0;
+      savedBadge.classList.toggle("hidden", !ok);
+      savedBadge.classList.toggle("inline-flex", ok);
+    }
+
+    studentNameInput.addEventListener("input", saveStudentInfo);
+    studentClassInput.addEventListener("input", () => {
+      studentClassInput.value = studentClassInput.value.toUpperCase();
+      saveStudentInfo();
+    });
+
+    // =========================================================
+    // 5. TOAST, MODAL, CỠ CHỮ & PHÓNG TO HÌNH VẼ
+    // =========================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    const infoModal = document.getElementById("infoModal");
+    const infoModalTitle = document.getElementById("infoModalTitle");
+    const infoModalBody = document.getElementById("infoModalBody");
+    const closeInfoModalBtn = document.getElementById("closeInfoModalBtn");
+
+    function closeInfoModalAndFocus() {
+      infoModal.classList.add("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      const target = !studentNameInput.value.trim() ? studentNameInput : studentClassInput;
+      target.focus();
+      studentNameInput.classList.add("input-highlight");
+      studentClassInput.classList.add("input-highlight");
+      setTimeout(() => {
+        studentNameInput.classList.remove("input-highlight");
+        studentClassInput.classList.remove("input-highlight");
+      }, 2400);
+    }
+
+    closeInfoModalBtn.addEventListener("click", closeInfoModalAndFocus);
+    infoModal.addEventListener("click", (e) => {
+      if (e.target === infoModal) closeInfoModalAndFocus();
+    });
+
+    function showMissingInfoModal() {
+      infoModalTitle.textContent = "Chưa nhập Họ tên hoặc Lớp";
+      infoModalBody.innerHTML =
+        "<p>Em hãy nhập đầy đủ <strong>Họ và tên</strong> và <strong>Lớp</strong> ở phía trên trước khi nộp bài để hệ thống lưu điểm chính xác vào bảng điểm của giáo viên nhé!</p>";
+      infoModal.classList.remove("hidden");
+    }
+
+    // Tăng/giảm cỡ chữ trên điện thoại
+    let fontScale = Number(localStorage.getItem("toan12_font_scale")) || 1;
+    fontScale = Math.min(1.25, Math.max(0.9, fontScale));
+
+    function applyFontScale() {
+      document.documentElement.style.setProperty("--quiz-scale", fontScale.toFixed(2));
+      const label = document.getElementById("fontScaleLabel");
+      if (label) label.textContent = `${Math.round(fontScale * 100)}%`;
+      try {
+        localStorage.setItem("toan12_font_scale", fontScale.toFixed(2));
+      } catch (e) {}
+    }
+
+    document.getElementById("fontDecBtn").addEventListener("click", () => {
+      fontScale = Math.max(0.9, Math.round((fontScale - 0.1) * 100) / 100);
+      applyFontScale();
+    });
+
+    document.getElementById("fontIncBtn").addEventListener("click", () => {
+      fontScale = Math.min(1.25, Math.round((fontScale + 0.1) * 100) / 100);
+      applyFontScale();
+    });
+
+    // Chạm phóng to hình vẽ SVG
+    const svgZoomModal = document.getElementById("svgZoomModal");
+    const svgZoomBody = document.getElementById("svgZoomBody");
+    const closeSvgZoomBtn = document.getElementById("closeSvgZoomBtn");
+
+    function openSvgZoom(svgEl) {
+      if (!svgEl) return;
+      const cloned = svgEl.cloneNode(true);
+      cloned.removeAttribute("class");
+      cloned.style.width = "100%";
+      cloned.style.maxWidth = "640px";
+      cloned.style.height = "auto";
+      svgZoomBody.innerHTML = "";
+      svgZoomBody.appendChild(cloned);
+      svgZoomModal.classList.remove("hidden");
+    }
+
+    function closeSvgZoom() {
+      svgZoomModal.classList.add("hidden");
+    }
+
+    closeSvgZoomBtn.addEventListener("click", closeSvgZoom);
+    svgZoomModal.addEventListener("click", (e) => {
+      if (e.target === svgZoomModal) closeSvgZoom();
+    });
+
+    function bindSvgZoomHandlers(container) {
+      container.querySelectorAll(".svg-box svg, .svg-zoomable svg").forEach((svgEl) => {
+        svgEl.style.cursor = "zoom-in";
+        svgEl.setAttribute("title", "Chạm để phóng to hình vẽ");
+        svgEl.addEventListener("click", () => openSvgZoom(svgEl));
+      });
+    }
+
+    // =========================================================
+    // 6. KATEX RENDERER
+    // =========================================================
+    function renderMath(container) {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(container || document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false },
+          ],
+          throwOnError: false,
+        });
+      }
+    }
+
+    // =========================================================
+    // 7. OVERALL SUMMARY & SYNC TO index.html
+    // =========================================================
+    function updateOverallSummary() {
+      const gradedScores = SECTIONS
+        .map((s) => sectionStates[s.id].score)
+        .filter((v) => v !== null && v !== undefined);
+
+      const avgEl = document.getElementById("headerAvgScore");
+      const countEl = document.getElementById("headerProgressCount");
+      const syncText = document.getElementById("syncSummaryText");
+
+      if (countEl) countEl.textContent = `${gradedScores.length}/${SECTIONS.length} mục`;
+
+      const progress = safeGetJSON(STORAGE_KEYS.PROGRESS, {});
+      const scores = safeGetJSON(STORAGE_KEYS.SCORES, {});
+
+      if (gradedScores.length > 0) {
+        const avg = gradedScores.reduce((a, b) => a + b, 0) / gradedScores.length;
+        const avgRounded = Number(avg.toFixed(1));
+        if (avgEl) avgEl.textContent = avgRounded.toFixed(1);
+        if (syncText) {
+          syncText.textContent = `Em đã hoàn thành ${gradedScores.length}/${SECTIONS.length} mục với điểm trung bình ${avgRounded.toFixed(1)}/10đ. Kết quả đã được đồng bộ lên Trang chủ.`;
+        }
+        progress[LESSON_ID] = avgRounded;
+        scores[LESSON_ID] = avgRounded;
+      } else {
+        if (avgEl) avgEl.textContent = "--";
+        if (syncText) {
+          syncText.textContent = "Hoàn thành từng mục để hệ thống tự động tính điểm trung bình và lưu vào Trang chủ.";
+        }
+        delete progress[LESSON_ID];
+        delete scores[LESSON_ID];
+      }
+
+      safeSetJSON(STORAGE_KEYS.PROGRESS, progress);
+      safeSetJSON(STORAGE_KEYS.SCORES, scores);
+    }
+
+    // =========================================================
+    // 8. RENDER TABS
+    // =========================================================
+    function renderTabs() {
+      const container = document.getElementById("sectionTabs");
+      if (!container) return;
+
+      container.innerHTML = SECTIONS.map((sec) => {
+        const st = sectionStates[sec.id];
+        const isActive = sec.id === activeSectionId;
+        const badge = st.graded
+          ? `<span class="ml-1.5 px-2 py-0.5 rounded-full text-[11px] font-bold ${
+              isActive
+                ? "bg-white/20 text-white"
+                : "bg-emerald-50 text-emerald-700 border border-emerald-200"
+            }">${st.score.toFixed(1)}đ</span>`
+          : `<span class="ml-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium ${
+              isActive ? "bg-white/15 text-blue-100" : "bg-slate-100 text-slate-500"
+            }">Chưa làm</span>`;
+
+        return `
+          <button
+            type="button"
+            data-sec="${sec.id}"
+            class="shrink-0 inline-flex items-center px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer ${
+              isActive
+                ? "bg-royal text-white shadow-sm"
+                : "bg-slate-50 text-slate-700 hover:bg-blue-50 hover:text-royal"
+            }"
+          >
+            <span>${sec.shortTitle}</span>
+            ${badge}
+          </button>
+        `;
+      }).join("");
+
+      container.querySelectorAll("button[data-sec]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeSectionId = btn.getAttribute("data-sec");
+          renderTabs();
+          renderActiveSection();
+          window.scrollTo({ top: 160, behavior: "smooth" });
+        });
+      });
+    }
+
+    // =========================================================
+    // 9. RENDER ACTIVE SECTION (THEORY + 18 QUESTIONS: 12-2-4)
+    // =========================================================
+    function renderActiveSection() {
+      const sec = SECTIONS.find((s) => s.id === activeSectionId);
+      const st = sectionStates[sec.id];
+      const isExpanded = theoryExpanded[sec.id];
+      const secIdx = SECTIONS.findIndex((s) => s.id === activeSectionId);
+      const nextSec = SECTIONS[secIdx + 1] || null;
+
+      // Result Banner
+      let resultBannerHtml = "";
+      if (st.graded) {
+        const isHigh = st.score >= 8.0;
+        const isPass = st.score >= 5.0;
+        const bannerStyle = isHigh
+          ? "bg-emerald-50 border-emerald-300 text-emerald-900"
+          : isPass
+          ? "bg-blue-50 border-blue-300 text-blue-900"
+          : "bg-amber-50 border-amber-300 text-amber-900";
+        const msg = isHigh
+          ? "🎉 Xuất sắc! Em nắm rất vững kiến thức mục này!"
+          : isPass
+          ? "👍 Khá tốt! Em có thể xem lời giải và làm lại (đảo đề mới) để đạt điểm tối đa nhé."
+          : "💪 Cố gắng lên nhé! Em hãy xem lời giải chi tiết bên dưới rồi bấm Làm lại để luyện thêm.";
+
+        const syncLine = st.syncStatus || "✓ Đã lưu điểm vào trình duyệt và gửi lên sheet Bài 9.";
+
+        resultBannerHtml = `
+          <div id="resultBanner" class="rounded-2xl border-2 p-4 sm:p-5 ${bannerStyle} flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider opacity-80">Kết quả ${sec.shortTitle} • Lần làm thứ ${st.attempt || 1}</p>
+              <p class="text-base sm:text-lg font-extrabold mt-0.5">${msg}</p>
+              <p id="bannerSyncStatus" class="text-xs mt-1 font-medium opacity-90">${syncLine}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
+              <div class="px-5 py-2.5 rounded-xl bg-white/85 border border-current/15 text-center">
+                <span class="text-2xl sm:text-3xl font-extrabold">${st.score.toFixed(2).replace(/\.00$/, ".0")}</span>
+                <span class="text-sm font-bold opacity-75"> / 10đ</span>
+              </div>
+              <button
+                id="bannerRetryBtn"
+                type="button"
+                class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white text-sm font-bold shadow-sm transition cursor-pointer"
+              >
+                🔄 Làm lại (Đảo câu hỏi &amp; đáp án)
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // Phần I: Trắc nghiệm nhiều lựa chọn (12 câu, mỗi câu 1/3đ • Tổng 4.0đ)
+      const mcqList = (st.mcqQOrder || sec.mcq.map((_, i) => i)).map((i) => sec.mcq[i]);
+      const mcqHtml = mcqList
+        .map((q, idx) => {
+          const userAns = st.mcq[q.id];
+          const letters = ["A", "B", "C", "D"];
+          const perm = (st.mcqOptOrder && st.mcqOptOrder[q.id]) || [0, 1, 2, 3];
+          const correctPos = perm.indexOf(q.correct);
+
+          const optionsHtml = perm
+            .map((origIdx, dispIdx) => {
+              const opt = q.options[origIdx];
+              const isSelected = userAns === dispIdx;
+              let cls = "border-slate-200 bg-white text-slate-700";
+              if (st.graded) {
+                if (dispIdx === correctPos) {
+                  cls = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold ring-1 ring-emerald-400";
+                } else if (isSelected && dispIdx !== correctPos) {
+                  cls = "border-rose-400 bg-rose-50 text-rose-800 ring-1 ring-rose-300";
+                }
+              } else if (isSelected) {
+                cls = "border-royal bg-blue-50 text-navy font-semibold ring-1 ring-blue-400";
+              }
+              return `
+                <button
+                  type="button"
+                  data-type="mcq"
+                  data-qid="${q.id}"
+                  data-val="${dispIdx}"
+                  class="opt-card ${st.graded ? "locked cursor-default" : "cursor-pointer"} text-left w-full px-3.5 py-3.5 rounded-xl border ${cls} flex items-start gap-3 quiz-opt-text"
+                >
+                  <span class="w-7 h-7 rounded-full shrink-0 flex items-center justify-center text-xs sm:text-sm font-bold ${
+                    isSelected ? "bg-royal text-white" : "bg-slate-100 text-slate-600"
+                  }">${letters[dispIdx]}</span>
+                  <span class="pt-0.5 leading-snug break-words min-w-0 flex-1">${opt}</span>
+                </button>
+              `;
+            })
+            .join("");
+
+          const expHtml = st.graded
+            ? `<div class="mt-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 quiz-exp-text text-slate-700">
+                 <span class="font-bold ${userAns === correctPos ? "text-emerald-700" : "text-rose-600"}">
+                   ${userAns === correctPos ? `✓ Chính xác (+1/3đ) — Đáp án: ${letters[correctPos]}` : `✗ Chưa đúng (Đáp án đúng: ${letters[correctPos]})`}
+                 </span> — ${q.explanation}
+               </div>`
+            : "";
+
+          return `
+            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-5 shadow-xs">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="text-xs sm:text-[13px] font-bold text-royal bg-blue-50 px-2.5 py-0.5 rounded-full">Câu ${idx + 1}</span>
+                <span class="text-[11px] sm:text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">${q.level}</span>
+              </div>
+              <div class="quiz-q-text font-semibold text-slate-800 mb-3">${q.question}</div>
+              ${q.svg ? `<div class="my-3.5"><div class="svg-box">${q.svg}</div><p class="text-[11px] text-center text-slate-400 mt-1">🔍 Chạm vào hình để phóng to</p></div>` : ""}
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${optionsHtml}</div>
+              ${expHtml}
+            </div>
+          `;
+        })
+        .join("");
+
+      // Phần II: Trắc nghiệm Đúng / Sai (2 câu x 1.0đ = 2.0đ)
+      const tfList = (st.tfQOrder || sec.tf.map((_, i) => i)).map((i) => sec.tf[i]);
+      const tfHtml = tfList
+        .map((q, idx) => {
+          const userMap = st.tf[q.id] || {};
+          let rightSubCount = 0;
+          const rowsHtml = q.items
+            .map((item) => {
+              const val = userMap[item.key];
+              if (st.graded && val === item.correct) rightSubCount++;
+
+              const trueCls =
+                val === true
+                  ? st.graded
+                    ? item.correct === true
+                      ? "bg-emerald-600 text-white border-emerald-600"
+                      : "bg-rose-600 text-white border-rose-600"
+                    : "bg-royal text-white border-royal"
+                  : "bg-white text-slate-600 border-slate-300 hover:border-blue-400";
+
+              const falseCls =
+                val === false
+                  ? st.graded
+                    ? item.correct === false
+                      ? "bg-emerald-600 text-white border-emerald-600"
+                      : "bg-rose-600 text-white border-rose-600"
+                    : "bg-royal text-white border-royal"
+                  : "bg-white text-slate-600 border-slate-300 hover:border-blue-400";
+
+              const statusIcon = st.graded
+                ? val === item.correct
+                  ? `<span class="text-emerald-600 font-bold text-xs ml-1">✓</span>`
+                  : `<span class="text-rose-600 font-bold text-xs ml-1">✗ (${item.correct ? "Đúng" : "Sai"})</span>`
+                : "";
+
+              return `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80">
+                  <div class="quiz-opt-text text-slate-800 break-words">
+                    <span class="font-bold text-navy mr-1">${item.key})</span>
+                    <span>${item.text}</span>
+                    ${statusIcon}
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto">
+                    <button
+                      type="button"
+                      data-type="tf"
+                      data-qid="${q.id}"
+                      data-key="${item.key}"
+                      data-val="true"
+                      class="flex-1 sm:flex-none px-4 py-2.5 sm:py-1.5 rounded-xl sm:rounded-lg border text-sm sm:text-xs font-bold transition ${st.graded ? "cursor-default" : "cursor-pointer"} ${trueCls}"
+                    >Đúng</button>
+                    <button
+                      type="button"
+                      data-type="tf"
+                      data-qid="${q.id}"
+                      data-key="${item.key}"
+                      data-val="false"
+                      class="flex-1 sm:flex-none px-4 py-2.5 sm:py-1.5 rounded-xl sm:rounded-lg border text-sm sm:text-xs font-bold transition ${st.graded ? "cursor-default" : "cursor-pointer"} ${falseCls}"
+                    >Sai</button>
+                  </div>
+                </div>
+              `;
+            })
+            .join("");
+
+          const tfPointsMap = [0, 0.1, 0.2, 0.5, 1.0];
+          const earned = tfPointsMap[rightSubCount] || 0;
+          const expHtml = st.graded
+            ? `<div class="mt-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 quiz-exp-text text-slate-700">
+                 <span class="font-bold ${rightSubCount === 4 ? "text-emerald-700" : "text-blue-700"}">
+                   Đúng ${rightSubCount}/4 ý (+${earned}đ)
+                 </span> — ${q.explanation}
+               </div>`
+            : "";
+
+          return `
+            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-5 shadow-xs">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="text-xs sm:text-[13px] font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full">Câu ${sec.mcq.length + idx + 1}</span>
+                <span class="text-[11px] sm:text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">${q.level}</span>
+              </div>
+              <div class="quiz-q-text font-semibold text-slate-800 mb-3">${q.question}</div>
+              ${q.svg ? `<div class="my-3.5"><div class="svg-box">${q.svg}</div><p class="text-[11px] text-center text-slate-400 mt-1">🔍 Chạm vào hình để phóng to</p></div>` : ""}
+              <div class="space-y-2.5">${rowsHtml}</div>
+              ${expHtml}
+            </div>
+          `;
+        })
+        .join("");
+
+      // Phần III: Trắc nghiệm trả lời ngắn (4 câu x 1.0đ = 4.0đ)
+      const shortList = (st.shortQOrder || sec.short.map((_, i) => i)).map((i) => sec.short[i]);
+      const shortHtml = shortList
+        .map((q, idx) => {
+          const val = st.short[q.id] || "";
+          const isCorrect = st.graded && normalizeAnswer(val) === normalizeAnswer(q.answer);
+          const inputCls = st.graded
+            ? isCorrect
+              ? "border-emerald-500 bg-emerald-50 text-emerald-900 font-bold"
+              : "border-rose-400 bg-rose-50 text-rose-800 font-bold"
+            : "border-slate-300 bg-white text-slate-800 focus:border-royal focus:ring-2 focus:ring-blue-500/25";
+
+          const expHtml = st.graded
+            ? `<div class="mt-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 quiz-exp-text text-slate-700">
+                 <span class="font-bold ${isCorrect ? "text-emerald-700" : "text-rose-600"}">
+                   ${isCorrect ? "✓ Chính xác (+1.0đ)" : `✗ Chưa đúng (Đáp án: ${q.answer})`}
+                 </span> — ${q.explanation}
+               </div>`
+            : "";
+
+          return `
+            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-5 shadow-xs">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="text-xs sm:text-[13px] font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full">Câu ${sec.mcq.length + sec.tf.length + idx + 1}</span>
+                <span class="text-[11px] sm:text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">${q.level}</span>
+              </div>
+              <div class="quiz-q-text font-semibold text-slate-800 mb-3">${q.question}</div>
+              ${q.svg ? `<div class="my-3.5"><div class="svg-box">${q.svg}</div><p class="text-[11px] text-center text-slate-400 mt-1">🔍 Chạm vào hình để phóng to</p></div>` : ""}
+              <div class="flex flex-wrap items-center gap-2.5">
+                <label class="text-sm font-semibold text-slate-600">Đáp số:</label>
+                <input
+                  type="text"
+                  maxlength="4"
+                  inputmode="decimal"
+                  data-type="short"
+                  data-qid="${q.id}"
+                  value="${val}"
+                  ${st.graded ? "disabled" : ""}
+                  placeholder="VD: 15"
+                  class="w-36 px-4 py-2.5 rounded-xl border text-center text-lg font-bold tracking-wider focus:outline-none transition ${inputCls}"
+                />
+                <span class="text-xs text-slate-400">(Tối đa 4 ký tự số)</span>
+              </div>
+              ${expHtml}
+            </div>
+          `;
+        })
+        .join("");
+
+      const container = document.getElementById("sectionContent");
+      container.innerHTML = `
+        ${resultBannerHtml}
+
+        <!-- PHẦN A: TÓM TẮT LÝ THUYẾT -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <button
+            id="toggleTheoryBtn"
+            type="button"
+            class="w-full px-5 py-4 bg-slate-50/80 hover:bg-slate-100/80 flex items-center justify-between gap-3 text-left transition cursor-pointer"
+          >
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-royal text-white text-xs font-extrabold flex items-center justify-center">A</span>
+              <div>
+                <h2 class="text-sm sm:text-base font-bold text-navy">${sec.fullTitle} — Tóm tắt lý thuyết</h2>
+                <p class="text-xs text-slate-500">Đọc nhanh công thức trọng tâm trước khi làm 18 câu luyện tập</p>
+              </div>
+            </div>
+            <span class="text-slate-500 font-bold text-sm shrink-0">${isExpanded ? "Thu gọn ▲" : "Mở rộng ▼"}</span>
+          </button>
+          <div id="theoryBody" class="${isExpanded ? "block" : "hidden"} px-5 py-4 border-t border-slate-200">
+            ${sec.theoryHtml}
+          </div>
+        </section>
+
+        <!-- PHẦN B: BÀI TẬP TRẮC NGHIỆM -->
+        <section id="quizSectionTop" class="space-y-5">
+          <!-- Thanh thông báo lượt làm & chế độ đảo đề -->
+          <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-blue-50/70 border border-blue-200/80 text-xs sm:text-[13px]">
+            <div class="flex items-center gap-2 font-semibold text-navy">
+              <span class="px-2 py-0.5 rounded-full bg-royal text-white text-[11px] font-bold">Lần làm #${st.attempt || 1}</span>
+              <span>🔀 Câu hỏi &amp; đáp án tự động đảo ngẫu nhiên mỗi lượt làm bài</span>
+            </div>
+            <button
+              id="topShuffleRetryBtn"
+              type="button"
+              class="text-xs font-bold text-amber-700 hover:text-amber-800 bg-amber-100/90 hover:bg-amber-200/80 px-3 py-1 rounded-lg transition cursor-pointer"
+            >
+              🔄 Đổi đề / Làm lại mục này
+            </button>
+          </div>
+
+          <!-- Phần I -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+              <h3 class="text-sm sm:text-base font-extrabold text-navy">Phần I. Trắc nghiệm nhiều lựa chọn (12 câu)</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-royal border border-blue-200">1/3 điểm / câu • Tổng 4.0đ</span>
+            </div>
+            ${mcqHtml}
+          </div>
+
+          <!-- Phần II -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+              <h3 class="text-sm sm:text-base font-extrabold text-indigo-900">Phần II. Trắc nghiệm Đúng / Sai (2 câu)</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">1đ / câu (1 ý: 0,1đ • 2 ý: 0,2đ • 3 ý: 0,5đ • 4 ý: 1đ)</span>
+            </div>
+            ${tfHtml}
+          </div>
+
+          <!-- Phần III -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+              <h3 class="text-sm sm:text-base font-extrabold text-teal-900">Phần III. Trắc nghiệm trả lời ngắn (4 câu)</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200">1.0 điểm / câu • Tổng 4.0đ</span>
+            </div>
+            ${shortHtml}
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+              <button
+                id="gradeBtn"
+                type="button"
+                ${st.graded ? "disabled" : ""}
+                class="w-full sm:w-auto px-5 py-3 sm:py-2.5 rounded-xl text-[15px] sm:text-sm font-bold shadow-sm transition ${
+                  st.graded
+                    ? "bg-slate-200 text-slate-500 cursor-not-allowed"
+                    : "bg-royal hover:bg-blue-700 text-white cursor-pointer"
+                }"
+              >
+                ✓ Nộp bài &amp; Lưu điểm
+              </button>
+              <button
+                id="retryBtn"
+                type="button"
+                class="w-full sm:w-auto px-5 py-3 sm:py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white text-[15px] sm:text-sm font-bold shadow-sm transition cursor-pointer"
+              >
+                🔄 Làm lại mục này (Đảo đề)
+              </button>
+            </div>
+            ${
+              nextSec
+                ? `<button id="nextSecBtn" type="button" class="w-full sm:w-auto px-4 py-3 sm:py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-[15px] sm:text-sm font-semibold transition cursor-pointer">Chuyển sang ${nextSec.shortTitle} →</button>`
+                : `<a href="index.html" class="w-full sm:w-auto text-center px-4 py-3 sm:py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[15px] sm:text-sm font-semibold transition no-underline">Hoàn thành • Về Trang chủ →</a>`
+            }
+          </div>
+        </section>
+      `;
+
+      // Bind toggle theory
+      document.getElementById("toggleTheoryBtn").addEventListener("click", () => {
+        theoryExpanded[sec.id] = !theoryExpanded[sec.id];
+        renderActiveSection();
+      });
+
+      if (!st.graded) {
+        container.querySelectorAll('button[data-type="mcq"]').forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const qid = btn.getAttribute("data-qid");
+            const val = Number(btn.getAttribute("data-val"));
+            st.mcq[qid] = val;
+            persistStates();
+            renderActiveSection();
+          });
+        });
+
+        container.querySelectorAll('button[data-type="tf"]').forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const qid = btn.getAttribute("data-qid");
+            const key = btn.getAttribute("data-key");
+            const val = btn.getAttribute("data-val") === "true";
+            if (!st.tf[qid]) st.tf[qid] = {};
+            st.tf[qid][key] = val;
+            persistStates();
+            renderActiveSection();
+          });
+        });
+
+        container.querySelectorAll('input[data-type="short"]').forEach((inp) => {
+          inp.addEventListener("input", () => {
+            inp.value = inp.value.replace(/[^0-9.,-]/g, "").slice(0, 4);
+            st.short[inp.getAttribute("data-qid")] = inp.value;
+            persistStates();
+          });
+        });
+
+        const gradeBtn = document.getElementById("gradeBtn");
+        if (gradeBtn) gradeBtn.addEventListener("click", () => handleGradeSection(sec));
+      }
+
+      // Bind các nút làm lại (Đảo đề)
+      const doRetry = () => handleRetrySection(sec);
+      const retryBtn = document.getElementById("retryBtn");
+      const bannerRetryBtn = document.getElementById("bannerRetryBtn");
+      const topShuffleRetryBtn = document.getElementById("topShuffleRetryBtn");
+      if (retryBtn) retryBtn.addEventListener("click", doRetry);
+      if (bannerRetryBtn) bannerRetryBtn.addEventListener("click", doRetry);
+      if (topShuffleRetryBtn) topShuffleRetryBtn.addEventListener("click", doRetry);
+
+      const nextBtn = document.getElementById("nextSecBtn");
+      if (nextBtn && nextSec) {
+        nextBtn.addEventListener("click", () => {
+          activeSectionId = nextSec.id;
+          renderTabs();
+          renderActiveSection();
+          window.scrollTo({ top: 180, behavior: "smooth" });
+        });
+      }
+
+      bindSvgZoomHandlers(container);
+      renderMath(container);
+    }
+
+    // =========================================================
+    // 10. RETRY SECTION (LÀM LẠI NHIỀU LẦN — ĐẢO CÂU HỎI & ĐÁP ÁN)
+    // =========================================================
+    function handleRetrySection(sec) {
+      const prev = sectionStates[sec.id];
+      sectionStates[sec.id] = createEmptySectionState(sec, prev);
+      persistStates();
+      updateOverallSummary();
+      renderTabs();
+      renderActiveSection();
+
+      const quizTop = document.getElementById("quizSectionTop");
+      if (quizTop) {
+        quizTop.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      showToast(`🔀 Đã tạo đề mới (Lần #${sectionStates[sec.id].attempt}) — đã đảo câu hỏi và đáp án cho ${sec.shortTitle}!`);
+    }
+
+    function handleRetryAllSections() {
+      SECTIONS.forEach((sec) => {
+        const prev = sectionStates[sec.id];
+        sectionStates[sec.id] = createEmptySectionState(sec, prev);
+      });
+      persistStates();
+      updateOverallSummary();
+      renderTabs();
+      renderActiveSection();
+      window.scrollTo({ top: 180, behavior: "smooth" });
+      showToast("🔀 Đã làm mới và đảo lại toàn bộ câu hỏi & đáp án cho cả 2 mục của Bài 9!");
+    }
+
+    // =========================================================
+    // 11. GRADING (THANG ĐIỂM 4 - 2 - 4) & GOOGLE SHEET SUBMISSION
+    // =========================================================
+    function normalizeAnswer(str) {
+      return String(str || "")
+        .trim()
+        .replace(",", ".")
+        .replace(/^\+/, "");
+    }
+
+    function getScriptUrl() {
+      const localUrl = (localStorage.getItem("toan12_script_url") || "").trim();
+      const appsUrl = (localStorage.getItem("toan12_apps_script_url") || "").trim();
+      const teacherCfg = safeGetJSON(STORAGE_KEYS.TEACHER, {});
+      const teacherUrl = (teacherCfg.scriptUrl || "").trim();
+      return localUrl || appsUrl || teacherUrl || DEFAULT_SCRIPT_URL;
+    }
+
+    function setSyncStatusUI(sec, text, pillText, pillType) {
+      if (sec) {
+        sectionStates[sec.id].syncStatus = text;
+        persistStates();
+      }
+      const bannerStatus = document.getElementById("bannerSyncStatus");
+      if (bannerStatus) bannerStatus.textContent = text;
+
+      const pill = document.getElementById("sheetStatusPill");
+      if (pill) {
+        pill.textContent = pillText;
+        pill.className =
+          "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border " +
+          (pillType === "loading"
+            ? "bg-amber-50 text-amber-700 border-amber-200"
+            : pillType === "error"
+            ? "bg-rose-50 text-rose-700 border-rose-200"
+            : "bg-emerald-50 text-emerald-700 border-emerald-200");
+      }
+    }
+
+    function handleGradeSection(sec) {
+      const name = studentNameInput.value.trim();
+      const cls = studentClassInput.value.trim();
+
+      if (!name || !cls) {
+        showMissingInfoModal();
+        return;
+      }
+
+      const st = sectionStates[sec.id];
+      let p1Score = 0;
+      let p2Score = 0;
+      let p3Score = 0;
+
+      // Phần I: 12 câu, tổng 4.0đ (mỗi câu 1/3 điểm)
+      let p1Correct = 0;
+      sec.mcq.forEach((q) => {
+        const perm = (st.mcqOptOrder && st.mcqOptOrder[q.id]) || [0, 1, 2, 3];
+        const correctPos = perm.indexOf(q.correct);
+        if (st.mcq[q.id] === correctPos) p1Correct++;
+      });
+      p1Score = Math.round(((p1Correct * 4) / sec.mcq.length) * 100) / 100;
+
+      // Phần II: 2 câu x 1.0đ = 2.0đ (1 ý: 0,1đ • 2 ý: 0,2đ • 3 ý: 0,5đ • 4 ý: 1đ)
+      const tfScale = [0, 0.1, 0.2, 0.5, 1.0];
+      sec.tf.forEach((q) => {
+        const u = st.tf[q.id] || {};
+        let c = 0;
+        q.items.forEach((it) => {
+          if (u[it.key] === it.correct) c++;
+        });
+        p2Score += tfScale[c];
+      });
+      p2Score = Math.round(p2Score * 100) / 100;
+
+      // Phần III: 4 câu x 1.0đ = 4.0đ
+      sec.short.forEach((q) => {
+        const u = normalizeAnswer(st.short[q.id]);
+        const ans = normalizeAnswer(q.answer);
+        if (u !== "" && u === ans) p3Score += 1.0;
+      });
+      p3Score = Math.round(p3Score * 100) / 100;
+
+      const total = Math.round((p1Score + p2Score + p3Score) * 100) / 100;
+      st.score = total;
+      st.graded = true;
+      st.syncStatus = "⏳ Đang gửi điểm lên Google Sheet...";
+      persistStates();
+
+      // Lưu lịch sử làm bài (đồng bộ với index.html)
+      const history = safeGetJSON(STORAGE_KEYS.HISTORY, []);
+      history.push({
+        lessonId: LESSON_ID,
+        lessonTitle: `${LESSON_TITLE} (${sec.shortTitle})`,
+        studentName: name,
+        studentClass: cls,
+        score: st.score,
+        timestamp: new Date().toLocaleString("vi-VN", {
+          hour: "2-digit",
+          minute: "2-digit",
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+        }),
+      });
+      safeSetJSON(STORAGE_KEYS.HISTORY, history);
+
+      updateOverallSummary();
+      renderTabs();
+      renderActiveSection();
+
+      const banner = document.getElementById("resultBanner");
+      if (banner) banner.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      // Gửi điểm lên Google Sheet (sheet riêng "Bài 9")
+      const detailText = `Lần ${st.attempt || 1} | P1: ${p1Score}/4đ | P2: ${p2Score}/2đ | P3: ${p3Score}/4đ`;
+      submitToGoogleSheet(sec, sec.shortTitle, st.score, detailText);
+    }
+
+    async function submitToGoogleSheet(secObj, sectionTitle, scoreVal, detailText) {
+      const scriptUrl = getScriptUrl();
+      const hoTen = studentNameInput.value.trim();
+      const lop = studentClassInput.value.trim();
+      if (!scriptUrl || !hoTen || !lop) return;
+
+      setSyncStatusUI(secObj, "⏳ Đang gửi điểm lên Google Sheet...", "⏳ Đang gửi...", "loading");
+
+      const payload = {
+        hoTen,
+        lop,
+        baiHoc: LESSON_TITLE,
+        muc: sectionTitle,
+        diem: scoreVal,
+        chiTiet: detailText,
+      };
+
+      try {
+        await fetch(scriptUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload),
+        });
+        setSyncStatusUI(
+          secObj,
+          "✓ Đã gửi điểm lên Google Sheet thành công (Sheet: Bài 9).",
+          "✓ Đã gửi lên Sheet",
+          "success"
+        );
+        showToast(`✓ Đã gửi điểm (${scoreVal}đ) vào sheet Bài 9 thành công!`);
+      } catch (err) {
+        setSyncStatusUI(
+          secObj,
+          "⚠ Đã lưu điểm trên máy, nhưng chưa gửi được lên mạng.",
+          "⚠ Chưa gửi được",
+          "error"
+        );
+        showToast("Đã lưu điểm trên máy, nhưng chưa gửi được lên mạng. Em kiểm tra lại Wi-Fi nhé!");
+      }
+    }
+
+    document.getElementById("syncSheetBtn").addEventListener("click", () => {
+      const name = studentNameInput.value.trim();
+      const cls = studentClassInput.value.trim();
+      if (!name || !cls) {
+        showMissingInfoModal();
+        return;
+      }
+
+      const gradedScores = SECTIONS
+        .map((s) => sectionStates[s.id].score)
+        .filter((v) => v !== null && v !== undefined);
+      if (gradedScores.length === 0) {
+        showToast("Em hãy nộp bài ít nhất 1 mục trước khi gửi điểm tổng hợp nhé!");
+        return;
+      }
+
+      const avg = Number((gradedScores.reduce((a, b) => a + b, 0) / gradedScores.length).toFixed(1));
+      const detail = `Mục 1: ${sectionStates.m1.score ?? "--"}đ | Mục 2: ${sectionStates.m2.score ?? "--"}đ`;
+      submitToGoogleSheet(null, `Tổng hợp (${gradedScores.length}/2 mục)`, avg, detail);
+    });
+
+    // Sự kiện nút Làm lại cả Bài 9 (dùng hộp xác nhận trực tiếp, không dùng confirm)
+    const retryAllBtn = document.getElementById("retryAllBtn");
+    const retryAllConfirmBox = document.getElementById("retryAllConfirmBox");
+    const cancelRetryAllBtn = document.getElementById("cancelRetryAllBtn");
+    const confirmRetryAllBtn = document.getElementById("confirmRetryAllBtn");
+
+    retryAllBtn.addEventListener("click", () => {
+      retryAllConfirmBox.classList.remove("hidden");
+    });
+    cancelRetryAllBtn.addEventListener("click", () => {
+      retryAllConfirmBox.classList.add("hidden");
+    });
+    confirmRetryAllBtn.addEventListener("click", () => {
+      retryAllConfirmBox.classList.add("hidden");
+      handleRetryAllSections();
+    });
+
+    // =========================================================
+    // 12. INITIALIZATION
+    // =========================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      applyFontScale();
+      initStates();
+      loadStudentInfo();
+      updateOverallSummary();
+      renderTabs();
+      renderActiveSection();
+
+      window.addEventListener("load", () => renderMath(document.body));
+    });
+  </script>
+</body>
+</html>
