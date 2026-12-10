@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 10. Phương sai và độ lệch chuẩn | Toán 12 KNTT</title>
+
+  <!-- Google Fonts: Be Vietnam Pro & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: '#1e3a8a',
+            royal: '#2563eb',
+            pagebg: '#f4f6fa',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- KaTeX CDN for crisp math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --quiz-scale: 1;
+    }
+
+    body {
+      background-color: #f4f6fa;
+      color: #1e293b;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .opt-card {
+      transition: all 0.16s ease;
+    }
+    .opt-card:hover:not(.locked) {
+      border-color: #93c5fd;
+      background-color: #eff6ff;
+    }
+
+    /* Font chữ tối ưu trên điện thoại & điều chỉnh được bằng A-/A+ */
+    .quiz-q-text {
+      font-size: calc(15.5px * var(--quiz-scale));
+      line-height: 1.62;
+    }
+    .quiz-opt-text {
+      font-size: calc(15px * var(--quiz-scale));
+      line-height: 1.5;
+    }
+    .quiz-theory-text {
+      font-size: calc(14.5px * var(--quiz-scale));
+      line-height: 1.65;
+    }
+    .quiz-exp-text {
+      font-size: calc(14px * var(--quiz-scale));
+      line-height: 1.55;
+    }
+
+    @media (min-width: 640px) {
+      .quiz-q-text { font-size: calc(16px * var(--quiz-scale)); }
+      .quiz-opt-text { font-size: calc(15.5px * var(--quiz-scale)); }
+      .quiz-theory-text { font-size: calc(15px * var(--quiz-scale)); }
+    }
+
+    .katex {
+      font-size: 1.05em;
+    }
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      max-width: 100%;
+      padding: 4px 0;
+    }
+
+    /* Bảng số liệu ghép nhóm gọn đẹp, cuộn mượt trên điện thoại */
+    .stat-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 10px 0 12px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+    }
+    .stat-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: calc(13.5px * var(--quiz-scale));
+      text-align: center;
+      min-width: 320px;
+    }
+    .stat-table th,
+    .stat-table td {
+      padding: 8px 10px;
+      border: 1px solid #e2e8f0;
+      white-space: nowrap;
+    }
+    .stat-table thead th {
+      background-color: #eff6ff;
+      color: #1e3a8a;
+      font-weight: 700;
+    }
+    .stat-table tbody th {
+      background-color: #f8fafc;
+      color: #334155;
+      font-weight: 700;
+      text-align: left;
+    }
+    .stat-table td {
+      color: #1e293b;
+      font-weight: 600;
+    }
+
+    /* Khung hình vẽ SVG sắc nét + hỗ trợ chạm phóng to */
+    .svg-box {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+    }
+    .svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .svg-zoomable {
+      position: relative;
+      cursor: zoom-in;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .svg-zoomable:hover {
+      border-color: #60a5fa;
+      box-shadow: 0 4px 14px -4px rgba(37, 99, 235, 0.18);
+    }
+
+    /* Tránh Safari iPhone tự zoom khi chạm vào ô nhập liệu */
+    input[type="text"] {
+      font-size: 16px;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.35); }
+      50% { box-shadow: 0 0 0 5px rgba(239, 68, 68, 0.12); }
+    }
+    .input-highlight {
+      border-color: #ef4444 !important;
+      animation: pulseRing 1.2s ease-in-out 2;
+    }
+  </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col">
+
+  <!-- =========================================================
+       1. TOP HEADER BANNER
+       ========================================================= -->
+  <header class="w-full bg-gradient-to-r from-[#1e3a8a] to-[#2563eb] text-white shadow-md">
+    <div class="max-w-[1120px] mx-auto px-3.5 sm:px-6 py-4 sm:py-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3.5">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <a
+              href="index.html"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/20 text-xs sm:text-sm font-semibold text-white transition no-underline"
+            >
+              <span>← Trang chủ</span>
+            </a>
+            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.05em] text-blue-100/95">
+              TRƯỜNG TRUNG CẤP KỸ THUẬT VÂN PHONG
+            </span>
+          </div>
+          <h1 class="text-[19px] sm:text-[25px] md:text-[27px] font-extrabold tracking-tight leading-snug text-white">
+            Bài 10. Phương sai và độ lệch chuẩn
+          </h1>
+          <p class="text-xs sm:text-sm text-blue-100/90 mt-0.5">
+            Chương III • Toán 12 – Kết nối tri thức với cuộc sống
+          </p>
+        </div>
+
+        <!-- Overall Lesson Progress & Score Badge -->
+        <div class="flex items-center gap-3 self-start md:self-center">
+          <div class="px-4 py-2 rounded-xl bg-white/15 border border-white/25 backdrop-blur-sm text-left md:text-right">
+            <p class="text-[11px] text-blue-100 font-medium">Điểm TB Bài 10</p>
+            <p class="text-lg font-extrabold text-white leading-tight">
+              <span id="headerAvgScore">--</span><span class="text-xs font-semibold text-blue-100"> / 10đ</span>
+              <span class="ml-1.5 text-xs font-semibold px-2 py-0.5 rounded-full bg-white/20" id="headerProgressCount">0/2 mục</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN CONTENT
+       ========================================================= -->
+  <main class="flex-1 w-full max-w-[1120px] mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-5">
+
+    <!-- =======================================================
+         2. STUDENT INFORMATION BAR
+         ======================================================= -->
+    <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3.5 sm:p-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 text-royal flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-[15px] sm:text-base font-bold text-slate-800">Thông tin học sinh</h2>
+              <span
+                id="savedBadge"
+                class="hidden items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                </svg>
+                Đã tự động lưu
+              </span>
+            </div>
+            <p class="text-xs sm:text-[13px] text-slate-500 mt-0.5">
+              Tự động đồng bộ với Trang chủ và gửi điểm vào sheet <strong>Bài 10</strong> trên Google Sheet khi nộp bài.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
+          <input
+            id="studentName"
+            type="text"
+            placeholder="Họ và tên học sinh..."
+            class="w-full sm:w-64 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-base text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-royal transition"
+          />
+          <input
+            id="studentClass"
+            type="text"
+            placeholder="Lớp (VD: 12A1...)"
+            class="w-full sm:w-44 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-base font-medium uppercase text-slate-800 placeholder-slate-400 placeholder:normal-case focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-royal transition"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         3. SECTION NAVIGATION TABS + CỠ CHỮ CHO ĐIỆN THOẠI (STICKY)
+         ======================================================= -->
+    <nav class="sticky top-2 z-30 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200 shadow-sm p-2">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div id="sectionTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0">
+          <!-- Rendered by JS -->
+        </div>
+        <!-- Nút chỉnh cỡ chữ tiện lợi trên điện thoại -->
+        <div class="flex items-center justify-between sm:justify-end gap-2 px-1 pt-1.5 sm:pt-0 border-t sm:border-t-0 border-slate-100 shrink-0">
+          <span class="text-xs font-medium text-slate-500 sm:hidden">Cỡ chữ trên màn hình:</span>
+          <div class="inline-flex items-center rounded-xl bg-slate-100 p-0.5 border border-slate-200">
+            <button
+              id="fontDecBtn"
+              type="button"
+              title="Giảm cỡ chữ"
+              class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-700 hover:bg-white transition cursor-pointer"
+            >A−</button>
+            <span id="fontScaleLabel" class="px-2 text-[11px] font-bold text-navy select-none">100%</span>
+            <button
+              id="fontIncBtn"
+              type="button"
+              title="Tăng cỡ chữ"
+              class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-700 hover:bg-white transition cursor-pointer"
+            >A+</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- =======================================================
+         4. ACTIVE SUBSECTION CONTAINER (THEORY + 18 QUESTIONS)
+         ======================================================= -->
+    <div id="sectionContent" class="space-y-5">
+      <!-- Rendered dynamically by JS -->
+    </div>
+
+    <!-- =======================================================
+         5. OVERALL LESSON SUMMARY & GOOGLE SHEET SYNC BAR
+         ======================================================= -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h3 class="text-sm sm:text-base font-bold text-slate-800 flex flex-wrap items-center gap-2">
+            <span>Tổng kết Bài 10 &amp; Đồng bộ Google Sheet</span>
+            <span id="sheetStatusPill" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              ● Đã kết nối Sheet
+            </span>
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1" id="syncSummaryText">
+            Hoàn thành từng mục để hệ thống tự động tính điểm trung bình và lưu vào Trang chủ.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            id="retryAllBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white text-sm font-bold shadow-sm transition cursor-pointer"
+          >
+            <span>🔄 Làm lại cả Bài 10 (Đảo đề)</span>
+          </button>
+          <button
+            id="syncSheetBtn"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-sm font-semibold shadow-sm transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
+            </svg>
+            <span>Gửi lại điểm tổng hợp</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Xác nhận làm lại cả bài (không dùng confirm) -->
+      <div id="retryAllConfirmBox" class="hidden mt-3.5 p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <span class="text-xs sm:text-sm font-medium text-amber-900">
+          Em có muốn làm lại toàn bộ 2 mục của Bài 10 với bộ câu hỏi và đáp án được đảo mới hoàn toàn không?
+        </span>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="cancelRetryAllBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 cursor-pointer">Huỷ</button>
+          <button id="confirmRetryAllBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white cursor-pointer">Đồng ý làm lại</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full border-t border-slate-200/80 bg-white/70 mt-6">
+    <div class="max-w-[1120px] mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>© 2026 Trường Trung cấp Kỹ thuật Vân Phong • Toán 12 Kết nối tri thức</span>
+      <span>Bài 10: Phương sai và độ lệch chuẩn (36 câu luyện tập)</span>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL: NHẮC NHẬP THÔNG TIN HỌC SINH (KHÔNG DÙNG alert)
+       ========================================================= -->
+  <div id="infoModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[2px]">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md p-6">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+          </svg>
+        </div>
+        <div class="flex-1">
+          <h3 id="infoModalTitle" class="font-bold text-slate-800 text-base">Chưa nhập thông tin học sinh</h3>
+          <div id="infoModalBody" class="text-sm text-slate-600 mt-1.5 space-y-2"></div>
+        </div>
+      </div>
+      <div class="mt-5 flex justify-end">
+        <button
+          id="closeInfoModalBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-royal hover:bg-blue-700 text-white text-sm font-semibold transition cursor-pointer"
+        >
+          Nhập thông tin ngay
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: PHÓNG TO HÌNH VẼ TRÊN ĐIỆN THOẠI
+       ========================================================= -->
+  <div id="svgZoomModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-900/75 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <span class="text-sm font-bold text-navy">🔍 Xem rõ sơ đồ minh hoạ</span>
+        <button
+          id="closeSvgZoomBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition cursor-pointer"
+        >
+          ✕ Đóng
+        </button>
+      </div>
+      <div id="svgZoomBody" class="p-4 sm:p-6 overflow-auto flex items-center justify-center bg-white"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-lg"></div>
+
+  <!-- =========================================================
+       JAVASCRIPT: DATA, SVGs, GRADING (4-2-4), RETRY & SHEET SYNC
+       ========================================================= -->
+  <script>
+    // =========================================================
+    // 0. CẤU HÌNH GOOGLE APPS SCRIPT & LOCALSTORAGE
+    // =========================================================
+    const DEFAULT_SCRIPT_URL =
+      "https://script.google.com/macros/s/AKfycbxaPbm3T1Oo_lBM0-lbz_ess_wTcw6jXq2-sbiIOiGxSKzYg7s--xu485bi7j5f1GIwPA/exec";
+
+    const LESSON_ID = "bai10";
+    const LESSON_TITLE = "Bài 10. Phương sai và độ lệch chuẩn";
+
+    const STORAGE_KEYS = {
+      STUDENT: "toan12_student_info",
+      PROGRESS: "toan12_progress",
+      SCORES: "toan12_scores",
+      HISTORY: "toan12_history",
+      TEACHER: "toan12_teacher_config",
+      BAI10_SECTIONS: "toan12_bai10_sections",
+    };
+
+    // =========================================================
+    // 1. SƠ ĐỒ SVG MINH HOẠ TRỰC QUAN & BẢNG SỐ LIỆU CHUẨN SGK
+    // =========================================================
+    const SVGS = {
+      // Minh hoạ mức độ phân tán quanh số trung bình x̄: s nhỏ (tập trung) vs s lớn (phân tán)
+      dispersionDiagram: `
+        <svg viewBox="0 0 400 135" class="w-full max-w-[420px] bg-white rounded-xl border border-slate-200 p-2">
+          <!-- Khung trái: s nhỏ (ổn định) -->
+          <rect x="10" y="10" width="182" height="115" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+          <text x="101" y="28" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">Độ lệch chuẩn s nhỏ</text>
+          <line x1="26" y1="92" x2="176" y2="92" stroke="#334155" stroke-width="1.5"/>
+          <line x1="101" y1="40" x2="101" y2="96" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="3,2"/>
+          <!-- Đường cong cao, hẹp -->
+          <path d="M 46 92 C 74 92, 82 44, 101 44 C 120 44, 128 92, 156 92" fill="#bbf7d0" fill-opacity="0.7" stroke="#16a34a" stroke-width="2.2"/>
+          <text x="101" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">x̄ (Tập trung, ổn định)</text>
+
+          <!-- Khung phải: s lớn (phân tán) -->
+          <rect x="208" y="10" width="182" height="115" rx="10" fill="#fff1f2" stroke="#fda4af"/>
+          <text x="299" y="28" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9f1239">Độ lệch chuẩn s lớn</text>
+          <line x1="224" y1="92" x2="374" y2="92" stroke="#334155" stroke-width="1.5"/>
+          <line x1="299" y1="48" x2="299" y2="96" stroke="#e11d48" stroke-width="1.6" stroke-dasharray="3,2"/>
+          <!-- Đường cong thấp, trải rộng -->
+          <path d="M 228 92 C 254 90, 268 62, 299 62 C 330 62, 344 90, 370 92" fill="#fecdd3" fill-opacity="0.7" stroke="#e11d48" stroke-width="2.2"/>
+          <text x="299" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#9f1239">x̄ (Phân tán rộng)</text>
+        </svg>
+      `,
+
+      // Biểu đồ cột minh hoạ Ví dụ 2 SGK: Đầu tư Lĩnh vực A (s=5) vs Lĩnh vực B (s≈8,42)
+      riskCompareDiagram: `
+        <svg viewBox="0 0 400 148" class="w-full max-w-[420px] bg-white rounded-xl border border-slate-200 p-2">
+          <!-- Biểu đồ A -->
+          <rect x="8" y="8" width="186" height="132" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+          <text x="101" y="25" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">Lĩnh vực A (s = 5,0)</text>
+          <line x1="24" y1="106" x2="178" y2="106" stroke="#475569" stroke-width="1.4"/>
+          <rect x="30" y="96" width="22" height="10" rx="2" fill="#3b82f6"/>
+          <rect x="60" y="86" width="22" height="20" rx="2" fill="#3b82f6"/>
+          <rect x="90" y="46" width="22" height="60" rx="2" fill="#1d4ed8"/>
+          <rect x="120" y="86" width="22" height="20" rx="2" fill="#3b82f6"/>
+          <rect x="150" y="96" width="22" height="10" rx="2" fill="#3b82f6"/>
+          <text x="101" y="122" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">Tập trung ở giữa (x̄ = 17,5)</text>
+          <text x="101" y="135" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">→ Ít rủi ro hơn</text>
+
+          <!-- Biểu đồ B -->
+          <rect x="206" y="8" width="186" height="132" rx="10" fill="#fff7ed" stroke="#fdba74"/>
+          <text x="299" y="25" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9a3412">Lĩnh vực B (s ≈ 8,42)</text>
+          <line x1="222" y1="106" x2="376" y2="106" stroke="#475569" stroke-width="1.4"/>
+          <rect x="228" y="66" width="22" height="40" rx="2" fill="#ea580c"/>
+          <rect x="258" y="96" width="22" height="10" rx="2" fill="#fb923c"/>
+          <rect x="288" y="86" width="22" height="20" rx="2" fill="#f97316"/>
+          <rect x="318" y="96" width="22" height="10" rx="2" fill="#fb923c"/>
+          <rect x="348" y="66" width="22" height="40" rx="2" fill="#ea580c"/>
+          <text x="299" y="122" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9a3412">Dạt ra hai đầu (x̄ = 17,5)</text>
+          <text x="299" y="135" text-anchor="middle" font-size="10" font-weight="600" fill="#dc2626">→ Rủi ro cao hơn</text>
+        </svg>
+      `,
+    };
+
+    // Hàm tạo bảng số liệu ghép nhóm gọn đẹp, cuộn mượt trên điện thoại
+    function makeTable(rowTitle, cols, rows) {
+      const thCols = cols.map((c) => `<th>${c}</th>`).join("");
+      const bodyRows = rows
+        .map(
+          (r) =>
+            `<tr><th>${r.label}</th>${r.values.map((v) => `<td>${v}</td>`).join("")}</tr>`
+        )
+        .join("");
+      return `
+        <div class="stat-table-wrap">
+          <table class="stat-table">
+            <thead>
+              <tr>
+                <th style="text-align:left;">${rowTitle}</th>
+                ${thCols}
+              </tr>
+            </thead>
+            <tbody>${bodyRows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // Các bảng số liệu sạch, số đẹp (mọi phép tính đều được kiểm chứng chính xác)
+    const TABLES = {
+      score20: makeTable("Điểm số", ["$[2; 6)$", "$[6; 10)$"], [
+        { label: "Số học sinh", values: [10, 10] },
+      ]),
+      studyTime40: makeTable("Thời gian (giờ)", ["$[0; 2)$", "$[2; 4)$", "$[4; 6)$"], [
+        { label: "Số học sinh", values: [5, 30, 5] },
+      ]),
+      read20: makeTable("Thời gian (giờ)", ["$[2; 4)$", "$[4; 6)$", "$[6; 8)$"], [
+        { label: "Số học sinh", values: [5, 10, 5] },
+      ]),
+      sport30: makeTable("Thời gian (giờ)", ["$[0; 1)$", "$[1; 2)$", "$[2; 3)$", "$[3; 4)$", "$[4; 5)$"], [
+        { label: "Số học sinh", values: [2, 7, 12, 7, 2] },
+      ]),
+      tree10: makeTable("Chiều cao (dm)", ["$[4; 10)$", "$[10; 16)$"], [
+        { label: "Số cây non", values: [5, 5] },
+      ]),
+      selfStudy40: makeTable("Thời gian (giờ)", ["$[1; 5)$", "$[5; 9)$", "$[9; 13)$"], [
+        { label: "Số học sinh", values: [5, 30, 5] },
+      ]),
+      investC: makeTable("Lợi nhuận (triệu)", ["$[6; 12)$", "$[12; 18)$", "$[18; 24)$"], [
+        { label: "Số tháng (Dự án C)", values: [2, 32, 2] },
+      ]),
+      investD: makeTable("Lợi nhuận (triệu)", ["$[6; 12)$", "$[12; 18)$", "$[18; 24)$"], [
+        { label: "Số tháng (Dự án D)", values: [8, 20, 8] },
+      ]),
+      investCD: makeTable("Lợi nhuận (triệu)", ["$[6; 12)$", "$[12; 18)$", "$[18; 24)$"], [
+        { label: "Số tháng (Dự án C)", values: [2, 32, 2] },
+        { label: "Số tháng (Dự án D)", values: [8, 20, 8] },
+      ]),
+      athleteAB: makeTable("Thời gian (giây)", ["$[10; 11)$", "$[11; 12)$", "$[12; 13)$"], [
+        { label: "Số lần chạy (An)", values: [2, 21, 2] },
+        { label: "Số lần chạy (Bình)", values: [8, 9, 8] },
+      ]),
+      investA60: makeTable("Số tiền (triệu)", ["$[5; 10)$", "$[10; 15)$", "$[15; 20)$", "$[20; 25)$", "$[25; 30)$"], [
+        { label: "Số tháng (Lĩnh vực A)", values: [5, 10, 30, 10, 5] },
+      ]),
+    };
+
+    // =========================================================
+    // 2. DỮ LIỆU 2 MỤC CỦA BÀI 10 (LÝ THUYẾT + 36 CÂU: 12-2-4 / MỤC)
+    // =========================================================
+    const SECTIONS = [
+      // -------------------------------------------------------
+      // MỤC 1: PHƯƠNG SAI VÀ ĐỘ LỆCH CHUẨN
+      // -------------------------------------------------------
+      {
+        id: "m1",
+        shortTitle: "Mục 1. Phương sai & Độ lệch chuẩn",
+        fullTitle: "1. Phương sai và độ lệch chuẩn của mẫu số liệu ghép nhóm",
+        theoryHtml: `
+          <div class="space-y-3 quiz-theory-text text-slate-700">
+            <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/80">
+              <p class="font-bold text-navy mb-1.5">1. Công thức tính phương sai ($s^2$) và độ lệch chuẩn ($s$):</p>
+              <p class="mb-1">Xét mẫu số liệu ghép nhóm gồm các nhóm $[a_i; a_{i+1})$ với tần số $m_i$ ($i = 1, 2, \\dots, k$), cỡ mẫu $n = m_1 + m_2 + \\dots + m_k$:</p>
+              <ul class="list-disc pl-5 space-y-1 mb-2">
+                <li><strong>Giá trị đại diện</strong> của nhóm $[a_i; a_{i+1})$: $\\; x_i = \\dfrac{a_i + a_{i+1}}{2}$.</li>
+                <li><strong>Số trung bình:</strong> $\\; \\overline{x} = \\dfrac{m_1 x_1 + m_2 x_2 + \\dots + m_k x_k}{n}$.</li>
+              </ul>
+              <p class="font-bold text-navy">• Phương sai ($s^2$):</p>
+              <p class="text-center font-bold text-navy py-1">$$s^2 = \\frac{m_1(x_1 - \\overline{x})^2 + m_2(x_2 - \\overline{x})^2 + \\dots + m_k(x_k - \\overline{x})^2}{n}$$</p>
+              <p class="text-center text-xs sm:text-sm font-semibold text-blue-800 pb-1">Hoặc dùng công thức rút gọn: $\\; s^2 = \\dfrac{1}{n}\\left(m_1 x_1^2 + m_2 x_2^2 + \\dots + m_k x_k^2\\right) - (\\overline{x})^2$</p>
+              <p class="font-bold text-teal-800 mt-1">• Độ lệch chuẩn ($s$): $\\; s = \\sqrt{s^2}$ (có cùng đơn vị với đơn vị của mẫu số liệu).</p>
+            </div>
+            <div class="svg-zoomable bg-white border border-slate-200 rounded-xl p-3 text-center">
+              ${SVGS.dispersionDiagram}
+              <p class="text-xs font-semibold text-slate-600 mt-1">Minh hoạ ý nghĩa của độ lệch chuẩn $s$ — chạm vào hình để phóng to</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80">
+              <p class="font-bold text-emerald-800 mb-1">2. Ý nghĩa:</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li>Phương sai và độ lệch chuẩn của mẫu số liệu ghép nhóm là các <strong>giá trị xấp xỉ</strong> cho phương sai và độ lệch chuẩn của mẫu gốc.</li>
+                <li>Dùng để đo mức độ phân tán của mẫu số liệu <strong>xung quanh số trung bình</strong>: $s^2$ và $s$ càng lớn thì mẫu số liệu càng phân tán (kém đồng đều hơn).</li>
+              </ul>
+            </div>
+          </div>
+        `,
+        mcq: [
+          {
+            id: "m1_q1",
+            level: "Nhận biết",
+            question: "Trong mẫu số liệu ghép nhóm, giá trị đại diện $x_i$ của nhóm $[a_i; a_{i+1})$ được tính bằng công thức:",
+            options: [
+              "$x_i = \\dfrac{a_i + a_{i+1}}{2}$",
+              "$x_i = a_{i+1} - a_i$",
+              "$x_i = a_i + a_{i+1}$",
+              "$x_i = \\dfrac{a_{i+1} - a_i}{2}$",
+            ],
+            correct: 0,
+            explanation: "Giá trị đại diện của nhóm $[a_i; a_{i+1})$ là trung bình cộng hai đầu mút: $x_i = \\dfrac{a_i + a_{i+1}}{2}$.",
+          },
+          {
+            id: "m1_q2",
+            level: "Nhận biết",
+            question: "Mối liên hệ giữa độ lệch chuẩn $s$ và phương sai $s^2$ của một mẫu số liệu ghép nhóm là:",
+            options: [
+              "$s = \\sqrt{s^2}$",
+              "$s = (s^2)^2$",
+              "$s = \\dfrac{s^2}{2}$",
+              "$s = 2s^2$",
+            ],
+            correct: 0,
+            explanation: "Độ lệch chuẩn $s$ là căn bậc hai số học của phương sai $s^2$, tức $s = \\sqrt{s^2}$.",
+          },
+          {
+            id: "m1_q3",
+            level: "Nhận biết",
+            question: "Cho mẫu số liệu ghép nhóm có cỡ mẫu $n$, số trung bình $\\overline{x}$, các giá trị đại diện $x_1, \\dots, x_k$ với tần số $m_1, \\dots, m_k$. Công thức đúng của phương sai $s^2$ là:",
+            options: [
+              "$s^2 = \\dfrac{m_1(x_1 - \\overline{x})^2 + \\dots + m_k(x_k - \\overline{x})^2}{n}$",
+              "$s^2 = \\dfrac{m_1(x_1 - \\overline{x}) + \\dots + m_k(x_k - \\overline{x})}{n}$",
+              "$s^2 = \\dfrac{m_1 x_1 + \\dots + m_k x_k}{n}$",
+              "$s^2 = \\sqrt{\\dfrac{m_1(x_1 - \\overline{x})^2 + \\dots + m_k(x_k - \\overline{x})^2}{n}}$",
+            ],
+            correct: 0,
+            explanation: "Theo định nghĩa SGK, phương sai là trung bình cộng các bình phương độ lệch so với số trung bình: $s^2 = \\dfrac{\\sum m_i(x_i - \\overline{x})^2}{n}$.",
+          },
+          {
+            id: "m1_q4",
+            level: "Nhận biết",
+            question: "Công thức rút gọn nào sau đây dùng để tính phương sai $s^2$ của mẫu số liệu ghép nhóm?",
+            options: [
+              "$s^2 = \\dfrac{1}{n}(m_1 x_1^2 + \\dots + m_k x_k^2) - (\\overline{x})^2$",
+              "$s^2 = \\dfrac{1}{n}(m_1 x_1^2 + \\dots + m_k x_k^2) + (\\overline{x})^2$",
+              "$s^2 = \\dfrac{1}{n}(m_1 x_1 + \\dots + m_k x_k) - (\\overline{x})^2$",
+              "$s^2 = (m_1 x_1^2 + \\dots + m_k x_k^2) - n\\overline{x}$",
+            ],
+            correct: 0,
+            explanation: "Theo nhận xét SGK trang 80, ta có thể tính nhanh phương sai bằng công thức $s^2 = \\dfrac{1}{n}(m_1 x_1^2 + \\dots + m_k x_k^2) - (\\overline{x})^2$.",
+          },
+          {
+            id: "m1_q5",
+            level: "Nhận biết",
+            question: "Một mẫu số liệu ghép nhóm có phương sai $s^2 = 16$. Độ lệch chuẩn $s$ của mẫu số liệu đó bằng:",
+            options: [
+              "$4$",
+              "$8$",
+              "$256$",
+              "$2$",
+            ],
+            correct: 0,
+            explanation: "Ta có $s = \\sqrt{s^2} = \\sqrt{16} = 4$.",
+          },
+          {
+            id: "m1_q6",
+            level: "Nhận biết",
+            question: "Một mẫu số liệu ghép nhóm có độ lệch chuẩn $s = 5$. Phương sai $s^2$ của mẫu số liệu đó bằng:",
+            options: [
+              "$25$",
+              "$10$",
+              "$\\sqrt{5}$",
+              "$5$",
+            ],
+            correct: 0,
+            explanation: "Vì $s = 5$ nên phương sai $s^2 = 5^2 = 25$.",
+          },
+          {
+            id: "m1_q7",
+            level: "Nhận biết",
+            question: "Khẳng định nào sau đây là đúng về đơn vị đo của độ lệch chuẩn $s$?",
+            options: [
+              "Độ lệch chuẩn có cùng đơn vị với đơn vị của mẫu số liệu.",
+              "Độ lệch chuẩn luôn không có đơn vị đo.",
+              "Độ lệch chuẩn có đơn vị là bình phương đơn vị của mẫu số liệu.",
+              "Độ lệch chuẩn luôn có đơn vị là phần trăm ($\\%$).",
+            ],
+            correct: 0,
+            explanation: "Vì lấy căn bậc hai của phương sai nên độ lệch chuẩn $s$ có cùng đơn vị với đơn vị của mẫu số liệu.",
+          },
+          {
+            id: "m1_q8",
+            level: "Nhận biết",
+            question: "Cho mẫu số liệu ghép nhóm về điểm kiểm tra gồm ba nhóm $[4; 6),\\; [6; 8),\\; [8; 10)$. Các giá trị đại diện tương ứng lần lượt là:",
+            options: [
+              "$5;\\; 7;\\; 9$",
+              "$4;\\; 6;\\; 8$",
+              "$6;\\; 8;\\; 10$",
+              "$2;\\; 2;\\; 2$",
+            ],
+            correct: 0,
+            explanation: "Ta có $x_1 = \\dfrac{4+6}{2} = 5$, $x_2 = \\dfrac{6+8}{2} = 7$, $x_3 = \\dfrac{8+10}{2} = 9$.",
+          },
+          {
+            id: "m1_q9",
+            level: "Nhận biết",
+            question: "Khẳng định nào sau đây nêu đúng ý nghĩa của phương sai và độ lệch chuẩn của mẫu số liệu ghép nhóm?",
+            options: [
+              "Đo mức độ phân tán của mẫu số liệu xung quanh số trung bình; $s$ càng lớn thì mẫu số liệu càng phân tán.",
+              "Đo giá trị lớn nhất của mẫu số liệu; $s$ càng lớn thì giá trị trung bình càng lớn.",
+              "Đo mức độ tập trung của mẫu số liệu; $s$ càng lớn thì mẫu số liệu càng đồng đều.",
+              "Đo số phần tử (cỡ mẫu) của mẫu số liệu ghép nhóm.",
+            ],
+            correct: 0,
+            explanation: "Phương sai và độ lệch chuẩn đo mức độ phân tán xung quanh số trung bình; phương sai và độ lệch chuẩn càng lớn thì mẫu số liệu càng phân tán.",
+          },
+          {
+            id: "m1_q10",
+            level: "Thông hiểu",
+            question: "Thống kê điểm kiểm tra của $20$ học sinh được cho trong bảng sau:" + TABLES.score20 + "Số trung bình $\\overline{x}$ của mẫu số liệu ghép nhóm trên bằng:",
+            options: [
+              "$6$",
+              "$5$",
+              "$7$",
+              "$8$",
+            ],
+            correct: 0,
+            explanation: "Giá trị đại diện là $4$ và $8$. Số trung bình $\\overline{x} = \\dfrac{10 \\cdot 4 + 10 \\cdot 8}{20} = 6$.",
+          },
+          {
+            id: "m1_q11",
+            level: "Thông hiểu",
+            question: "Thống kê điểm kiểm tra của $20$ học sinh được cho trong bảng sau:" + TABLES.score20 + "Phương sai $s^2$ của mẫu số liệu ghép nhóm trên bằng:",
+            options: [
+              "$4$",
+              "$2$",
+              "$8$",
+              "$16$",
+            ],
+            correct: 0,
+            explanation: "Với $x_1 = 4, x_2 = 8$ và $\\overline{x} = 6$, ta có $s^2 = \\dfrac{10(4 - 6)^2 + 10(8 - 6)^2}{20} = \\dfrac{40 + 40}{20} = 4$.",
+          },
+          {
+            id: "m1_q12",
+            level: "Thông hiểu",
+            question: "Thống kê thời gian tự học mỗi ngày (giờ) của $40$ học sinh như bảng sau:" + TABLES.studyTime40 + "Độ lệch chuẩn $s$ của mẫu số liệu ghép nhóm trên bằng:",
+            options: [
+              "$1$",
+              "$2$",
+              "$3$",
+              "$4$",
+            ],
+            correct: 0,
+            explanation: "Giá trị đại diện $1;\\; 3;\\; 5$ và $\\overline{x} = 3$. Phương sai $s^2 = \\dfrac{5(1-3)^2 + 30(3-3)^2 + 5(5-3)^2}{40} = \\dfrac{40}{40} = 1 \\Rightarrow s = 1$.",
+          },
+        ],
+        tf: [
+          {
+            id: "m1_tf1",
+            level: "Thông hiểu",
+            question: "Thời gian đọc sách trong tuần (giờ) của $20$ học sinh được thống kê trong bảng sau:" + TABLES.read20 + "Xét tính đúng sai của các khẳng định sau:",
+            items: [
+              { key: "a", text: "Cỡ mẫu là $n = 20$ và các giá trị đại diện lần lượt là $3;\\; 5;\\; 7$.", correct: true },
+              { key: "b", text: "Số trung bình của mẫu số liệu là $\\overline{x} = 5$ (giờ).", correct: true },
+              { key: "c", text: "Phương sai của mẫu số liệu ghép nhóm là $s^2 = 2$.", correct: true },
+              { key: "d", text: "Độ lệch chuẩn của mẫu số liệu ghép nhóm là $s = 2$ (giờ).", correct: false },
+            ],
+            explanation: "Ta có $s^2 = \\dfrac{5(3-5)^2 + 10(5-5)^2 + 5(7-5)^2}{20} = \\dfrac{40}{20} = 2$. Suy ra độ lệch chuẩn $s = \\sqrt{2} \\approx 1{,}41 \\ne 2$ (ý d sai).",
+          },
+          {
+            id: "m1_tf2",
+            level: "Thông hiểu",
+            question: "Thời gian tập thể dục trong tuần (giờ) của $30$ học sinh được cho trong bảng sau:" + TABLES.sport30 + "Xét tính đúng sai của các khẳng định sau:",
+            items: [
+              { key: "a", text: "Giá trị đại diện của nhóm $[2; 3)$ là $2{,}5$.", correct: true },
+              { key: "b", text: "Số trung bình của mẫu số liệu là $\\overline{x} = 2{,}5$ (giờ).", correct: true },
+              { key: "c", text: "Phương sai của mẫu số liệu là $s^2 = 1$.", correct: true },
+              { key: "d", text: "Nếu một lớp khác cũng có $\\overline{x} = 2{,}5$ giờ nhưng phương sai $s_2^2 = 2{,}25$ thì lớp đó có thời gian tập thể dục đồng đều hơn.", correct: false },
+            ],
+            explanation: "Ta có $s^2 = \\dfrac{2(-2)^2 + 7(-1)^2 + 12(0)^2 + 7(1)^2 + 2(2)^2}{30} = \\dfrac{30}{30} = 1$. Lớp có phương sai $2{,}25 > 1$ sẽ phân tán hơn (kém đồng đều hơn) nên ý d) sai.",
+          },
+        ],
+        short: [
+          {
+            id: "m1_s1",
+            level: "Nhận biết",
+            question: "Một mẫu số liệu ghép nhóm có phương sai $s^2 = 49$. Tính độ lệch chuẩn $s$ của mẫu số liệu đó.",
+            answer: "7",
+            explanation: "Ta có độ lệch chuẩn $s = \\sqrt{s^2} = \\sqrt{49} = 7$.",
+          },
+          {
+            id: "m1_s2",
+            level: "Nhận biết",
+            question: "Một mẫu số liệu ghép nhóm có độ lệch chuẩn $s = 6$. Tính phương sai $s^2$ của mẫu số liệu đó.",
+            answer: "36",
+            explanation: "Ta có phương sai $s^2 = 6^2 = 36$.",
+          },
+          {
+            id: "m1_s3",
+            level: "Thông hiểu",
+            question: "Chiều cao (dm) của $10$ cây non trong vườn ươm được thống kê như bảng sau:" + TABLES.tree10 + "Tính độ lệch chuẩn $s$ (dm) của mẫu số liệu ghép nhóm trên.",
+            answer: "3",
+            explanation: "Giá trị đại diện là $7$ và $13$, số trung bình $\\overline{x} = 10$. Phương sai $s^2 = \\dfrac{5(7-10)^2 + 5(13-10)^2}{10} = 9 \\Rightarrow s = 3$.",
+          },
+          {
+            id: "m1_s4",
+            level: "Thông hiểu",
+            question: "Số giờ tự học trong tuần của $40$ học sinh được thống kê như bảng sau:" + TABLES.selfStudy40 + "Tính phương sai $s^2$ của mẫu số liệu ghép nhóm trên.",
+            answer: "4",
+            explanation: "Giá trị đại diện là $3;\\; 7;\\; 11$, số trung bình $\\overline{x} = 7$. Ta có $s^2 = \\dfrac{5(3-7)^2 + 30(7-7)^2 + 5(11-7)^2}{40} = \\dfrac{160}{40} = 4$.",
+          },
+        ],
+      },
+
+      // -------------------------------------------------------
+      // MỤC 2: SỬ DỤNG PHƯƠNG SAI, ĐỘ LỆCH CHUẨN ĐO ĐỘ RỦI RO
+      // -------------------------------------------------------
+      {
+        id: "m2",
+        shortTitle: "Mục 2. Đo độ rủi ro & So sánh",
+        fullTitle: "2. Sử dụng phương sai, độ lệch chuẩn đo độ rủi ro và so sánh",
+        theoryHtml: `
+          <div class="space-y-3 quiz-theory-text text-slate-700">
+            <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/80">
+              <p class="font-bold text-navy mb-1.5">1. Đo độ rủi ro đầu tư &amp; độ ổn định thực tiễn:</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li><strong>Trong tài chính:</strong> Với các phương án đầu tư có lợi nhuận trung bình tương đương nhau, phương án nào có <strong>độ lệch chuẩn $s$ càng lớn</strong> thì phương án đó càng <strong>rủi ro</strong>.</li>
+                <li><strong>Trong sản xuất, thể thao, đo đạc:</strong> Mẫu có độ lệch chuẩn $s$ <strong>càng nhỏ</strong> thì chất lượng/thành tích/phép đo càng <strong>ổn định, đồng đều</strong>.</li>
+              </ul>
+            </div>
+            <div class="svg-zoomable bg-white border border-slate-200 rounded-xl p-3 text-center">
+              ${SVGS.riskCompareDiagram}
+              <p class="text-xs font-semibold text-slate-600 mt-1">Minh hoạ Ví dụ 2 SGK: Lĩnh vực A ($s = 5$) và Lĩnh vực B ($s \\approx 8{,}42$) — chạm vào hình để phóng to</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200">
+              <p class="font-bold text-amber-800 mb-1.5">2. Lưu ý quan trọng &amp; Hệ số biến thiên ($CV$):</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li><strong>Không nên</strong> dùng trực tiếp phương sai hay độ lệch chuẩn để so sánh hai mẫu khi <strong>giá trị trung bình của chúng khác nhau rất nhiều</strong> hoặc có <strong>đơn vị đo khác nhau</strong>.</li>
+                <li>Trong trường hợp đó, người ta dùng <strong>hệ số biến thiên</strong>: $\\; CV = \\dfrac{s}{\\overline{x}}$ (hệ số $CV$ càng nhỏ thì mức độ phân tán tương đối càng thấp).</li>
+              </ul>
+            </div>
+          </div>
+        `,
+        mcq: [
+          {
+            id: "m2_q1",
+            level: "Nhận biết",
+            question: "Trong tài chính, khi so sánh hai phương án đầu tư có cùng lợi nhuận trung bình hàng tháng, phương án nào được đánh giá là rủi ro hơn?",
+            options: [
+              "Phương án có độ lệch chuẩn của lợi nhuận lớn hơn.",
+              "Phương án có độ lệch chuẩn của lợi nhuận nhỏ hơn.",
+              "Phương án có phương sai của lợi nhuận nhỏ hơn.",
+              "Hai phương án luôn có độ rủi ro bằng nhau.",
+            ],
+            correct: 0,
+            explanation: "Khi lợi nhuận trung bình bằng nhau, phương án có độ lệch chuẩn càng lớn thì lợi nhuận biến động càng mạnh, tức là càng rủi ro.",
+          },
+          {
+            id: "m2_q2",
+            level: "Nhận biết",
+            question: "Hai vận động viên chạy cự li $100\\text{ m}$ có thời gian chạy trung bình bằng nhau. Biết độ lệch chuẩn thời gian chạy của bạn A là $0{,}25$ giây, của bạn B là $0{,}42$ giây. Khẳng định nào sau đây đúng?",
+            options: [
+              "Vận động viên A có thành tích luyện tập ổn định hơn vận động viên B.",
+              "Vận động viên B có thành tích luyện tập ổn định hơn vận động viên A.",
+              "Vận động viên A chạy nhanh hơn vận động viên B.",
+              "Hai vận động viên có độ ổn định thành tích như nhau.",
+            ],
+            correct: 0,
+            explanation: "Vì $0{,}25 < 0{,}42$ nên thời gian chạy của vận động viên A ít phân tán hơn, tức thành tích ổn định hơn.",
+          },
+          {
+            id: "m2_q3",
+            level: "Nhận biết",
+            question: "Khi nào ta <strong>không nên</strong> dùng trực tiếp phương sai hay độ lệch chuẩn để so sánh độ rủi ro của hai phương án đầu tư?",
+            options: [
+              "Khi lợi nhuận trung bình của hai phương án đầu tư khác nhau rất nhiều.",
+              "Khi lợi nhuận trung bình của hai phương án đầu tư bằng nhau.",
+              "Khi hai phương án đầu tư có cùng đơn vị đo và cùng lợi nhuận trung bình.",
+              "Khi số tháng thống kê của hai phương án bằng nhau.",
+            ],
+            correct: 0,
+            explanation: "Theo nhận xét SGK trang 83, không nên dùng phương sai hay độ lệch chuẩn để so sánh độ rủi ro khi lợi nhuận trung bình khác nhau rất nhiều.",
+          },
+          {
+            id: "m2_q4",
+            level: "Nhận biết",
+            question: "Trong trường hợp nào sau đây ta <strong>nên</strong> dùng phương sai hoặc độ lệch chuẩn để so sánh độ phân tán của hai mẫu số liệu ghép nhóm?",
+            options: [
+              "Điểm thi tốt nghiệp môn Toán của học sinh hai trường THPT có chất lượng tương đương.",
+              "Doanh thu của $100$ cửa hàng tạp hoá nhỏ và doanh thu của $100$ siêu thị lớn.",
+              "Chiều cao (cm) và cân nặng (kg) của cùng một nhóm học sinh.",
+              "Lợi nhuận của một quán nước nhỏ và lợi nhuận của một tập đoàn lớn.",
+            ],
+            correct: 0,
+            explanation: "Điểm thi môn Toán của hai trường THPT có chất lượng tương đương có cùng đơn vị đo và điểm trung bình gần nhau nên rất phù hợp dùng độ lệch chuẩn để so sánh.",
+          },
+          {
+            id: "m2_q5",
+            level: "Nhận biết",
+            question: "Vì sao ta <strong>không nên</strong> dùng độ lệch chuẩn để so sánh trực tiếp độ phân tán giữa doanh thu của $100$ cửa hàng bán lẻ và doanh thu của $100$ siêu thị?",
+            options: [
+              "Vì doanh thu trung bình của siêu thị và cửa hàng bán lẻ khác nhau rất nhiều.",
+              "Vì không thể tính được độ lệch chuẩn cho doanh thu siêu thị.",
+              "Vì doanh thu siêu thị luôn có độ lệch chuẩn bằng $0$.",
+              "Vì hai mẫu số liệu có cùng cỡ mẫu $n = 100$.",
+            ],
+            correct: 0,
+            explanation: "Doanh thu trung bình của siêu thị lớn hơn rất nhiều lần so với cửa hàng bán lẻ nên không thể dùng độ lệch chuẩn tuyệt đối để so sánh trực tiếp.",
+          },
+          {
+            id: "m2_q6",
+            level: "Nhận biết",
+            question: "Anh An đầu tư số tiền bằng nhau vào hai lĩnh vực A và B, thu được số tiền trung bình đều là $17{,}5$ triệu đồng/tháng. Biết độ lệch chuẩn tương ứng là $s_A = 5$ và $s_B \\approx 8{,}42$. Khẳng định nào sau đây đúng?",
+            options: [
+              "Đầu tư vào lĩnh vực A ít rủi ro hơn lĩnh vực B.",
+              "Đầu tư vào lĩnh vực B ít rủi ro hơn lĩnh vực A.",
+              "Đầu tư vào lĩnh vực A có lợi nhuận trung bình cao hơn lĩnh vực B.",
+              "Hai lĩnh vực có mức độ rủi ro như nhau.",
+            ],
+            correct: 0,
+            explanation: "Hai lĩnh vực có cùng lợi nhuận trung bình $17{,}5$ triệu/tháng; vì $s_A = 5 < s_B \\approx 8{,}42$ nên lĩnh vực A ít rủi ro hơn.",
+          },
+          {
+            id: "m2_q7",
+            level: "Nhận biết",
+            question: "An và Bình dùng hai vôn kế khác nhau để đo hiệu điện thế cùng một mạch điện $10$ lần, thu được độ lệch chuẩn tương ứng là $s_{\\text{An}} = 0{,}04\\text{ V}$ và $s_{\\text{Bình}} = 0{,}06\\text{ V}$. Vôn kế nào cho kết quả đo ổn định hơn?",
+            options: [
+              "Vôn kế của bạn An.",
+              "Vôn kế của bạn Bình.",
+              "Hai vôn kế ổn định như nhau.",
+              "Không thể so sánh được.",
+            ],
+            correct: 0,
+            explanation: "Vì $s_{\\text{An}} = 0{,}04 < s_{\\text{Bình}} = 0{,}06$ nên vôn kế của bạn An cho kết quả đo ổn định hơn.",
+          },
+          {
+            id: "m2_q8",
+            level: "Thông hiểu",
+            question: "Để kiểm tra một máy đo độ ẩm không khí, người ta quy định nếu độ lệch chuẩn $s > 0{,}15$ thì cần đưa máy đi sửa chữa. Qua $20$ lần đo, người ta tính được phương sai $s^2 = 0{,}0144$. Kết luận nào sau đây là đúng?",
+            options: [
+              "Không cần đưa máy đi sửa chữa vì $s = 0{,}12 < 0{,}15$.",
+              "Cần đưa máy đi sửa chữa vì $s = 0{,}18 > 0{,}15$.",
+              "Không cần đưa máy đi sửa chữa vì $s = 0{,}0144 < 0{,}15$.",
+              "Cần đưa máy đi sửa chữa vì $s = 1{,}2 > 0{,}15$.",
+            ],
+            correct: 0,
+            explanation: "Ta có $s = \\sqrt{0{,}0144} = 0{,}12$. Vì $0{,}12 \\le 0{,}15$ nên máy vẫn ổn định, không cần đưa đi sửa chữa.",
+          },
+          {
+            id: "m2_q9",
+            level: "Nhận biết",
+            question: "Để so sánh độ phân tán của hai mẫu số liệu có đơn vị đo khác nhau hoặc có giá trị trung bình ($\\overline{x} > 0$) khác nhau rất nhiều, người ta dùng hệ số biến thiên $CV$ tính theo công thức:",
+            options: [
+              "$CV = \\dfrac{s}{\\overline{x}}$",
+              "$CV = \\dfrac{\\overline{x}}{s}$",
+              "$CV = s \\cdot \\overline{x}$",
+              "$CV = s - \\overline{x}$",
+            ],
+            correct: 0,
+            explanation: "Theo mục Em có biết (SGK trang 83), hệ số biến thiên được tính bởi công thức $CV = \\dfrac{s}{\\overline{x}}$.",
+          },
+          {
+            id: "m2_q10",
+            level: "Thông hiểu",
+            question: "Một phương án đầu tư có lợi nhuận trung bình $\\overline{x} = 25$ triệu đồng/tháng và độ lệch chuẩn $s = 5$ triệu đồng/tháng. Hệ số biến thiên $CV$ của phương án này bằng:",
+            options: [
+              "$0{,}2$",
+              "$5$",
+              "$0{,}25$",
+              "$0{,}5$",
+            ],
+            correct: 0,
+            explanation: "Ta có $CV = \\dfrac{s}{\\overline{x}} = \\dfrac{5}{25} = 0{,}2$ (hay $20\\%$).",
+          },
+          {
+            id: "m2_q11",
+            level: "Thông hiểu",
+            question: "Lợi nhuận hàng tháng (triệu đồng) trong $36$ tháng của Dự án C được thống kê trong bảng sau:" + TABLES.investC + "Độ lệch chuẩn $s_C$ của lợi nhuận hàng tháng theo Dự án C bằng:",
+            options: [
+              "$2$",
+              "$4$",
+              "$15$",
+              "$3$",
+            ],
+            correct: 0,
+            explanation: "Giá trị đại diện là $9;\\; 15;\\; 21$, suy ra $\\overline{x}_C = 15$. Phương sai $s_C^2 = \\dfrac{2(9-15)^2 + 32(0)^2 + 2(21-15)^2}{36} = \\dfrac{144}{36} = 4 \\Rightarrow s_C = 2$.",
+          },
+          {
+            id: "m2_q12",
+            level: "Thông hiểu",
+            question: "Hai phân xưởng sản xuất linh kiện điện tử có tuổi thọ trung bình của sản phẩm bằng nhau. Biết phương sai tuổi thọ ở Phân xưởng 1 là $s_1^2 = 0{,}36$ và ở Phân xưởng 2 là $s_2^2 = 0{,}25$. Phân xưởng nào có chất lượng sản phẩm đồng đều hơn?",
+            options: [
+              "Phân xưởng 2 đồng đều hơn.",
+              "Phân xưởng 1 đồng đều hơn.",
+              "Hai phân xưởng đồng đều như nhau.",
+              "Phân xưởng 1 có tuổi thọ trung bình cao hơn.",
+            ],
+            correct: 0,
+            explanation: "Vì $s_2^2 = 0{,}25 < s_1^2 = 0{,}36$ (tức $s_2 = 0{,}5 < s_1 = 0{,}6$) nên Phân xưởng 2 có tuổi thọ sản phẩm đồng đều hơn.",
+          },
+        ],
+        tf: [
+          {
+            id: "m2_tf1",
+            level: "Thông hiểu",
+            question: "Thống kê lợi nhuận hàng tháng (triệu đồng) trong $36$ tháng của hai dự án C và D như bảng sau:" + TABLES.investCD + "Xét tính đúng sai của các khẳng định sau:",
+            items: [
+              { key: "a", text: "Lợi nhuận trung bình hàng tháng của hai dự án C và D đều bằng $15$ triệu đồng.", correct: true },
+              { key: "b", text: "Phương sai lợi nhuận của Dự án C là $s_C^2 = 4$.", correct: true },
+              { key: "c", text: "Độ lệch chuẩn lợi nhuận của Dự án D là $s_D = 4$ (triệu đồng).", correct: true },
+              { key: "d", text: "Đầu tư vào Dự án C rủi ro hơn đầu tư vào Dự án D.", correct: false },
+            ],
+            explanation: "Ta có $\\overline{x}_C = \\overline{x}_D = 15$; $s_C^2 = 4 \\Rightarrow s_C = 2$ và $s_D^2 = \\dfrac{8\\cdot 36 + 8\\cdot 36}{36} = 16 \\Rightarrow s_D = 4$. Vì $s_C < s_D$ nên Dự án D rủi ro hơn (ý d sai).",
+          },
+          {
+            id: "m2_tf2",
+            level: "Thông hiểu",
+            question: "Thời gian chạy tập luyện $100\\text{ m}$ (giây) trong $25$ lần chạy của hai vận động viên An và Bình được cho trong bảng sau:" + TABLES.athleteAB + "Xét tính đúng sai của các khẳng định sau:",
+            items: [
+              { key: "a", text: "Thời gian chạy trung bình của hai bạn An và Bình đều bằng $11{,}5$ giây.", correct: true },
+              { key: "b", text: "Phương sai thời gian chạy của bạn An là $s_{\\text{An}}^2 = 0{,}16$.", correct: true },
+              { key: "c", text: "Độ lệch chuẩn thời gian chạy của bạn Bình là $s_{\\text{Bình}} = 0{,}8$ giây.", correct: true },
+              { key: "d", text: "Bạn Bình có thành tích luyện tập ổn định hơn bạn An.", correct: false },
+            ],
+            explanation: "Ta có $s_{\\text{An}}^2 = \\dfrac{2(1) + 2(1)}{25} = 0{,}16 \\Rightarrow s_{\\text{An}} = 0{,}4$ và $s_{\\text{Bình}}^2 = \\dfrac{8(1) + 8(1)}{25} = 0{,}64 \\Rightarrow s_{\\text{Bình}} = 0{,}8$. Vì $0{,}4 < 0{,}8$ nên bạn An ổn định hơn (ý d sai).",
+          },
+        ],
+        short: [
+          {
+            id: "m2_s1",
+            level: "Thông hiểu",
+            question: "Anh An thống kê số tiền thu được mỗi tháng trong $60$ tháng khi đầu tư vào lĩnh vực A như bảng sau:" + TABLES.investA60 + "Biết số tiền trung bình là $17{,}5$ triệu đồng/tháng. Tính độ lệch chuẩn $s_A$ (triệu đồng) của mẫu số liệu trên.",
+            answer: "5",
+            explanation: "Giá trị đại diện là $7{,}5;\\; 12{,}5;\\; 17{,}5;\\; 22{,}5;\\; 27{,}5$. Ta có $s_A^2 = \\dfrac{5(100) + 10(25) + 30(0) + 10(25) + 5(100)}{60} = \\dfrac{1500}{60} = 25 \\Rightarrow s_A = 5$.",
+          },
+          {
+            id: "m2_s2",
+            level: "Thông hiểu",
+            question: "Thống kê lợi nhuận hàng tháng (triệu đồng) trong $36$ tháng của Dự án D như bảng sau:" + TABLES.investD + "Tính phương sai $s_D^2$ của mẫu số liệu ghép nhóm trên.",
+            answer: "16",
+            explanation: "Giá trị đại diện $9;\\; 15;\\; 21$ và $\\overline{x}_D = 15$. Ta có $s_D^2 = \\dfrac{8(9-15)^2 + 20(0)^2 + 8(21-15)^2}{36} = \\dfrac{16 \\cdot 36}{36} = 16$.",
+          },
+          {
+            id: "m2_s3",
+            level: "Thông hiểu",
+            question: "Một phương án đầu tư có lợi nhuận trung bình hàng tháng là $\\overline{x} = 40$ triệu đồng và độ lệch chuẩn là $s = 10$ triệu đồng. Tính hệ số biến thiên $CV$ của phương án đầu tư đó (viết dạng số thập phân).",
+            answer: "0.25",
+            explanation: "Ta có hệ số biến thiên $CV = \\dfrac{s}{\\overline{x}} = \\dfrac{10}{40} = 0{,}25$.",
+          },
+          {
+            id: "m2_s4",
+            level: "Nhận biết",
+            question: "Kiểm tra khối lượng hai lô bao xi măng (cùng khối lượng trung bình $50\\text{ kg}$), ta thu được phương sai của Lô 1 là $s_1^2 = 9$ và của Lô 2 là $s_2^2 = 4$. Tính hiệu độ lệch chuẩn $s_1 - s_2$.",
+            answer: "1",
+            explanation: "Ta có $s_1 = \\sqrt{9} = 3$ và $s_2 = \\sqrt{4} = 2$. Suy ra $s_1 - s_2 = 3 - 2 = 1$.",
+          },
+        ],
+      },
+    ];
+
+    // =========================================================
+    // 3. STATE MANAGEMENT & ĐẢO CÂU HỎI + ĐÁP ÁN MỖI LẦN LÀM
+    // =========================================================
+    let activeSectionId = "m1";
+    let theoryExpanded = { m1: true, m2: true };
+    let sectionStates = {};
+
+    function fisherYatesShuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // Đảo mảng chỉ số câu hỏi sao cho khác lần trước (nếu có >= 2 phần tử)
+    function shuffleIndicesDifferent(length, prevOrder) {
+      const base = Array.from({ length }, (_, i) => i);
+      if (length <= 1) return base;
+      const prevKey = Array.isArray(prevOrder) ? prevOrder.join(",") : "";
+      for (let t = 0; t < 20; t++) {
+        const shuffled = fisherYatesShuffle(base);
+        if (shuffled.join(",") !== prevKey) return shuffled;
+      }
+      return base.slice(1).concat(base[0]);
+    }
+
+    // Đảo thứ tự 4 đáp án A/B/C/D cho mỗi câu Phần I (12 câu), đảm bảo phân bố đều A, B, C, D
+    function generateBalancedMcqOptOrder(sec, prevOptOrder) {
+      const n = sec.mcq.length;
+      const minPerLetter = Math.max(1, Math.floor(n / 4) - 1);
+      const maxPerLetter = Math.ceil(n / 4) + 1;
+
+      for (let attempt = 0; attempt < 80; attempt++) {
+        const orderMap = {};
+        const counts = [0, 0, 0, 0];
+        let diffFromPrev = 0;
+        sec.mcq.forEach((q) => {
+          const perm = fisherYatesShuffle([0, 1, 2, 3]);
+          orderMap[q.id] = perm;
+          const correctPos = perm.indexOf(q.correct);
+          if (correctPos >= 0) counts[correctPos]++;
+          if (!prevOptOrder || !prevOptOrder[q.id] || prevOptOrder[q.id].join(",") !== perm.join(",")) {
+            diffFromPrev++;
+          }
+        });
+        const minCount = Math.min(...counts);
+        const maxCount = Math.max(...counts);
+        if (minCount >= minPerLetter && maxCount <= maxPerLetter && diffFromPrev >= Math.ceil(n / 2)) {
+          return orderMap;
+        }
+      }
+      // Fallback rải đều 4 vị trí A, B, C, D
+      const targetPool = [];
+      for (let i = 0; i < n; i++) targetPool.push(i % 4);
+      const targetPositions = fisherYatesShuffle(targetPool);
+      const orderMap = {};
+      sec.mcq.forEach((q, idx) => {
+        const wrongOrigs = fisherYatesShuffle([0, 1, 2, 3].filter((i) => i !== q.correct));
+        const perm = [];
+        let wPtr = 0;
+        for (let pos = 0; pos < 4; pos++) {
+          perm[pos] = pos === targetPositions[idx] ? q.correct : wrongOrigs[wPtr++];
+        }
+        orderMap[q.id] = perm;
+      });
+      return orderMap;
+    }
+
+    function safeGetJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSetJSON(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {
+        console.error("Lỗi lưu localStorage:", e);
+      }
+    }
+
+    function createEmptySectionState(sec, prevState) {
+      return {
+        mcq: {},
+        tf: {},
+        short: {},
+        mcqQOrder: shuffleIndicesDifferent(sec.mcq.length, prevState && prevState.mcqQOrder),
+        tfQOrder: shuffleIndicesDifferent(sec.tf.length, prevState && prevState.tfQOrder),
+        shortQOrder: shuffleIndicesDifferent(sec.short.length, prevState && prevState.shortQOrder),
+        mcqOptOrder: generateBalancedMcqOptOrder(sec, prevState && prevState.mcqOptOrder),
+        attempt: prevState && prevState.attempt ? prevState.attempt + 1 : 1,
+        graded: false,
+        score: null,
+        syncStatus: "",
+      };
+    }
+
+    function initStates() {
+      const saved = safeGetJSON(STORAGE_KEYS.BAI10_SECTIONS, {});
+      SECTIONS.forEach((sec) => {
+        const s = saved[sec.id];
+        if (
+          s &&
+          Array.isArray(s.mcqQOrder) &&
+          s.mcqQOrder.length === sec.mcq.length &&
+          Array.isArray(s.tfQOrder) &&
+          s.tfQOrder.length === sec.tf.length &&
+          Array.isArray(s.shortQOrder) &&
+          s.shortQOrder.length === sec.short.length &&
+          s.mcqOptOrder
+        ) {
+          if (!s.attempt) s.attempt = 1;
+          sectionStates[sec.id] = s;
+        } else {
+          sectionStates[sec.id] = createEmptySectionState(sec, null);
+        }
+      });
+      persistStates();
+    }
+
+    function persistStates() {
+      safeSetJSON(STORAGE_KEYS.BAI10_SECTIONS, sectionStates);
+    }
+
+    // =========================================================
+    // 4. STUDENT INFO SYNC (ĐỒNG BỘ VỚI index.html)
+    // =========================================================
+    const studentNameInput = document.getElementById("studentName");
+    const studentClassInput = document.getElementById("studentClass");
+    const savedBadge = document.getElementById("savedBadge");
+
+    function loadStudentInfo() {
+      const info = safeGetJSON(STORAGE_KEYS.STUDENT, {});
+      studentNameInput.value = info.name || info.hoTen || "";
+      studentClassInput.value = info.className || info.lop || "";
+      updateSavedBadge();
+    }
+
+    function saveStudentInfo() {
+      const name = studentNameInput.value.trim();
+      const className = studentClassInput.value.trim().toUpperCase();
+      safeSetJSON(STORAGE_KEYS.STUDENT, {
+        name,
+        className,
+        hoTen: name,
+        lop: className,
+      });
+      updateSavedBadge();
+    }
+
+    function updateSavedBadge() {
+      const ok = studentNameInput.value.trim().length > 0 && studentClassInput.value.trim().length > 0;
+      savedBadge.classList.toggle("hidden", !ok);
+      savedBadge.classList.toggle("inline-flex", ok);
+    }
+
+    studentNameInput.addEventListener("input", saveStudentInfo);
+    studentClassInput.addEventListener("input", () => {
+      studentClassInput.value = studentClassInput.value.toUpperCase();
+      saveStudentInfo();
+    });
+
+    // =========================================================
+    // 5. TOAST, MODAL, CỠ CHỮ & PHÓNG TO HÌNH VẼ
+    // =========================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    const infoModal = document.getElementById("infoModal");
+    const infoModalTitle = document.getElementById("infoModalTitle");
+    const infoModalBody = document.getElementById("infoModalBody");
+    const closeInfoModalBtn = document.getElementById("closeInfoModalBtn");
+
+    function closeInfoModalAndFocus() {
+      infoModal.classList.add("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      const target = !studentNameInput.value.trim() ? studentNameInput : studentClassInput;
+      target.focus();
+      studentNameInput.classList.add("input-highlight");
+      studentClassInput.classList.add("input-highlight");
+      setTimeout(() => {
+        studentNameInput.classList.remove("input-highlight");
+        studentClassInput.classList.remove("input-highlight");
+      }, 2400);
+    }
+
+    closeInfoModalBtn.addEventListener("click", closeInfoModalAndFocus);
+    infoModal.addEventListener("click", (e) => {
+      if (e.target === infoModal) closeInfoModalAndFocus();
+    });
+
+    function showMissingInfoModal() {
+      infoModalTitle.textContent = "Chưa nhập Họ tên hoặc Lớp";
+      infoModalBody.innerHTML =
+        "<p>Em hãy nhập đầy đủ <strong>Họ và tên</strong> và <strong>Lớp</strong> ở phía trên trước khi nộp bài để hệ thống lưu điểm chính xác vào bảng điểm của giáo viên nhé!</p>";
+      infoModal.classList.remove("hidden");
+    }
+
+    // Tăng/giảm cỡ chữ trên điện thoại
+    let fontScale = Number(localStorage.getItem("toan12_font_scale")) || 1;
+    fontScale = Math.min(1.25, Math.max(0.9, fontScale));
+
+    function applyFontScale() {
+      document.documentElement.style.setProperty("--quiz-scale", fontScale.toFixed(2));
+      const label = document.getElementById("fontScaleLabel");
+      if (label) label.textContent = `${Math.round(fontScale * 100)}%`;
+      try {
+        localStorage.setItem("toan12_font_scale", fontScale.toFixed(2));
+      } catch (e) {}
+    }
+
+    document.getElementById("fontDecBtn").addEventListener("click", () => {
+      fontScale = Math.max(0.9, Math.round((fontScale - 0.1) * 100) / 100);
+      applyFontScale();
+    });
+
+    document.getElementById("fontIncBtn").addEventListener("click", () => {
+      fontScale = Math.min(1.25, Math.round((fontScale + 0.1) * 100) / 100);
+      applyFontScale();
+    });
+
+    // Chạm phóng to hình vẽ SVG
+    const svgZoomModal = document.getElementById("svgZoomModal");
+    const svgZoomBody = document.getElementById("svgZoomBody");
+    const closeSvgZoomBtn = document.getElementById("closeSvgZoomBtn");
+
+    function openSvgZoom(svgEl) {
+      if (!svgEl) return;
+      const cloned = svgEl.cloneNode(true);
+      cloned.removeAttribute("class");
+      cloned.style.width = "100%";
+      cloned.style.maxWidth = "640px";
+      cloned.style.height = "auto";
+      svgZoomBody.innerHTML = "";
+      svgZoomBody.appendChild(cloned);
+      svgZoomModal.classList.remove("hidden");
+    }
+
+    function closeSvgZoom() {
+      svgZoomModal.classList.add("hidden");
+    }
+
+    closeSvgZoomBtn.addEventListener("click", closeSvgZoom);
+    svgZoomModal.addEventListener("click", (e) => {
+      if (e.target === svgZoomModal) closeSvgZoom();
+    });
+
+    function bindSvgZoomHandlers(container) {
+      container.querySelectorAll(".svg-box svg, .svg-zoomable svg").forEach((svgEl) => {
+        svgEl.style.cursor = "zoom-in";
+        svgEl.setAttribute("title", "Chạm để phóng to hình vẽ");
+        svgEl.addEventListener("click", () => openSvgZoom(svgEl));
+      });
+    }
+
+    // =========================================================
+    // 6. KATEX RENDERER
+    // =========================================================
+    function renderMath(container) {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(container || document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false },
+          ],
+          throwOnError: false,
+        });
+      }
+    }
+
+    // =========================================================
+    // 7. OVERALL SUMMARY & SYNC TO index.html
+    // =========================================================
+    function updateOverallSummary() {
+      const gradedScores = SECTIONS
+        .map((s) => sectionStates[s.id].score)
+        .filter((v) => v !== null && v !== undefined);
+
+      const avgEl = document.getElementById("headerAvgScore");
+      const countEl = document.getElementById("headerProgressCount");
+      const syncText = document.getElementById("syncSummaryText");
+
+      if (countEl) countEl.textContent = `${gradedScores.length}/${SECTIONS.length} mục`;
+
+      const progress = safeGetJSON(STORAGE_KEYS.PROGRESS, {});
+      const scores = safeGetJSON(STORAGE_KEYS.SCORES, {});
+
+      if (gradedScores.length > 0) {
+        const avg = gradedScores.reduce((a, b) => a + b, 0) / gradedScores.length;
+        const avgRounded = Number(avg.toFixed(1));
+        if (avgEl) avgEl.textContent = avgRounded.toFixed(1);
+        if (syncText) {
+          syncText.textContent = `Em đã hoàn thành ${gradedScores.length}/${SECTIONS.length} mục với điểm trung bình ${avgRounded.toFixed(1)}/10đ. Kết quả đã được đồng bộ lên Trang chủ.`;
+        }
+        progress[LESSON_ID] = avgRounded;
+        scores[LESSON_ID] = avgRounded;
+      } else {
+        if (avgEl) avgEl.textContent = "--";
+        if (syncText) {
+          syncText.textContent = "Hoàn thành từng mục để hệ thống tự động tính điểm trung bình và lưu vào Trang chủ.";
+        }
+        delete progress[LESSON_ID];
+        delete scores[LESSON_ID];
+      }
+
+      safeSetJSON(STORAGE_KEYS.PROGRESS, progress);
+      safeSetJSON(STORAGE_KEYS.SCORES, scores);
+    }
+
+    // =========================================================
+    // 8. RENDER TABS
+    // =========================================================
+    function renderTabs() {
+      const container = document.getElementById("sectionTabs");
+      if (!container) return;
+
+      container.innerHTML = SECTIONS.map((sec) => {
+        const st = sectionStates[sec.id];
+        const isActive = sec.id === activeSectionId;
+        const badge = st.graded
+          ? `<span class="ml-1.5 px-2 py-0.5 rounded-full text-[11px] font-bold ${
+              isActive
+                ? "bg-white/20 text-white"
+                : "bg-emerald-50 text-emerald-700 border border-emerald-200"
+            }">${st.score.toFixed(1)}đ</span>`
+          : `<span class="ml-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium ${
+              isActive ? "bg-white/15 text-blue-100" : "bg-slate-100 text-slate-500"
+            }">Chưa làm</span>`;
+
+        return `
+          <button
+            type="button"
+            data-sec="${sec.id}"
+            class="shrink-0 inline-flex items-center px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer ${
+              isActive
+                ? "bg-royal text-white shadow-sm"
+                : "bg-slate-50 text-slate-700 hover:bg-blue-50 hover:text-royal"
+            }"
+          >
+            <span>${sec.shortTitle}</span>
+            ${badge}
+          </button>
+        `;
+      }).join("");
+
+      container.querySelectorAll("button[data-sec]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeSectionId = btn.getAttribute("data-sec");
+          renderTabs();
+          renderActiveSection();
+          window.scrollTo({ top: 160, behavior: "smooth" });
+        });
+      });
+    }
+
+    // =========================================================
+    // 9. RENDER ACTIVE SECTION (THEORY + 18 QUESTIONS: 12-2-4)
+    // =========================================================
+    function renderActiveSection() {
+      const sec = SECTIONS.find((s) => s.id === activeSectionId);
+      const st = sectionStates[sec.id];
+      const isExpanded = theoryExpanded[sec.id];
+      const secIdx = SECTIONS.findIndex((s) => s.id === activeSectionId);
+      const nextSec = SECTIONS[secIdx + 1] || null;
+
+      // Result Banner
+      let resultBannerHtml = "";
+      if (st.graded) {
+        const isHigh = st.score >= 8.0;
+        const isPass = st.score >= 5.0;
+        const bannerStyle = isHigh
+          ? "bg-emerald-50 border-emerald-300 text-emerald-900"
+          : isPass
+          ? "bg-blue-50 border-blue-300 text-blue-900"
+          : "bg-amber-50 border-amber-300 text-amber-900";
+        const msg = isHigh
+          ? "🎉 Xuất sắc! Em nắm rất vững kiến thức mục này!"
+          : isPass
+          ? "👍 Khá tốt! Em có thể xem lời giải và làm lại (đảo đề mới) để đạt điểm tối đa nhé."
+          : "💪 Cố gắng lên nhé! Em hãy xem lời giải chi tiết bên dưới rồi bấm Làm lại để luyện thêm.";
+
+        const syncLine = st.syncStatus || "✓ Đã lưu điểm vào trình duyệt và gửi lên sheet Bài 10.";
+
+        resultBannerHtml = `
+          <div id="resultBanner" class="rounded-2xl border-2 p-4 sm:p-5 ${bannerStyle} flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider opacity-80">Kết quả ${sec.shortTitle} • Lần làm thứ ${st.attempt || 1}</p>
+              <p class="text-base sm:text-lg font-extrabold mt-0.5">${msg}</p>
+              <p id="bannerSyncStatus" class="text-xs mt-1 font-medium opacity-90">${syncLine}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
+              <div class="px-5 py-2.5 rounded-xl bg-white/85 border border-current/15 text-center">
+                <span class="text-2xl sm:text-3xl font-extrabold">${st.score.toFixed(2).replace(/\.00$/, ".0")}</span>
+                <span class="text-sm font-bold opacity-75"> / 10đ</span>
+              </div>
+              <button
+                id="bannerRetryBtn"
+                type="button"
+                class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white text-sm font-bold shadow-sm transition cursor-pointer"
+              >
+                🔄 Làm lại (Đảo câu hỏi &amp; đáp án)
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // Phần I: Trắc nghiệm nhiều lựa chọn (12 câu, mỗi câu 1/3đ • Tổng 4.0đ)
+      const mcqList = (st.mcqQOrder || sec.mcq.map((_, i) => i)).map((i) => sec.mcq[i]);
+      const mcqHtml = mcqList
+        .map((q, idx) => {
+          const userAns = st.mcq[q.id];
+          const letters = ["A", "B", "C", "D"];
+          const perm = (st.mcqOptOrder && st.mcqOptOrder[q.id]) || [0, 1, 2, 3];
+          const correctPos = perm.indexOf(q.correct);
+
+          const optionsHtml = perm
+            .map((origIdx, dispIdx) => {
+              const opt = q.options[origIdx];
+              const isSelected = userAns === dispIdx;
+              let cls = "border-slate-200 bg-white text-slate-700";
+              if (st.graded) {
+                if (dispIdx === correctPos) {
+                  cls = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold ring-1 ring-emerald-400";
+                } else if (isSelected && dispIdx !== correctPos) {
+                  cls = "border-rose-400 bg-rose-50 text-rose-800 ring-1 ring-rose-300";
+                }
+              } else if (isSelected) {
+                cls = "border-royal bg-blue-50 text-navy font-semibold ring-1 ring-blue-400";
+              }
+              return `
+                <button
+                  type="button"
+                  data-type="mcq"
+                  data-qid="${q.id}"
+                  data-val="${dispIdx}"
+                  class="opt-card ${st.graded ? "locked cursor-default" : "cursor-pointer"} text-left w-full px-3.5 py-3.5 rounded-xl border ${cls} flex items-start gap-3 quiz-opt-text"
+                >
+                  <span class="w-7 h-7 rounded-full shrink-0 flex items-center justify-center text-xs sm:text-sm font-bold ${
+                    isSelected ? "bg-royal text-white" : "bg-slate-100 text-slate-600"
+                  }">${letters[dispIdx]}</span>
+                  <span class="pt-0.5 leading-snug break-words min-w-0 flex-1">${opt}</span>
+                </button>
+              `;
+            })
+            .join("");
+
+          const expHtml = st.graded
+            ? `<div class="mt-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 quiz-exp-text text-slate-700">
+                 <span class="font-bold ${userAns === correctPos ? "text-emerald-700" : "text-rose-600"}">
+                   ${userAns === correctPos ? `✓ Chính xác (+1/3đ) — Đáp án: ${letters[correctPos]}` : `✗ Chưa đúng (Đáp án đúng: ${letters[correctPos]})`}
+                 </span> — ${q.explanation}
+               </div>`
+            : "";
+
+          return `
+            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-5 shadow-xs">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="text-xs sm:text-[13px] font-bold text-royal bg-blue-50 px-2.5 py-0.5 rounded-full">Câu ${idx + 1}</span>
+                <span class="text-[11px] sm:text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">${q.level}</span>
+              </div>
+              <div class="quiz-q-text font-semibold text-slate-800 mb-3">${q.question}</div>
+              ${q.svg ? `<div class="my-3.5"><div class="svg-box">${q.svg}</div><p class="text-[11px] text-center text-slate-400 mt-1">🔍 Chạm vào hình để phóng to</p></div>` : ""}
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${optionsHtml}</div>
+              ${expHtml}
+            </div>
+          `;
+        })
+        .join("");
+
+      // Phần II: Trắc nghiệm Đúng / Sai (2 câu x 1.0đ = 2.0đ)
+      const tfList = (st.tfQOrder || sec.tf.map((_, i) => i)).map((i) => sec.tf[i]);
+      const tfHtml = tfList
+        .map((q, idx) => {
+          const userMap = st.tf[q.id] || {};
+          let rightSubCount = 0;
+          const rowsHtml = q.items
+            .map((item) => {
+              const val = userMap[item.key];
+              if (st.graded && val === item.correct) rightSubCount++;
+
+              const trueCls =
+                val === true
+                  ? st.graded
+                    ? item.correct === true
+                      ? "bg-emerald-600 text-white border-emerald-600"
+                      : "bg-rose-600 text-white border-rose-600"
+                    : "bg-royal text-white border-royal"
+                  : "bg-white text-slate-600 border-slate-300 hover:border-blue-400";
+
+              const falseCls =
+                val === false
+                  ? st.graded
+                    ? item.correct === false
+                      ? "bg-emerald-600 text-white border-emerald-600"
+                      : "bg-rose-600 text-white border-rose-600"
+                    : "bg-royal text-white border-royal"
+                  : "bg-white text-slate-600 border-slate-300 hover:border-blue-400";
+
+              const statusIcon = st.graded
+                ? val === item.correct
+                  ? `<span class="text-emerald-600 font-bold text-xs ml-1">✓</span>`
+                  : `<span class="text-rose-600 font-bold text-xs ml-1">✗ (${item.correct ? "Đúng" : "Sai"})</span>`
+                : "";
+
+              return `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80">
+                  <div class="quiz-opt-text text-slate-800 break-words">
+                    <span class="font-bold text-navy mr-1">${item.key})</span>
+                    <span>${item.text}</span>
+                    ${statusIcon}
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto">
+                    <button
+                      type="button"
+                      data-type="tf"
+                      data-qid="${q.id}"
+                      data-key="${item.key}"
+                      data-val="true"
+                      class="flex-1 sm:flex-none px-4 py-2.5 sm:py-1.5 rounded-xl sm:rounded-lg border text-sm sm:text-xs font-bold transition ${st.graded ? "cursor-default" : "cursor-pointer"} ${trueCls}"
+                    >Đúng</button>
+                    <button
+                      type="button"
+                      data-type="tf"
+                      data-qid="${q.id}"
+                      data-key="${item.key}"
+                      data-val="false"
+                      class="flex-1 sm:flex-none px-4 py-2.5 sm:py-1.5 rounded-xl sm:rounded-lg border text-sm sm:text-xs font-bold transition ${st.graded ? "cursor-default" : "cursor-pointer"} ${falseCls}"
+                    >Sai</button>
+                  </div>
+                </div>
+              `;
+            })
+            .join("");
+
+          const tfPointsMap = [0, 0.1, 0.2, 0.5, 1.0];
+          const earned = tfPointsMap[rightSubCount] || 0;
+          const expHtml = st.graded
+            ? `<div class="mt-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 quiz-exp-text text-slate-700">
+                 <span class="font-bold ${rightSubCount === 4 ? "text-emerald-700" : "text-blue-700"}">
+                   Đúng ${rightSubCount}/4 ý (+${earned}đ)
+                 </span> — ${q.explanation}
+               </div>`
+            : "";
+
+          return `
+            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-5 shadow-xs">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="text-xs sm:text-[13px] font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full">Câu ${sec.mcq.length + idx + 1}</span>
+                <span class="text-[11px] sm:text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">${q.level}</span>
+              </div>
+              <div class="quiz-q-text font-semibold text-slate-800 mb-3">${q.question}</div>
+              ${q.svg ? `<div class="my-3.5"><div class="svg-box">${q.svg}</div><p class="text-[11px] text-center text-slate-400 mt-1">🔍 Chạm vào hình để phóng to</p></div>` : ""}
+              <div class="space-y-2.5">${rowsHtml}</div>
+              ${expHtml}
+            </div>
+          `;
+        })
+        .join("");
+
+      // Phần III: Trắc nghiệm trả lời ngắn (4 câu x 1.0đ = 4.0đ)
+      const shortList = (st.shortQOrder || sec.short.map((_, i) => i)).map((i) => sec.short[i]);
+      const shortHtml = shortList
+        .map((q, idx) => {
+          const val = st.short[q.id] || "";
+          const isCorrect = st.graded && normalizeAnswer(val) === normalizeAnswer(q.answer);
+          const inputCls = st.graded
+            ? isCorrect
+              ? "border-emerald-500 bg-emerald-50 text-emerald-900 font-bold"
+              : "border-rose-400 bg-rose-50 text-rose-800 font-bold"
+            : "border-slate-300 bg-white text-slate-800 focus:border-royal focus:ring-2 focus:ring-blue-500/25";
+
+          const expHtml = st.graded
+            ? `<div class="mt-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 quiz-exp-text text-slate-700">
+                 <span class="font-bold ${isCorrect ? "text-emerald-700" : "text-rose-600"}">
+                   ${isCorrect ? "✓ Chính xác (+1.0đ)" : `✗ Chưa đúng (Đáp án: ${q.answer})`}
+                 </span> — ${q.explanation}
+               </div>`
+            : "";
+
+          return `
+            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-5 shadow-xs">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="text-xs sm:text-[13px] font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full">Câu ${sec.mcq.length + sec.tf.length + idx + 1}</span>
+                <span class="text-[11px] sm:text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">${q.level}</span>
+              </div>
+              <div class="quiz-q-text font-semibold text-slate-800 mb-3">${q.question}</div>
+              ${q.svg ? `<div class="my-3.5"><div class="svg-box">${q.svg}</div><p class="text-[11px] text-center text-slate-400 mt-1">🔍 Chạm vào hình để phóng to</p></div>` : ""}
+              <div class="flex flex-wrap items-center gap-2.5">
+                <label class="text-sm font-semibold text-slate-600">Đáp số:</label>
+                <input
+                  type="text"
+                  maxlength="4"
+                  inputmode="decimal"
+                  data-type="short"
+                  data-qid="${q.id}"
+                  value="${val}"
+                  ${st.graded ? "disabled" : ""}
+                  placeholder="VD: 5"
+                  class="w-36 px-4 py-2.5 rounded-xl border text-center text-lg font-bold tracking-wider focus:outline-none transition ${inputCls}"
+                />
+                <span class="text-xs text-slate-400">(Tối đa 4 ký tự số)</span>
+              </div>
+              ${expHtml}
+            </div>
+          `;
+        })
+        .join("");
+
+      const container = document.getElementById("sectionContent");
+      container.innerHTML = `
+        ${resultBannerHtml}
+
+        <!-- PHẦN A: TÓM TẮT LÝ THUYẾT -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <button
+            id="toggleTheoryBtn"
+            type="button"
+            class="w-full px-5 py-4 bg-slate-50/80 hover:bg-slate-100/80 flex items-center justify-between gap-3 text-left transition cursor-pointer"
+          >
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-royal text-white text-xs font-extrabold flex items-center justify-center">A</span>
+              <div>
+                <h2 class="text-sm sm:text-base font-bold text-navy">${sec.fullTitle} — Tóm tắt lý thuyết</h2>
+                <p class="text-xs text-slate-500">Đọc nhanh công thức trọng tâm trước khi làm 18 câu luyện tập</p>
+              </div>
+            </div>
+            <span class="text-slate-500 font-bold text-sm shrink-0">${isExpanded ? "Thu gọn ▲" : "Mở rộng ▼"}</span>
+          </button>
+          <div id="theoryBody" class="${isExpanded ? "block" : "hidden"} px-5 py-4 border-t border-slate-200">
+            ${sec.theoryHtml}
+          </div>
+        </section>
+
+        <!-- PHẦN B: BÀI TẬP TRẮC NGHIỆM -->
+        <section id="quizSectionTop" class="space-y-5">
+          <!-- Thanh thông báo lượt làm & chế độ đảo đề -->
+          <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-blue-50/70 border border-blue-200/80 text-xs sm:text-[13px]">
+            <div class="flex items-center gap-2 font-semibold text-navy">
+              <span class="px-2 py-0.5 rounded-full bg-royal text-white text-[11px] font-bold">Lần làm #${st.attempt || 1}</span>
+              <span>🔀 Câu hỏi &amp; đáp án tự động đảo ngẫu nhiên mỗi lượt làm bài</span>
+            </div>
+            <button
+              id="topShuffleRetryBtn"
+              type="button"
+              class="text-xs font-bold text-amber-700 hover:text-amber-800 bg-amber-100/90 hover:bg-amber-200/80 px-3 py-1 rounded-lg transition cursor-pointer"
+            >
+              🔄 Đổi đề / Làm lại mục này
+            </button>
+          </div>
+
+          <!-- Phần I -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+              <h3 class="text-sm sm:text-base font-extrabold text-navy">Phần I. Trắc nghiệm nhiều lựa chọn (12 câu)</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-royal border border-blue-200">1/3 điểm / câu • Tổng 4.0đ</span>
+            </div>
+            ${mcqHtml}
+          </div>
+
+          <!-- Phần II -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+              <h3 class="text-sm sm:text-base font-extrabold text-indigo-900">Phần II. Trắc nghiệm Đúng / Sai (2 câu)</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">1đ / câu (1 ý: 0,1đ • 2 ý: 0,2đ • 3 ý: 0,5đ • 4 ý: 1đ)</span>
+            </div>
+            ${tfHtml}
+          </div>
+
+          <!-- Phần III -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+              <h3 class="text-sm sm:text-base font-extrabold text-teal-900">Phần III. Trắc nghiệm trả lời ngắn (4 câu)</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200">1.0 điểm / câu • Tổng 4.0đ</span>
+            </div>
+            ${shortHtml}
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+              <button
+                id="gradeBtn"
+                type="button"
+                ${st.graded ? "disabled" : ""}
+                class="w-full sm:w-auto px-5 py-3 sm:py-2.5 rounded-xl text-[15px] sm:text-sm font-bold shadow-sm transition ${
+                  st.graded
+                    ? "bg-slate-200 text-slate-500 cursor-not-allowed"
+                    : "bg-royal hover:bg-blue-700 text-white cursor-pointer"
+                }"
+              >
+                ✓ Nộp bài &amp; Lưu điểm
+              </button>
+              <button
+                id="retryBtn"
+                type="button"
+                class="w-full sm:w-auto px-5 py-3 sm:py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white text-[15px] sm:text-sm font-bold shadow-sm transition cursor-pointer"
+              >
+                🔄 Làm lại mục này (Đảo đề)
+              </button>
+            </div>
+            ${
+              nextSec
+                ? `<button id="nextSecBtn" type="button" class="w-full sm:w-auto px-4 py-3 sm:py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-[15px] sm:text-sm font-semibold transition cursor-pointer">Chuyển sang ${nextSec.shortTitle} →</button>`
+                : `<a href="index.html" class="w-full sm:w-auto text-center px-4 py-3 sm:py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[15px] sm:text-sm font-semibold transition no-underline">Hoàn thành • Về Trang chủ →</a>`
+            }
+          </div>
+        </section>
+      `;
+
+      // Bind toggle theory
+      document.getElementById("toggleTheoryBtn").addEventListener("click", () => {
+        theoryExpanded[sec.id] = !theoryExpanded[sec.id];
+        renderActiveSection();
+      });
+
+      if (!st.graded) {
+        container.querySelectorAll('button[data-type="mcq"]').forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const qid = btn.getAttribute("data-qid");
+            const val = Number(btn.getAttribute("data-val"));
+            st.mcq[qid] = val;
+            persistStates();
+            renderActiveSection();
+          });
+        });
+
+        container.querySelectorAll('button[data-type="tf"]').forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const qid = btn.getAttribute("data-qid");
+            const key = btn.getAttribute("data-key");
+            const val = btn.getAttribute("data-val") === "true";
+            if (!st.tf[qid]) st.tf[qid] = {};
+            st.tf[qid][key] = val;
+            persistStates();
+            renderActiveSection();
+          });
+        });
+
+        container.querySelectorAll('input[data-type="short"]').forEach((inp) => {
+          inp.addEventListener("input", () => {
+            inp.value = inp.value.replace(/[^0-9.,-]/g, "").slice(0, 4);
+            st.short[inp.getAttribute("data-qid")] = inp.value;
+            persistStates();
+          });
+        });
+
+        const gradeBtn = document.getElementById("gradeBtn");
+        if (gradeBtn) gradeBtn.addEventListener("click", () => handleGradeSection(sec));
+      }
+
+      // Bind các nút làm lại (Đảo đề)
+      const doRetry = () => handleRetrySection(sec);
+      const retryBtn = document.getElementById("retryBtn");
+      const bannerRetryBtn = document.getElementById("bannerRetryBtn");
+      const topShuffleRetryBtn = document.getElementById("topShuffleRetryBtn");
+      if (retryBtn) retryBtn.addEventListener("click", doRetry);
+      if (bannerRetryBtn) bannerRetryBtn.addEventListener("click", doRetry);
+      if (topShuffleRetryBtn) topShuffleRetryBtn.addEventListener("click", doRetry);
+
+      const nextBtn = document.getElementById("nextSecBtn");
+      if (nextBtn && nextSec) {
+        nextBtn.addEventListener("click", () => {
+          activeSectionId = nextSec.id;
+          renderTabs();
+          renderActiveSection();
+          window.scrollTo({ top: 180, behavior: "smooth" });
+        });
+      }
+
+      bindSvgZoomHandlers(container);
+      renderMath(container);
+    }
+
+    // =========================================================
+    // 10. RETRY SECTION (LÀM LẠI NHIỀU LẦN — ĐẢO CÂU HỎI & ĐÁP ÁN)
+    // =========================================================
+    function handleRetrySection(sec) {
+      const prev = sectionStates[sec.id];
+      sectionStates[sec.id] = createEmptySectionState(sec, prev);
+      persistStates();
+      updateOverallSummary();
+      renderTabs();
+      renderActiveSection();
+
+      const quizTop = document.getElementById("quizSectionTop");
+      if (quizTop) {
+        quizTop.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      showToast(`🔀 Đã tạo đề mới (Lần #${sectionStates[sec.id].attempt}) — đã đảo câu hỏi và đáp án cho ${sec.shortTitle}!`);
+    }
+
+    function handleRetryAllSections() {
+      SECTIONS.forEach((sec) => {
+        const prev = sectionStates[sec.id];
+        sectionStates[sec.id] = createEmptySectionState(sec, prev);
+      });
+      persistStates();
+      updateOverallSummary();
+      renderTabs();
+      renderActiveSection();
+      window.scrollTo({ top: 180, behavior: "smooth" });
+      showToast("🔀 Đã làm mới và đảo lại toàn bộ câu hỏi & đáp án cho cả 2 mục của Bài 10!");
+    }
+
+    // =========================================================
+    // 11. GRADING (THANG ĐIỂM 4 - 2 - 4) & GOOGLE SHEET SUBMISSION
+    // =========================================================
+    function normalizeAnswer(str) {
+      return String(str || "")
+        .trim()
+        .replace(",", ".")
+        .replace(/^\+/, "");
+    }
+
+    function getScriptUrl() {
+      const localUrl = (localStorage.getItem("toan12_script_url") || "").trim();
+      const appsUrl = (localStorage.getItem("toan12_apps_script_url") || "").trim();
+      const teacherCfg = safeGetJSON(STORAGE_KEYS.TEACHER, {});
+      const teacherUrl = (teacherCfg.scriptUrl || "").trim();
+      return localUrl || appsUrl || teacherUrl || DEFAULT_SCRIPT_URL;
+    }
+
+    function setSyncStatusUI(sec, text, pillText, pillType) {
+      if (sec) {
+        sectionStates[sec.id].syncStatus = text;
+        persistStates();
+      }
+      const bannerStatus = document.getElementById("bannerSyncStatus");
+      if (bannerStatus) bannerStatus.textContent = text;
+
+      const pill = document.getElementById("sheetStatusPill");
+      if (pill) {
+        pill.textContent = pillText;
+        pill.className =
+          "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border " +
+          (pillType === "loading"
+            ? "bg-amber-50 text-amber-700 border-amber-200"
+            : pillType === "error"
+            ? "bg-rose-50 text-rose-700 border-rose-200"
+            : "bg-emerald-50 text-emerald-700 border-emerald-200");
+      }
+    }
+
+    function handleGradeSection(sec) {
+      const name = studentNameInput.value.trim();
+      const cls = studentClassInput.value.trim();
+
+      if (!name || !cls) {
+        showMissingInfoModal();
+        return;
+      }
+
+      const st = sectionStates[sec.id];
+      let p1Score = 0;
+      let p2Score = 0;
+      let p3Score = 0;
+
+      // Phần I: 12 câu, tổng 4.0đ (mỗi câu 1/3 điểm)
+      let p1Correct = 0;
+      sec.mcq.forEach((q) => {
+        const perm = (st.mcqOptOrder && st.mcqOptOrder[q.id]) || [0, 1, 2, 3];
+        const correctPos = perm.indexOf(q.correct);
+        if (st.mcq[q.id] === correctPos) p1Correct++;
+      });
+      p1Score = Math.round(((p1Correct * 4) / sec.mcq.length) * 100) / 100;
+
+      // Phần II: 2 câu x 1.0đ = 2.0đ (1 ý: 0,1đ • 2 ý: 0,2đ • 3 ý: 0,5đ • 4 ý: 1đ)
+      const tfScale = [0, 0.1, 0.2, 0.5, 1.0];
+      sec.tf.forEach((q) => {
+        const u = st.tf[q.id] || {};
+        let c = 0;
+        q.items.forEach((it) => {
+          if (u[it.key] === it.correct) c++;
+        });
+        p2Score += tfScale[c];
+      });
+      p2Score = Math.round(p2Score * 100) / 100;
+
+      // Phần III: 4 câu x 1.0đ = 4.0đ
+      sec.short.forEach((q) => {
+        const u = normalizeAnswer(st.short[q.id]);
+        const ans = normalizeAnswer(q.answer);
+        if (u !== "" && u === ans) p3Score += 1.0;
+      });
+      p3Score = Math.round(p3Score * 100) / 100;
+
+      const total = Math.round((p1Score + p2Score + p3Score) * 100) / 100;
+      st.score = total;
+      st.graded = true;
+      st.syncStatus = "⏳ Đang gửi điểm lên Google Sheet...";
+      persistStates();
+
+      // Lưu lịch sử làm bài (đồng bộ với index.html)
+      const history = safeGetJSON(STORAGE_KEYS.HISTORY, []);
+      history.push({
+        lessonId: LESSON_ID,
+        lessonTitle: `${LESSON_TITLE} (${sec.shortTitle})`,
+        studentName: name,
+        studentClass: cls,
+        score: st.score,
+        timestamp: new Date().toLocaleString("vi-VN", {
+          hour: "2-digit",
+          minute: "2-digit",
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+        }),
+      });
+      safeSetJSON(STORAGE_KEYS.HISTORY, history);
+
+      updateOverallSummary();
+      renderTabs();
+      renderActiveSection();
+
+      const banner = document.getElementById("resultBanner");
+      if (banner) banner.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      // Gửi điểm lên Google Sheet (sheet riêng "Bài 10")
+      const detailText = `Lần ${st.attempt || 1} | P1: ${p1Score}/4đ | P2: ${p2Score}/2đ | P3: ${p3Score}/4đ`;
+      submitToGoogleSheet(sec, sec.shortTitle, st.score, detailText);
+    }
+
+    async function submitToGoogleSheet(secObj, sectionTitle, scoreVal, detailText) {
+      const scriptUrl = getScriptUrl();
+      const hoTen = studentNameInput.value.trim();
+      const lop = studentClassInput.value.trim();
+      if (!scriptUrl || !hoTen || !lop) return;
+
+      setSyncStatusUI(secObj, "⏳ Đang gửi điểm lên Google Sheet...", "⏳ Đang gửi...", "loading");
+
+      const payload = {
+        hoTen,
+        lop,
+        baiHoc: LESSON_TITLE,
+        muc: sectionTitle,
+        diem: scoreVal,
+        chiTiet: detailText,
+      };
+
+      try {
+        await fetch(scriptUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload),
+        });
+        setSyncStatusUI(
+          secObj,
+          "✓ Đã gửi điểm lên Google Sheet thành công (Sheet: Bài 10).",
+          "✓ Đã gửi lên Sheet",
+          "success"
+        );
+        showToast(`✓ Đã gửi điểm (${scoreVal}đ) vào sheet Bài 10 thành công!`);
+      } catch (err) {
+        setSyncStatusUI(
+          secObj,
+          "⚠ Đã lưu điểm trên máy, nhưng chưa gửi được lên mạng.",
+          "⚠ Chưa gửi được",
+          "error"
+        );
+        showToast("Đã lưu điểm trên máy, nhưng chưa gửi được lên mạng. Em kiểm tra lại Wi-Fi nhé!");
+      }
+    }
+
+    document.getElementById("syncSheetBtn").addEventListener("click", () => {
+      const name = studentNameInput.value.trim();
+      const cls = studentClassInput.value.trim();
+      if (!name || !cls) {
+        showMissingInfoModal();
+        return;
+      }
+
+      const gradedScores = SECTIONS
+        .map((s) => sectionStates[s.id].score)
+        .filter((v) => v !== null && v !== undefined);
+      if (gradedScores.length === 0) {
+        showToast("Em hãy nộp bài ít nhất 1 mục trước khi gửi điểm tổng hợp nhé!");
+        return;
+      }
+
+      const avg = Number((gradedScores.reduce((a, b) => a + b, 0) / gradedScores.length).toFixed(1));
+      const detail = `Mục 1: ${sectionStates.m1.score ?? "--"}đ | Mục 2: ${sectionStates.m2.score ?? "--"}đ`;
+      submitToGoogleSheet(null, `Tổng hợp (${gradedScores.length}/2 mục)`, avg, detail);
+    });
+
+    // Sự kiện nút Làm lại cả Bài 10 (dùng hộp xác nhận trực tiếp, không dùng confirm)
+    const retryAllBtn = document.getElementById("retryAllBtn");
+    const retryAllConfirmBox = document.getElementById("retryAllConfirmBox");
+    const cancelRetryAllBtn = document.getElementById("cancelRetryAllBtn");
+    const confirmRetryAllBtn = document.getElementById("confirmRetryAllBtn");
+
+    retryAllBtn.addEventListener("click", () => {
+      retryAllConfirmBox.classList.remove("hidden");
+    });
+    cancelRetryAllBtn.addEventListener("click", () => {
+      retryAllConfirmBox.classList.add("hidden");
+    });
+    confirmRetryAllBtn.addEventListener("click", () => {
+      retryAllConfirmBox.classList.add("hidden");
+      handleRetryAllSections();
+    });
+
+    // =========================================================
+    // 12. INITIALIZATION
+    // =========================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      applyFontScale();
+      initStates();
+      loadStudentInfo();
+      updateOverallSummary();
+      renderTabs();
+      renderActiveSection();
+
+      window.addEventListener("load", () => renderMath(document.body));
+    });
+  </script>
+</body>
+</html>
