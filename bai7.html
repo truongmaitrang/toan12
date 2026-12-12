@@ -1,0 +1,2789 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 7. Hệ trục toạ độ trong không gian | Toán 12 KNTT</title>
+
+  <!-- Google Fonts: Be Vietnam Pro & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: '#1e3a8a',
+            royal: '#2563eb',
+            pagebg: '#f4f6fa',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- KaTeX CDN for crisp math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --quiz-scale: 1;
+    }
+
+    body {
+      background-color: #f4f6fa;
+      color: #1e293b;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .opt-card {
+      transition: all 0.16s ease;
+    }
+    .opt-card:hover:not(.locked) {
+      border-color: #93c5fd;
+      background-color: #eff6ff;
+    }
+
+    /* Font chữ tối ưu trên điện thoại & điều chỉnh được bằng A-/A+ */
+    .quiz-q-text {
+      font-size: calc(15.5px * var(--quiz-scale));
+      line-height: 1.62;
+    }
+    .quiz-opt-text {
+      font-size: calc(15px * var(--quiz-scale));
+      line-height: 1.5;
+    }
+    .quiz-theory-text {
+      font-size: calc(14.5px * var(--quiz-scale));
+      line-height: 1.65;
+    }
+    .quiz-exp-text {
+      font-size: calc(14px * var(--quiz-scale));
+      line-height: 1.55;
+    }
+
+    @media (min-width: 640px) {
+      .quiz-q-text { font-size: calc(16px * var(--quiz-scale)); }
+      .quiz-opt-text { font-size: calc(15.5px * var(--quiz-scale)); }
+      .quiz-theory-text { font-size: calc(15px * var(--quiz-scale)); }
+    }
+
+    .katex {
+      font-size: 1.05em;
+    }
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      max-width: 100%;
+      padding: 4px 0;
+    }
+
+    /* Khung hình vẽ SVG sắc nét + hỗ trợ chạm phóng to */
+    .svg-box {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+    }
+    .svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .svg-zoomable {
+      position: relative;
+      cursor: zoom-in;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .svg-zoomable:hover {
+      border-color: #60a5fa;
+      box-shadow: 0 4px 14px -4px rgba(37, 99, 235, 0.18);
+    }
+
+    /* Tránh Safari iPhone tự zoom khi chạm vào ô nhập liệu */
+    input[type="text"] {
+      font-size: 16px;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.35); }
+      50% { box-shadow: 0 0 0 5px rgba(239, 68, 68, 0.12); }
+    }
+    .input-highlight {
+      border-color: #ef4444 !important;
+      animation: pulseRing 1.2s ease-in-out 2;
+    }
+  </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col">
+
+  <!-- =========================================================
+       1. TOP HEADER BANNER
+       ========================================================= -->
+  <header class="w-full bg-gradient-to-r from-[#1e3a8a] to-[#2563eb] text-white shadow-md">
+    <div class="max-w-[1120px] mx-auto px-3.5 sm:px-6 py-4 sm:py-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3.5">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <a
+              href="index.html"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/20 text-xs sm:text-sm font-semibold text-white transition no-underline"
+            >
+              <span>← Trang chủ</span>
+            </a>
+            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.05em] text-blue-100/95">
+              TRƯỜNG TRUNG CẤP KỸ THUẬT VÂN PHONG
+            </span>
+          </div>
+          <h1 class="text-[19px] sm:text-[25px] md:text-[27px] font-extrabold tracking-tight leading-snug text-white">
+            Bài 7. Hệ trục toạ độ trong không gian
+          </h1>
+          <p class="text-xs sm:text-sm text-blue-100/90 mt-0.5">
+            Chương II • Toán 12 – Kết nối tri thức với cuộc sống (Trang 60 – 66)
+          </p>
+        </div>
+
+        <!-- Overall Lesson Progress & Score Badge -->
+        <div class="flex items-center gap-3 self-start md:self-center">
+          <div class="px-4 py-2 rounded-xl bg-white/15 border border-white/25 backdrop-blur-sm text-left md:text-right">
+            <p class="text-[11px] text-blue-100 font-medium">Điểm TB Bài 7</p>
+            <p class="text-lg font-extrabold text-white leading-tight">
+              <span id="headerAvgScore">--</span><span class="text-xs font-semibold text-blue-100"> / 10đ</span>
+              <span class="ml-1.5 text-xs font-semibold px-2 py-0.5 rounded-full bg-white/20" id="headerProgressCount">0/3 mục</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN CONTENT
+       ========================================================= -->
+  <main class="flex-1 w-full max-w-[1120px] mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-5">
+
+    <!-- =======================================================
+         2. STUDENT INFORMATION BAR
+         ======================================================= -->
+    <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3.5 sm:p-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 text-royal flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-[15px] sm:text-base font-bold text-slate-800">Thông tin học sinh</h2>
+              <span
+                id="savedBadge"
+                class="hidden items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                </svg>
+                Đã tự động lưu
+              </span>
+            </div>
+            <p class="text-xs sm:text-[13px] text-slate-500 mt-0.5">
+              Tự động đồng bộ với Trang chủ và gửi điểm vào sheet <strong>Bài 7</strong> trên Google Sheet khi nộp bài.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
+          <input
+            id="studentName"
+            type="text"
+            placeholder="Họ và tên học sinh..."
+            class="w-full sm:w-64 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-base text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-royal transition"
+          />
+          <input
+            id="studentClass"
+            type="text"
+            placeholder="Lớp (VD: 12A1...)"
+            class="w-full sm:w-44 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-base font-medium uppercase text-slate-800 placeholder-slate-400 placeholder:normal-case focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-royal transition"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         3. SECTION NAVIGATION TABS + CỠ CHỮ CHO ĐIỆN THOẠI (STICKY)
+         ======================================================= -->
+    <nav class="sticky top-2 z-30 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200 shadow-sm p-2">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div id="sectionTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0">
+          <!-- Rendered by JS -->
+        </div>
+        <!-- Nút chỉnh cỡ chữ tiện lợi trên điện thoại -->
+        <div class="flex items-center justify-between sm:justify-end gap-2 px-1 pt-1.5 sm:pt-0 border-t sm:border-t-0 border-slate-100 shrink-0">
+          <span class="text-xs font-medium text-slate-500 sm:hidden">Cỡ chữ trên màn hình:</span>
+          <div class="inline-flex items-center rounded-xl bg-slate-100 p-0.5 border border-slate-200">
+            <button
+              id="fontDecBtn"
+              type="button"
+              title="Giảm cỡ chữ"
+              class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-700 hover:bg-white transition cursor-pointer"
+            >A−</button>
+            <span id="fontScaleLabel" class="px-2 text-[11px] font-bold text-navy select-none">100%</span>
+            <button
+              id="fontIncBtn"
+              type="button"
+              title="Tăng cỡ chữ"
+              class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-700 hover:bg-white transition cursor-pointer"
+            >A+</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- =======================================================
+         4. ACTIVE SUBSECTION CONTAINER (THEORY + 18 QUESTIONS)
+         ======================================================= -->
+    <div id="sectionContent" class="space-y-5">
+      <!-- Rendered dynamically by JS -->
+    </div>
+
+    <!-- =======================================================
+         5. OVERALL LESSON SUMMARY & GOOGLE SHEET SYNC BAR
+         ======================================================= -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h3 class="text-sm sm:text-base font-bold text-slate-800 flex flex-wrap items-center gap-2">
+            <span>Tổng kết Bài 7 &amp; Đồng bộ Google Sheet</span>
+            <span id="sheetStatusPill" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              ● Đã kết nối Sheet
+            </span>
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1" id="syncSummaryText">
+            Hoàn thành từng mục để hệ thống tự động tính điểm trung bình và lưu vào Trang chủ.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            id="retryAllBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white text-sm font-bold shadow-sm transition cursor-pointer"
+          >
+            <span>🔄 Làm lại cả Bài 7 (Đảo đề)</span>
+          </button>
+          <button
+            id="syncSheetBtn"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-sm font-semibold shadow-sm transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
+            </svg>
+            <span>Gửi lại điểm tổng hợp</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Xác nhận làm lại cả bài (không dùng confirm) -->
+      <div id="retryAllConfirmBox" class="hidden mt-3.5 p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <span class="text-xs sm:text-sm font-medium text-amber-900">
+          Em có muốn làm lại toàn bộ 3 mục của Bài 7 với bộ câu hỏi và đáp án được đảo mới hoàn toàn không?
+        </span>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="cancelRetryAllBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 cursor-pointer">Huỷ</button>
+          <button id="confirmRetryAllBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white cursor-pointer">Đồng ý làm lại</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full border-t border-slate-200/80 bg-white/70 mt-6">
+    <div class="max-w-[1120px] mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>© 2026 Trường Trung cấp Kỹ thuật Vân Phong • Toán 12 Kết nối tri thức</span>
+      <span>Bài 7: Hệ trục toạ độ trong không gian (54 câu luyện tập)</span>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL: NHẮC NHẬP THÔNG TIN HỌC SINH (KHÔNG DÙNG alert)
+       ========================================================= -->
+  <div id="infoModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[2px]">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md p-6">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+          </svg>
+        </div>
+        <div class="flex-1">
+          <h3 id="infoModalTitle" class="font-bold text-slate-800 text-base">Chưa nhập thông tin học sinh</h3>
+          <div id="infoModalBody" class="text-sm text-slate-600 mt-1.5 space-y-2"></div>
+        </div>
+      </div>
+      <div class="mt-5 flex justify-end">
+        <button
+          id="closeInfoModalBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-royal hover:bg-blue-700 text-white text-sm font-semibold transition cursor-pointer"
+        >
+          Nhập thông tin ngay
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: PHÓNG TO HÌNH VẼ TRÊN ĐIỆN THOẠI
+       ========================================================= -->
+  <div id="svgZoomModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-900/75 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <span class="text-sm font-bold text-navy">🔍 Xem rõ hình minh hoạ</span>
+        <button
+          id="closeSvgZoomBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition cursor-pointer"
+        >
+          ✕ Đóng
+        </button>
+      </div>
+      <div id="svgZoomBody" class="p-4 sm:p-6 overflow-auto flex items-center justify-center bg-white"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-lg"></div>
+
+  <!-- =========================================================
+       JAVASCRIPT: DATA, SVGs, GRADING (4-2-4), RETRY & SHEET SYNC
+       ========================================================= -->
+  <script>
+    // =========================================================
+    // 0. CẤU HÌNH GOOGLE APPS SCRIPT & LOCALSTORAGE
+    // =========================================================
+    const DEFAULT_SCRIPT_URL =
+      "https://script.google.com/macros/s/AKfycbxaPbm3T1Oo_lBM0-lbz_ess_wTcw6jXq2-sbiIOiGxSKzYg7s--xu485bi7j5f1GIwPA/exec";
+
+    const LESSON_ID = "bai7";
+    const LESSON_TITLE = "Bài 7. Hệ trục toạ độ trong không gian";
+
+    const STORAGE_KEYS = {
+      STUDENT: "toan12_student_info",
+      PROGRESS: "toan12_progress",
+      SCORES: "toan12_scores",
+      HISTORY: "toan12_history",
+      TEACHER: "toan12_teacher_config",
+      BAI7_SECTIONS: "toan12_bai7_sections_v1",
+    };
+
+    // =========================================================
+    // 1. THƯ VIỆN HÌNH VẼ 3D SVG CHUẨN SGK BÀI 7 (H.2.34 – H.2.45)
+    // =========================================================
+    // Hàm vẽ nhãn vectơ có mũi tên SVG sắc nét phía trên (không bao giờ lệch trên điện thoại)
+    function svgVec(x, y, label, color = "#dc2626", fontSize = 12.5, customWidth = null) {
+      const hasPrime = label.includes("'");
+      const isLowerSingle = label.length === 1 && label === label.toLowerCase();
+      const w = customWidth || (isLowerSingle ? fontSize * 0.9 : Math.max(fontSize * 1.15, label.length * fontSize * 0.62));
+      const ay = y - (isLowerSingle ? fontSize * 0.85 : hasPrime ? fontSize * 1.02 : fontSize * 0.94);
+      const x1 = (x - w / 2).toFixed(1);
+      const x2 = (x + w / 2).toFixed(1);
+      const xLineEnd = (x + w / 2 - 3.6).toFixed(1);
+      const ahBase = (x + w / 2 - 4.6).toFixed(1);
+      return `
+        <g>
+          <text x="${x}" y="${y}" text-anchor="middle" font-size="${fontSize}" font-weight="800" fill="${color}" font-style="${isLowerSingle ? "italic" : "normal"}">${label}</text>
+          <line x1="${x1}" y1="${ay.toFixed(1)}" x2="${xLineEnd}" y2="${ay.toFixed(1)}" stroke="${color}" stroke-width="1.35" stroke-linecap="round"/>
+          <polygon points="${x2},${ay.toFixed(1)} ${ahBase},${(ay - 2.3).toFixed(1)} ${ahBase},${(ay + 2.3).toFixed(1)}" fill="${color}"/>
+        </g>
+      `;
+    }
+
+    // Hàm tạo lưới ô vuông 3D sắc nét cho Hình 2.38 (M(3;4;3)) và Hình 2.39 (N(2;4;3))
+    // Quy ước chiếu 3D: O(ox, oy), x -> (-dx, dy), y -> (uy, 0), z -> (0, -uz)
+    function buildGrid3D(mode) {
+      const ox = 112, oy = 136;
+      const uxX = -17, uxY = 14; // 1 đơn vị theo Ox
+      const uyX = 28, uyY = 0;   // 1 đơn vị theo Oy
+      const uzX = 0, uzY = -24;  // 1 đơn vị theo Oz
+      const P = (x, y, z) => [
+        (ox + x * uxX + y * uyX + z * uzX).toFixed(1),
+        (oy + x * uxY + y * uyY + z * uzY).toFixed(1),
+      ];
+      const pt = (x, y, z) => P(x, y, z).join(",");
+      let lines = "";
+      const nx = 4, ny = 5, nz = 4;
+
+      // Lưới trên 3 mặt phẳng toạ độ
+      // Mặt (Oyz): x = 0
+      for (let y = 0; y <= ny; y++) {
+        const [x1, y1] = P(0, y, 0), [x2, y2] = P(0, y, nz);
+        lines += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#cbd5e1" stroke-width="1"/>`;
+      }
+      for (let z = 0; z <= nz; z++) {
+        const [x1, y1] = P(0, 0, z), [x2, y2] = P(0, ny, z);
+        lines += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#cbd5e1" stroke-width="1"/>`;
+      }
+      // Mặt (Ozx): y = 0
+      for (let x = 0; x <= nx; x++) {
+        const [x1, y1] = P(x, 0, 0), [x2, y2] = P(x, 0, nz);
+        lines += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#cbd5e1" stroke-width="1"/>`;
+      }
+      for (let z = 0; z <= nz; z++) {
+        const [x1, y1] = P(0, 0, z), [x2, y2] = P(nx, 0, z);
+        lines += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#cbd5e1" stroke-width="1"/>`;
+      }
+      // Mặt (Oxy): z = 0
+      for (let x = 0; x <= nx; x++) {
+        const [x1, y1] = P(x, 0, 0), [x2, y2] = P(x, ny, 0);
+        lines += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#cbd5e1" stroke-width="1"/>`;
+      }
+      for (let y = 0; y <= ny; y++) {
+        const [x1, y1] = P(0, y, 0), [x2, y2] = P(nx, y, 0);
+        lines += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#cbd5e1" stroke-width="1"/>`;
+      }
+
+      // Trục Ox, Oy, Oz
+      const [xEnd, yEndX] = P(4.7, 0, 0);
+      const [yEnd, yEndY] = P(0, 5.6, 0);
+      const [zEndX, zEndY] = P(0, 0, 4.7);
+
+      // Các vectơ đơn vị i, j, k
+      const [ix, iy] = P(1, 0, 0);
+      const [jx, jy] = P(0, 1, 0);
+      const [kx, ky] = P(0, 0, 1);
+
+      let extra = "";
+      if (mode === "M") {
+        // Hình 2.38: Hộp chữ nhật ABCM.FODE với F(3,0,0), D(0,4,0), B(0,0,3), E(3,4,0), A(3,0,3), C(0,4,3), M(3,4,3)
+        const [fx, fy] = P(3, 0, 0), [dx, dy] = P(0, 4, 0), [bx, by] = P(0, 0, 3);
+        const [ex, ey] = P(3, 4, 0), [ax, ay] = P(3, 0, 3), [cx, cy] = P(0, 4, 3), [mx, my] = P(3, 4, 3);
+        extra = `
+          <!-- 3 cạnh khuất từ O -->
+          <line x1="${ox}" y1="${oy}" x2="${fx}" y2="${fy}" stroke="#1e293b" stroke-width="1.8" stroke-dasharray="4,3"/>
+          <line x1="${ox}" y1="${oy}" x2="${dx}" y2="${dy}" stroke="#1e293b" stroke-width="1.8" stroke-dasharray="4,3"/>
+          <line x1="${ox}" y1="${oy}" x2="${bx}" y2="${by}" stroke="#1e293b" stroke-width="1.8" stroke-dasharray="4,3"/>
+          <!-- Các cạnh thấy của hộp -->
+          <polygon points="${pt(3,0,3)} ${pt(0,0,3)} ${pt(0,4,3)} ${pt(3,4,3)}" fill="#eff6ff" fill-opacity="0.35" stroke="#1e293b" stroke-width="2"/>
+          <line x1="${fx}" y1="${fy}" x2="${ex}" y2="${ey}" stroke="#1e293b" stroke-width="2"/>
+          <line x1="${ex}" y1="${ey}" x2="${dx}" y2="${dy}" stroke="#1e293b" stroke-width="2"/>
+          <line x1="${fx}" y1="${fy}" x2="${ax}" y2="${ay}" stroke="#1e293b" stroke-width="2"/>
+          <line x1="${ex}" y1="${ey}" x2="${mx}" y2="${my}" stroke="#1e293b" stroke-width="2"/>
+          <line x1="${dx}" y1="${dy}" x2="${cx}" y2="${cy}" stroke="#1e293b" stroke-width="2"/>
+          <!-- Vectơ OM nét đứt xanh -->
+          <line x1="${ox}" y1="${oy}" x2="${mx}" y2="${my}" stroke="#0284c7" stroke-width="2.3" stroke-dasharray="5,3" marker-end="url(#ar-sky)"/>
+          <circle cx="${mx}" cy="${my}" r="4.2" fill="#0284c7"/>
+          <text x="${Number(ax)-12}" y="${Number(ay)-4}" font-size="12.5" font-weight="800" fill="#1e3a8a">A</text>
+          <text x="${Number(bx)-13}" y="${Number(by)+2}" font-size="12.5" font-weight="800" fill="#1e3a8a">B</text>
+          <text x="${Number(cx)+6}" y="${Number(cy)-2}" font-size="12.5" font-weight="800" fill="#1e3a8a">C</text>
+          <text x="${Number(dx)+6}" y="${Number(dy)+13}" font-size="12.5" font-weight="800" fill="#1e3a8a">D</text>
+          <text x="${Number(ex)+5}" y="${Number(ey)+14}" font-size="12.5" font-weight="800" fill="#1e3a8a">E</text>
+          <text x="${Number(fx)-12}" y="${Number(fy)+4}" font-size="12.5" font-weight="800" fill="#1e3a8a">F</text>
+          <text x="${Number(mx)+6}" y="${Number(my)-4}" font-size="13.5" font-weight="800" fill="#0284c7">M</text>
+        `;
+      } else {
+        // Hình 2.39: Điểm N(2; 4; 3) với 3 đoạn chiếu xanh lá vuông góc 3 mặt phẳng toạ độ
+        const [nxp, nyp] = P(2, 4, 3);
+        const [px1, py1] = P(2, 0, 3); // chiếu lên (Oxz)
+        const [px2, py2] = P(0, 4, 3); // chiếu lên (Oyz)
+        const [px3, py3] = P(2, 4, 0); // chiếu lên (Oxy)
+        extra = `
+          <line x1="${nxp}" y1="${nyp}" x2="${px1}" y2="${py1}" stroke="#16a34a" stroke-width="2.3"/>
+          <line x1="${nxp}" y1="${nyp}" x2="${px2}" y2="${py2}" stroke="#16a34a" stroke-width="2.3"/>
+          <line x1="${nxp}" y1="${nyp}" x2="${px3}" y2="${py3}" stroke="#16a34a" stroke-width="2.3"/>
+          <circle cx="${px1}" cy="${py1}" r="3.2" fill="#16a34a"/>
+          <circle cx="${px2}" cy="${py2}" r="3.2" fill="#16a34a"/>
+          <circle cx="${px3}" cy="${py3}" r="3.2" fill="#16a34a"/>
+          <circle cx="${nxp}" cy="${nyp}" r="4.6" fill="#0284c7"/>
+          <text x="${Number(nxp)+7}" y="${Number(nyp)-5}" font-size="14" font-weight="800" fill="#0284c7">N</text>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 295 215" class="w-full max-w-[320px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs>
+            <marker id="ar-blk-${mode}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/></marker>
+            <marker id="ar-red-${mode}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+            <marker id="ar-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/></marker>
+          </defs>
+          ${lines}
+          <!-- Trục Oxyz -->
+          <line x1="${ox}" y1="${oy}" x2="${xEnd}" y2="${yEndX}" stroke="#1e293b" stroke-width="1.8" marker-end="url(#ar-blk-${mode})"/>
+          <line x1="${ox}" y1="${oy}" x2="${yEnd}" y2="${yEndY}" stroke="#1e293b" stroke-width="1.8" marker-end="url(#ar-blk-${mode})"/>
+          <line x1="${ox}" y1="${oy}" x2="${zEndX}" y2="${zEndY}" stroke="#1e293b" stroke-width="1.8" marker-end="url(#ar-blk-${mode})"/>
+          ${extra}
+          <!-- 3 vectơ đơn vị đỏ -->
+          <line x1="${ox}" y1="${oy}" x2="${ix}" y2="${iy}" stroke="#dc2626" stroke-width="2.4" marker-end="url(#ar-red-${mode})"/>
+          <line x1="${ox}" y1="${oy}" x2="${jx}" y2="${jy}" stroke="#dc2626" stroke-width="2.4" marker-end="url(#ar-red-${mode})"/>
+          <line x1="${ox}" y1="${oy}" x2="${kx}" y2="${ky}" stroke="#dc2626" stroke-width="2.4" marker-end="url(#ar-red-${mode})"/>
+          <circle cx="${ox}" cy="${oy}" r="3" fill="#dc2626"/>
+          <text x="${ox - 13}" y="${oy - 3}" font-size="12" font-weight="800" fill="#1e3a8a">O</text>
+          <text x="${Number(xEnd) - 10}" y="${Number(yEndX) + 2}" font-size="13" font-style="italic" font-weight="800" fill="#1e3a8a">x</text>
+          <text x="${Number(yEnd) - 4}" y="${Number(yEndY) + 15}" font-size="13" font-style="italic" font-weight="800" fill="#1e3a8a">y</text>
+          <text x="${Number(zEndX) + 8}" y="${Number(zEndY) + 6}" font-size="13" font-style="italic" font-weight="800" fill="#1e3a8a">z</text>
+          ${svgVec(Number(ix) - 11, Number(iy) + 4, "i", "#dc2626", 12, 10)}
+          ${svgVec(Number(jx) + 4, Number(jy) + 15, "j", "#dc2626", 12, 10)}
+          ${svgVec(Number(kx) + 11, Number(ky) + 4, "k", "#dc2626", 12, 10)}
+        </svg>
+      `;
+    }
+
+    const SVGS = {
+      // 1. Hình 2.35: Hệ trục toạ độ Oxyz và 3 mặt phẳng toạ độ (Oxy), (Oyz), (Ozx)
+      oxyzBasic: `
+        <svg viewBox="0 0 295 208" class="w-full max-w-[310px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs>
+            <marker id="ar-ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/></marker>
+            <marker id="ar-u" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+          </defs>
+          <!-- 3 mặt phẳng toạ độ tô màu nhẹ giống Hình 2.35 SGK -->
+          <polygon points="122,118 268,118 268,20 122,20" fill="#e0f2fe" fill-opacity="0.7"/>
+          <polygon points="122,118 40,192 40,94 122,20" fill="#dcfce7" fill-opacity="0.65"/>
+          <polygon points="122,118 268,118 186,192 40,192" fill="#fce7f3" fill-opacity="0.65"/>
+          <!-- Phần trục âm nét đứt -->
+          <line x1="122" y1="118" x2="210" y2="38" stroke="#0284c7" stroke-width="1.4" stroke-dasharray="5,4"/>
+          <line x1="122" y1="118" x2="36" y2="118" stroke="#0284c7" stroke-width="1.4" stroke-dasharray="5,4"/>
+          <line x1="122" y1="118" x2="122" y2="196" stroke="#0284c7" stroke-width="1.4" stroke-dasharray="5,4"/>
+          <!-- 3 tia dương Ox, Oy, Oz -->
+          <line x1="122" y1="118" x2="40" y2="192" stroke="#0284c7" stroke-width="2" marker-end="url(#ar-ax)"/>
+          <line x1="122" y1="118" x2="274" y2="118" stroke="#0284c7" stroke-width="2" marker-end="url(#ar-ax)"/>
+          <line x1="122" y1="118" x2="122" y2="16" stroke="#0284c7" stroke-width="2" marker-end="url(#ar-ax)"/>
+          <!-- 3 vectơ đơn vị i, j, k -->
+          <line x1="122" y1="118" x2="86" y2="150" stroke="#dc2626" stroke-width="2.8" marker-end="url(#ar-u)"/>
+          <line x1="122" y1="118" x2="180" y2="118" stroke="#dc2626" stroke-width="2.8" marker-end="url(#ar-u)"/>
+          <line x1="122" y1="118" x2="122" y2="66" stroke="#dc2626" stroke-width="2.8" marker-end="url(#ar-u)"/>
+          <circle cx="122" cy="118" r="3.6" fill="#dc2626"/>
+          <text x="106" y="110" font-size="13" font-weight="800" fill="#1e3a8a">O</text>
+          <text x="26" y="190" font-size="13.5" font-style="italic" font-weight="800" fill="#0369a1">x</text>
+          <text x="272" y="135" font-size="13.5" font-style="italic" font-weight="800" fill="#0369a1">y</text>
+          <text x="132" y="24" font-size="13.5" font-style="italic" font-weight="800" fill="#0369a1">z</text>
+          ${svgVec(108, 152, "i", "#dc2626", 13.5, 11)}
+          ${svgVec(156, 138, "j", "#dc2626", 13.5, 11)}
+          ${svgVec(137, 82, "k", "#dc2626", 13.5, 11)}
+          <text x="234" y="42" font-size="11" font-weight="700" fill="#0369a1">(Oyz)</text>
+          <text x="64" y="100" font-size="11" font-weight="700" fill="#15803d">(Ozx)</text>
+          <text x="150" y="182" font-size="11" font-weight="700" fill="#be185d">(Oxy)</text>
+        </svg>
+      `,
+
+      // 2. Hình 2.34: Góc căn phòng và bóng đèn treo cách sàn 2m, cách 2 tường 1m và 1,5m
+      roomLamp: `
+        <svg viewBox="0 0 295 205" class="w-full max-w-[305px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs>
+            <marker id="ar-rm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/></marker>
+          </defs>
+          <!-- Tường trái (Ozx), tường phải (Oyz), sàn (Oxy) -->
+          <polygon points="88,140 268,140 268,20 88,20" fill="#f8fafc" stroke="#cbd5e1"/>
+          <polygon points="88,140 24,192 24,72 88,20" fill="#f1f5f9" stroke="#cbd5e1"/>
+          <polygon points="88,140 268,140 204,192 24,192" fill="#eff6ff" stroke="#cbd5e1"/>
+          <!-- Hệ trục Oxyz tại góc tường O(88, 140) -->
+          <line x1="88" y1="140" x2="26" y2="190" stroke="#1e3a8a" stroke-width="2" marker-end="url(#ar-rm)"/>
+          <line x1="88" y1="140" x2="274" y2="140" stroke="#1e3a8a" stroke-width="2" marker-end="url(#ar-rm)"/>
+          <line x1="88" y1="140" x2="88" y2="16" stroke="#1e3a8a" stroke-width="2" marker-end="url(#ar-rm)"/>
+          <!-- Vị trí bóng đèn M: x=1m -> (-24, 20), y=1.5m -> (+108, 0), z=2m -> (0, -76) => M(172, 84) -->
+          <!-- Dây treo từ trần -->
+          <line x1="172" y1="20" x2="172" y2="80" stroke="#475569" stroke-width="1.6"/>
+          <!-- 3 khoảng cách nét đứt xanh dương -->
+          <line x1="172" y1="84" x2="172" y2="160" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="5,4"/>
+          <line x1="172" y1="84" x2="64" y2="84" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="5,4"/>
+          <line x1="172" y1="84" x2="196" y2="64" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="5,4"/>
+          <!-- Hình bóng đèn -->
+          <circle cx="172" cy="84" r="7" fill="#fef08a" stroke="#d97706" stroke-width="2"/>
+          <circle cx="172" cy="160" r="3" fill="#0284c7"/>
+          <circle cx="88" cy="140" r="3.6" fill="#1e3a8a"/>
+          <text x="72" y="136" font-size="12.5" font-weight="800" fill="#1e3a8a">O</text>
+          <text x="16" y="186" font-size="13" font-style="italic" font-weight="800" fill="#1e3a8a">x</text>
+          <text x="272" y="156" font-size="13" font-style="italic" font-weight="800" fill="#1e3a8a">y</text>
+          <text x="96" y="26" font-size="13" font-style="italic" font-weight="800" fill="#1e3a8a">z</text>
+          <text x="116" y="76" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0369a1">1,5 m</text>
+          <text x="208" y="64" font-size="12.5" font-weight="800" fill="#0369a1">1 m</text>
+          <text x="196" y="128" font-size="12.5" font-weight="800" fill="#0369a1">2 m</text>
+          <text x="184" y="96" font-size="11.5" font-weight="800" fill="#b45309">M</text>
+        </svg>
+      `,
+
+      // 3. Hình 2.36 (Ví dụ 1): Hình lập phương ABCD.A'B'C'D' cạnh 1, gốc O ≡ B', vectơ B'A', B'C', B'B
+      cubeBPrime: `
+        <svg viewBox="0 0 265 205" class="w-full max-w-[275px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs>
+            <marker id="ar-bp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+          </defs>
+          <!-- B'(96, 138), A'(54, 174), C'(204, 138), D'(162, 174); mặt trên -102 -->
+          <!-- 3 cạnh khuất xuất phát từ B' vẽ mũi tên đỏ nét đứt giống H.2.36 -->
+          <line x1="96" y1="138" x2="57" y2="171" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="5,3" marker-end="url(#ar-bp)"/>
+          <line x1="96" y1="138" x2="199" y2="138" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="5,3" marker-end="url(#ar-bp)"/>
+          <line x1="96" y1="138" x2="96" y2="41" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="5,3" marker-end="url(#ar-bp)"/>
+          <!-- Các cạnh thấy -->
+          <rect x="54" y="72" width="108" height="102" fill="none" stroke="#1e293b" stroke-width="2"/>
+          <line x1="96" y1="36" x2="204" y2="36" stroke="#1e293b" stroke-width="2"/>
+          <line x1="204" y1="36" x2="204" y2="138" stroke="#1e293b" stroke-width="2"/>
+          <line x1="96" y1="36" x2="54" y2="72" stroke="#1e293b" stroke-width="2"/>
+          <line x1="204" y1="36" x2="162" y2="72" stroke="#1e293b" stroke-width="2"/>
+          <line x1="204" y1="138" x2="162" y2="174" stroke="#1e293b" stroke-width="2"/>
+          <circle cx="96" cy="138" r="3.6" fill="#dc2626"/>
+          <text x="38" y="76" font-size="13" font-weight="700" fill="#1e3a8a">A</text>
+          <text x="90" y="28" font-size="13" font-weight="700" fill="#1e3a8a">B</text>
+          <text x="209" y="36" font-size="13" font-weight="700" fill="#1e3a8a">C</text>
+          <text x="168" y="78" font-size="13" font-weight="700" fill="#1e3a8a">D</text>
+          <text x="34" y="182" font-size="13" font-weight="700" fill="#1e3a8a">A'</text>
+          <text x="72" y="136" font-size="12.5" font-weight="800" fill="#dc2626">B'</text>
+          <text x="210" y="144" font-size="13" font-weight="700" fill="#1e3a8a">C'</text>
+          <text x="167" y="188" font-size="13" font-weight="700" fill="#1e3a8a">D'</text>
+          ${svgVec(80, 166, "i", "#dc2626", 12, 10)}
+          ${svgVec(152, 132, "j", "#dc2626", 12, 10)}
+          ${svgVec(108, 92, "k", "#dc2626", 12, 10)}
+        </svg>
+      `,
+
+      // 4. Luyện tập 1: Hình hộp chữ nhật ABCD.A'B'C'D' gốc O ≡ C
+      rectBoxC: `
+        <svg viewBox="0 0 285 202" class="w-full max-w-[295px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs>
+            <marker id="ar-rc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+          </defs>
+          <!-- C(94, 136), B(52, 174), D(230, 136), A(188, 174); mặt trên -92 -->
+          <line x1="94" y1="136" x2="52" y2="174" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5,4"/>
+          <line x1="94" y1="136" x2="230" y2="136" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5,4"/>
+          <line x1="94" y1="136" x2="94" y2="44" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5,4"/>
+          <rect x="52" y="82" width="136" height="92" fill="none" stroke="#1e293b" stroke-width="2"/>
+          <line x1="94" y1="44" x2="230" y2="44" stroke="#1e293b" stroke-width="2"/>
+          <line x1="230" y1="44" x2="230" y2="136" stroke="#1e293b" stroke-width="2"/>
+          <line x1="94" y1="44" x2="52" y2="82" stroke="#1e293b" stroke-width="2"/>
+          <line x1="230" y1="44" x2="188" y2="82" stroke="#1e293b" stroke-width="2"/>
+          <line x1="230" y1="136" x2="188" y2="174" stroke="#1e293b" stroke-width="2"/>
+          <!-- 3 vectơ đơn vị cùng hướng CB, CD, CC' -->
+          <line x1="94" y1="136" x2="71" y2="156" stroke="#dc2626" stroke-width="2.5" marker-end="url(#ar-rc)"/>
+          <line x1="94" y1="136" x2="146" y2="136" stroke="#dc2626" stroke-width="2.5" marker-end="url(#ar-rc)"/>
+          <line x1="94" y1="136" x2="94" y2="92" stroke="#dc2626" stroke-width="2.5" marker-end="url(#ar-rc)"/>
+          <circle cx="94" cy="136" r="3.6" fill="#dc2626"/>
+          <text x="68" y="132" font-size="12" font-weight="800" fill="#dc2626">C≡O</text>
+          <text x="36" y="182" font-size="13" font-weight="700" fill="#1e3a8a">B</text>
+          <text x="193" y="186" font-size="13" font-weight="700" fill="#1e3a8a">A</text>
+          <text x="236" y="142" font-size="13" font-weight="700" fill="#1e3a8a">D</text>
+          <text x="86" y="36" font-size="13" font-weight="700" fill="#1e3a8a">C'</text>
+          <text x="34" y="84" font-size="13" font-weight="700" fill="#1e3a8a">B'</text>
+          <text x="194" y="86" font-size="13" font-weight="700" fill="#1e3a8a">A'</text>
+          <text x="236" y="42" font-size="13" font-weight="700" fill="#1e3a8a">D'</text>
+          ${svgVec(88, 162, "i", "#dc2626", 12, 10)}
+          ${svgVec(130, 152, "j", "#dc2626", 12, 10)}
+          ${svgVec(108, 112, "k", "#dc2626", 12, 10)}
+        </svg>
+      `,
+
+      // 5. Hình 2.44 (Bài 2.14): Góc trên căn phòng O, khung tranh trong (Oxy), trần nhà trong (Oxz)
+      roomCeiling: `
+        <svg viewBox="0 0 295 198" class="w-full max-w-[305px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs>
+            <marker id="ar-cl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+          </defs>
+          <!-- Trần nhà (Oxz): trên cùng -->
+          <polygon points="222,42 36,42 74,14 260,14" fill="#e0f2fe" stroke="#94a3b8"/>
+          <!-- Tường chính treo tranh (Oxy): mặt trước -->
+          <rect x="36" y="42" width="186" height="142" fill="#f8fafc" stroke="#94a3b8"/>
+          <!-- Tường bên phải (Oyz) -->
+          <polygon points="222,42 260,14 260,156 222,184" fill="#f1f5f9" stroke="#94a3b8"/>
+          <!-- Khung tranh treo trên tường (Oxy) -->
+          <rect x="66" y="76" width="84" height="72" rx="3" fill="#ffffff" stroke="#b45309" stroke-width="3"/>
+          <text x="108" y="116" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Khung tranh</text>
+          <!-- 3 trục Oxyz từ góc trên O(222, 42): Ox sang trái, Oy xuống dưới, Oz ra phía trước -->
+          <line x1="222" y1="42" x2="42" y2="42" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ar-cl)"/>
+          <line x1="222" y1="42" x2="222" y2="178" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ar-cl)"/>
+          <line x1="222" y1="42" x2="256" y2="17" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ar-cl)"/>
+          <circle cx="222" cy="42" r="4" fill="#dc2626"/>
+          <text x="208" y="58" font-size="13" font-weight="800" fill="#dc2626">O</text>
+          <text x="25" y="46" font-size="13" font-style="italic" font-weight="800" fill="#dc2626">x</text>
+          <text x="207" y="176" font-size="13" font-style="italic" font-weight="800" fill="#dc2626">y</text>
+          <text x="266" y="22" font-size="13" font-style="italic" font-weight="800" fill="#dc2626">z</text>
+          <text x="148" y="31" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0369a1">Trần nhà: (Oxz)</text>
+        </svg>
+      `,
+
+      // 6. Hình 2.37 (HĐ2): Hình hộp chữ nhật OADB.CFME minh hoạ OM = OA + OB + OC
+      pointBox: `
+        <svg viewBox="0 0 290 205" class="w-full max-w-[300px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs>
+            <marker id="ar-pb-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/></marker>
+            <marker id="ar-pb-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+            <marker id="ar-pb-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/></marker>
+          </defs>
+          <!-- O(96, 134), A(54, 170), B(234, 134), D(192, 170), C(96, 48), F(54, 84), E(234, 48), M(192, 84) -->
+          <!-- Trục Oxyz -->
+          <line x1="96" y1="134" x2="26" y2="194" stroke="#1e293b" stroke-width="1.6" marker-end="url(#ar-pb-k)"/>
+          <line x1="96" y1="134" x2="274" y2="134" stroke="#1e293b" stroke-width="1.6" marker-end="url(#ar-pb-k)"/>
+          <line x1="96" y1="134" x2="96" y2="16" stroke="#1e293b" stroke-width="1.6" marker-end="url(#ar-pb-k)"/>
+          <!-- 3 cạnh khuất từ O -->
+          <line x1="96" y1="134" x2="54" y2="170" stroke="#475569" stroke-width="1.8" stroke-dasharray="5,4"/>
+          <line x1="96" y1="134" x2="234" y2="134" stroke="#475569" stroke-width="1.8" stroke-dasharray="5,4"/>
+          <line x1="96" y1="134" x2="96" y2="48" stroke="#475569" stroke-width="1.8" stroke-dasharray="5,4"/>
+          <!-- Các cạnh thấy -->
+          <rect x="54" y="84" width="138" height="86" fill="none" stroke="#1e293b" stroke-width="2"/>
+          <line x1="96" y1="48" x2="234" y2="48" stroke="#1e293b" stroke-width="2"/>
+          <line x1="234" y1="48" x2="234" y2="134" stroke="#1e293b" stroke-width="2"/>
+          <line x1="96" y1="48" x2="54" y2="84" stroke="#1e293b" stroke-width="2"/>
+          <line x1="234" y1="48" x2="192" y2="84" stroke="#1e293b" stroke-width="2"/>
+          <line x1="234" y1="134" x2="192" y2="170" stroke="#1e293b" stroke-width="2"/>
+          <!-- Vectơ OM nét đứt xanh -->
+          <line x1="96" y1="134" x2="188" y2="86" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="5,3" marker-end="url(#ar-pb-b)"/>
+          <!-- 3 vectơ đơn vị đỏ -->
+          <line x1="96" y1="134" x2="73" y2="154" stroke="#dc2626" stroke-width="2.5" marker-end="url(#ar-pb-r)"/>
+          <line x1="96" y1="134" x2="144" y2="134" stroke="#dc2626" stroke-width="2.5" marker-end="url(#ar-pb-r)"/>
+          <line x1="96" y1="134" x2="96" y2="94" stroke="#dc2626" stroke-width="2.5" marker-end="url(#ar-pb-r)"/>
+          <circle cx="96" cy="134" r="3.4" fill="#dc2626"/>
+          <circle cx="192" cy="84" r="4.2" fill="#0284c7"/>
+          <text x="80" y="130" font-size="12.5" font-weight="800" fill="#1e3a8a">O</text>
+          <text x="38" y="176" font-size="12.5" font-weight="700" fill="#1e3a8a">A</text>
+          <text x="197" y="182" font-size="12.5" font-weight="700" fill="#1e3a8a">D</text>
+          <text x="239" y="126" font-size="12.5" font-weight="700" fill="#1e3a8a">B</text>
+          <text x="81" y="48" font-size="12.5" font-weight="700" fill="#1e3a8a">C</text>
+          <text x="38" y="84" font-size="12.5" font-weight="700" fill="#1e3a8a">F</text>
+          <text x="240" y="46" font-size="12.5" font-weight="700" fill="#1e3a8a">E</text>
+          <text x="176" y="76" font-size="13.5" font-weight="800" fill="#0284c7">M</text>
+          <text x="16" y="192" font-size="13" font-style="italic" font-weight="800" fill="#1e3a8a">x</text>
+          <text x="272" y="150" font-size="13" font-style="italic" font-weight="800" fill="#1e3a8a">y</text>
+          <text x="104" y="24" font-size="13" font-style="italic" font-weight="800" fill="#1e3a8a">z</text>
+          ${svgVec(87, 162, "i", "#dc2626", 12, 10)}
+          ${svgVec(134, 152, "j", "#dc2626", 12, 10)}
+          ${svgVec(84, 108, "k", "#dc2626", 12, 10)}
+        </svg>
+      `,
+
+      // 7. Hình 2.38 (Ví dụ 2): Lưới ô vuông đơn vị M(3; 4; 3)
+      gridM: buildGrid3D("M"),
+
+      // 8. Hình 2.39 (Luyện tập 2): Lưới ô vuông đơn vị N(2; 4; 3)
+      gridN: buildGrid3D("N"),
+
+      // 9. Hình 2.40 (Ví dụ 3 & Luyện tập 3): A' ≡ O, D' ∈ Ox, B' ∈ Oy, A ∈ Oz, C(2; 3; 5)
+      boxAprimeO: `
+        <svg viewBox="0 0 290 205" class="w-full max-w-[300px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs>
+            <marker id="ar-ao-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/></marker>
+            <marker id="ar-ao-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+            <marker id="ar-ao-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/></marker>
+          </defs>
+          <line x1="96" y1="134" x2="24" y2="194" stroke="#1e293b" stroke-width="1.6" marker-end="url(#ar-ao-k)"/>
+          <line x1="96" y1="134" x2="274" y2="134" stroke="#1e293b" stroke-width="1.6" marker-end="url(#ar-ao-k)"/>
+          <line x1="96" y1="134" x2="96" y2="16" stroke="#1e293b" stroke-width="1.6" marker-end="url(#ar-ao-k)"/>
+          <line x1="96" y1="134" x2="54" y2="170" stroke="#475569" stroke-width="1.8" stroke-dasharray="5,4"/>
+          <line x1="96" y1="134" x2="232" y2="134" stroke="#475569" stroke-width="1.8" stroke-dasharray="5,4"/>
+          <line x1="96" y1="134" x2="96" y2="48" stroke="#475569" stroke-width="1.8" stroke-dasharray="5,4"/>
+          <rect x="54" y="84" width="136" height="86" fill="none" stroke="#1e293b" stroke-width="2"/>
+          <line x1="96" y1="48" x2="232" y2="48" stroke="#1e293b" stroke-width="2"/>
+          <line x1="232" y1="48" x2="232" y2="134" stroke="#1e293b" stroke-width="2"/>
+          <line x1="96" y1="48" x2="54" y2="84" stroke="#1e293b" stroke-width="2"/>
+          <line x1="232" y1="48" x2="190" y2="84" stroke="#1e293b" stroke-width="2"/>
+          <line x1="232" y1="134" x2="190" y2="170" stroke="#1e293b" stroke-width="2"/>
+          <line x1="96" y1="134" x2="186" y2="86" stroke="#0284c7" stroke-width="2.4" stroke-dasharray="5,3" marker-end="url(#ar-ao-b)"/>
+          <line x1="96" y1="134" x2="73" y2="154" stroke="#dc2626" stroke-width="2.4" marker-end="url(#ar-ao-r)"/>
+          <line x1="96" y1="134" x2="144" y2="134" stroke="#dc2626" stroke-width="2.4" marker-end="url(#ar-ao-r)"/>
+          <line x1="96" y1="134" x2="96" y2="94" stroke="#dc2626" stroke-width="2.4" marker-end="url(#ar-ao-r)"/>
+          <circle cx="96" cy="134" r="3.5" fill="#dc2626"/>
+          <circle cx="190" cy="84" r="4.2" fill="#0284c7"/>
+          <text x="108" y="152" font-size="12" font-weight="800" fill="#1e3a8a">A' ≡ O</text>
+          <text x="34" y="176" font-size="12.5" font-weight="700" fill="#1e3a8a">D'</text>
+          <text x="195" y="182" font-size="12.5" font-weight="700" fill="#1e3a8a">C'</text>
+          <text x="236" y="126" font-size="12.5" font-weight="700" fill="#1e3a8a">B'</text>
+          <text x="80" y="48" font-size="12.5" font-weight="700" fill="#1e3a8a">A</text>
+          <text x="38" y="84" font-size="12.5" font-weight="700" fill="#1e3a8a">D</text>
+          <text x="238" y="46" font-size="12.5" font-weight="700" fill="#1e3a8a">B</text>
+          <text x="172" y="75" font-size="13" font-weight="800" fill="#0284c7">C(2;3;5)</text>
+          <text x="16" y="192" font-size="13" font-style="italic" font-weight="800" fill="#1e3a8a">x</text>
+          <text x="272" y="150" font-size="13" font-style="italic" font-weight="800" fill="#1e3a8a">y</text>
+          <text x="104" y="24" font-size="13" font-style="italic" font-weight="800" fill="#1e3a8a">z</text>
+          ${svgVec(75, 144, "i", "#dc2626", 11.5, 10)}
+          ${svgVec(148, 126, "j", "#dc2626", 11.5, 10)}
+          ${svgVec(84, 108, "k", "#dc2626", 11.5, 10)}
+        </svg>
+      `,
+
+      // 10. Hình 2.45 (Bài 2.17): A ≡ O, D(2;0;0), B(0;4;0), A'(0;0;3)
+      boxAO: `
+        <svg viewBox="0 0 290 205" class="w-full max-w-[300px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs>
+            <marker id="ar-a2-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/></marker>
+            <marker id="ar-a2-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+            <marker id="ar-a2-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/></marker>
+          </defs>
+          <line x1="96" y1="134" x2="24" y2="194" stroke="#1e293b" stroke-width="1.6" marker-end="url(#ar-a2-k)"/>
+          <line x1="96" y1="134" x2="274" y2="134" stroke="#1e293b" stroke-width="1.6" marker-end="url(#ar-a2-k)"/>
+          <line x1="96" y1="134" x2="96" y2="16" stroke="#1e293b" stroke-width="1.6" marker-end="url(#ar-a2-k)"/>
+          <line x1="96" y1="134" x2="54" y2="170" stroke="#475569" stroke-width="1.8" stroke-dasharray="5,4"/>
+          <line x1="96" y1="134" x2="232" y2="134" stroke="#475569" stroke-width="1.8" stroke-dasharray="5,4"/>
+          <line x1="96" y1="134" x2="96" y2="48" stroke="#475569" stroke-width="1.8" stroke-dasharray="5,4"/>
+          <rect x="54" y="84" width="136" height="86" fill="none" stroke="#1e293b" stroke-width="2"/>
+          <line x1="96" y1="48" x2="232" y2="48" stroke="#1e293b" stroke-width="2"/>
+          <line x1="232" y1="48" x2="232" y2="134" stroke="#1e293b" stroke-width="2"/>
+          <line x1="96" y1="48" x2="54" y2="84" stroke="#1e293b" stroke-width="2"/>
+          <line x1="232" y1="48" x2="190" y2="84" stroke="#1e293b" stroke-width="2"/>
+          <line x1="232" y1="134" x2="190" y2="170" stroke="#1e293b" stroke-width="2"/>
+          <line x1="96" y1="134" x2="186" y2="86" stroke="#0284c7" stroke-width="2.4" stroke-dasharray="5,3" marker-end="url(#ar-a2-b)"/>
+          <line x1="96" y1="134" x2="73" y2="154" stroke="#dc2626" stroke-width="2.4" marker-end="url(#ar-a2-r)"/>
+          <line x1="96" y1="134" x2="144" y2="134" stroke="#dc2626" stroke-width="2.4" marker-end="url(#ar-a2-r)"/>
+          <line x1="96" y1="134" x2="96" y2="94" stroke="#dc2626" stroke-width="2.4" marker-end="url(#ar-a2-r)"/>
+          <circle cx="96" cy="134" r="3.5" fill="#dc2626"/>
+          <circle cx="190" cy="84" r="4.2" fill="#0284c7"/>
+          <text x="106" y="152" font-size="12" font-weight="800" fill="#1e3a8a">A ≡ O</text>
+          <text x="36" y="176" font-size="12.5" font-weight="700" fill="#1e3a8a">D</text>
+          <text x="195" y="182" font-size="12.5" font-weight="700" fill="#1e3a8a">C</text>
+          <text x="237" y="126" font-size="12.5" font-weight="700" fill="#1e3a8a">B</text>
+          <text x="76" y="48" font-size="12.5" font-weight="700" fill="#1e3a8a">A'</text>
+          <text x="34" y="84" font-size="12.5" font-weight="700" fill="#1e3a8a">D'</text>
+          <text x="238" y="46" font-size="12.5" font-weight="700" fill="#1e3a8a">B'</text>
+          <text x="195" y="92" font-size="13" font-weight="800" fill="#0284c7">C'</text>
+          <text x="16" y="192" font-size="13" font-style="italic" font-weight="800" fill="#1e3a8a">x</text>
+          <text x="272" y="150" font-size="13" font-style="italic" font-weight="800" fill="#1e3a8a">y</text>
+          <text x="104" y="24" font-size="13" font-style="italic" font-weight="800" fill="#1e3a8a">z</text>
+          ${svgVec(75, 144, "i", "#dc2626", 11.5, 10)}
+          ${svgVec(148, 126, "j", "#dc2626", 11.5, 10)}
+          ${svgVec(84, 108, "k", "#dc2626", 11.5, 10)}
+        </svg>
+      `,
+
+      // 11. Hình 2.41 (HĐ3): Toạ độ của vectơ a thông qua OM = a
+      vecOM: `
+        <svg viewBox="0 0 285 185" class="w-full max-w-[295px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs>
+            <marker id="ar-vm-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/></marker>
+            <marker id="ar-vm-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+            <marker id="ar-vm-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/></marker>
+          </defs>
+          <line x1="108" y1="114" x2="26" y2="174" stroke="#1e293b" stroke-width="1.8" marker-end="url(#ar-vm-k)"/>
+          <line x1="108" y1="114" x2="264" y2="114" stroke="#1e293b" stroke-width="1.8" marker-end="url(#ar-vm-k)"/>
+          <line x1="108" y1="114" x2="108" y2="16" stroke="#1e293b" stroke-width="1.8" marker-end="url(#ar-vm-k)"/>
+          <line x1="108" y1="114" x2="68" y2="144" stroke="#dc2626" stroke-width="2.6" marker-end="url(#ar-vm-r)"/>
+          <line x1="108" y1="114" x2="166" y2="114" stroke="#dc2626" stroke-width="2.6" marker-end="url(#ar-vm-r)"/>
+          <line x1="108" y1="114" x2="108" y2="62" stroke="#dc2626" stroke-width="2.6" marker-end="url(#ar-vm-r)"/>
+          <!-- Vectơ OM = a và vectơ tự do a song song bằng nhau -->
+          <line x1="108" y1="114" x2="210" y2="88" stroke="#0284c7" stroke-width="2.6" marker-end="url(#ar-vm-b)"/>
+          <line x1="162" y1="68" x2="264" y2="42" stroke="#0284c7" stroke-width="2.6" marker-end="url(#ar-vm-b)"/>
+          <circle cx="108" cy="114" r="3.4" fill="#dc2626"/>
+          <circle cx="214" cy="87" r="4" fill="#16a34a"/>
+          <text x="92" y="110" font-size="13" font-weight="800" fill="#1e3a8a">O</text>
+          <text x="224" y="90" font-size="13.5" font-weight="800" fill="#16a34a">M</text>
+          <text x="14" y="172" font-size="13" font-style="italic" font-weight="800" fill="#1e3a8a">x</text>
+          <text x="260" y="130" font-size="13" font-style="italic" font-weight="800" fill="#1e3a8a">y</text>
+          <text x="116" y="24" font-size="13" font-style="italic" font-weight="800" fill="#1e3a8a">z</text>
+          ${svgVec(80, 156, "i", "#dc2626", 13, 11)}
+          ${svgVec(148, 134, "j", "#dc2626", 13, 11)}
+          ${svgVec(122, 76, "k", "#dc2626", 13, 11)}
+          ${svgVec(208, 42, "a", "#0284c7", 14, 12)}
+        </svg>
+      `,
+
+      // 12. Hình 2.42 (Ví dụ 5): Lăng trụ tam giác ABC.A'B'C' với toạ độ A, B, C, A'
+      prismOxyz: `
+        <svg viewBox="0 0 305 186" class="w-full max-w-[315px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs>
+            <marker id="ar-pr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+          </defs>
+          <!-- A(82, 56), B(146, 30), C(222, 56); A'(68, 156), B'(132, 130), C'(208, 156) -->
+          <!-- Cạnh khuất -->
+          <line x1="146" y1="30" x2="132" y2="130" stroke="#475569" stroke-width="1.8" stroke-dasharray="5,4"/>
+          <line x1="68" y1="156" x2="132" y2="130" stroke="#475569" stroke-width="1.8" stroke-dasharray="5,4"/>
+          <line x1="132" y1="130" x2="208" y2="156" stroke="#475569" stroke-width="1.8" stroke-dasharray="5,4"/>
+          <!-- Các cạnh thấy -->
+          <polygon points="82,56 146,30 222,56" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+          <line x1="68" y1="156" x2="208" y2="156" stroke="#1e293b" stroke-width="2"/>
+          <line x1="222" y1="56" x2="208" y2="156" stroke="#1e293b" stroke-width="2"/>
+          <!-- Vectơ đỏ AA' -->
+          <line x1="82" y1="56" x2="69" y2="151" stroke="#dc2626" stroke-width="2.6" marker-end="url(#ar-pr-r)"/>
+          <circle cx="82" cy="56" r="3.4" fill="#1e3a8a"/><circle cx="146" cy="30" r="3.4" fill="#1e3a8a"/><circle cx="222" cy="56" r="3.4" fill="#1e3a8a"/>
+          <circle cx="68" cy="156" r="3.4" fill="#dc2626"/><circle cx="132" cy="130" r="3" fill="#64748b"/><circle cx="208" cy="156" r="3.4" fill="#1e3a8a"/>
+          <text x="14" y="54" font-size="11.5" font-weight="800" fill="#0369a1">A(1; 0; 2)</text>
+          <text x="148" y="20" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1">B(3; 2; 5)</text>
+          <text x="228" y="54" font-size="11.5" font-weight="800" fill="#0369a1">C(7; −3; 9)</text>
+          <text x="12" y="174" font-size="11.5" font-weight="800" fill="#dc2626">A'(5; 0; 1)</text>
+          <text x="115" y="124" font-size="12" font-weight="800" fill="#64748b">B'</text>
+          <text x="215" y="168" font-size="12.5" font-weight="800" fill="#1e3a8a">C'</text>
+        </svg>
+      `,
+
+      // 13. Hình hộp OABC.O'A'B'C' (Bài 2.18)
+      boxOABC: `
+        <svg viewBox="0 0 285 200" class="w-full max-w-[295px] bg-white rounded-xl border border-slate-200 p-2">
+          <!-- O'(86, 44), A'(208, 44), B'(170, 82), C'(48, 82); O(74, 144), A(196, 144), B(158, 182), C(36, 182) -->
+          <line x1="86" y1="44" x2="74" y2="144" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5,4"/>
+          <line x1="74" y1="144" x2="196" y2="144" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5,4"/>
+          <line x1="74" y1="144" x2="36" y2="182" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5,4"/>
+          <polygon points="86,44 208,44 170,82 48,82" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+          <line x1="48" y1="82" x2="36" y2="182" stroke="#1e293b" stroke-width="2"/>
+          <line x1="170" y1="82" x2="158" y2="182" stroke="#1e293b" stroke-width="2"/>
+          <line x1="208" y1="44" x2="196" y2="144" stroke="#1e293b" stroke-width="2"/>
+          <line x1="36" y1="182" x2="158" y2="182" stroke="#1e293b" stroke-width="2"/>
+          <line x1="158" y1="182" x2="196" y2="144" stroke="#1e293b" stroke-width="2"/>
+          <circle cx="74" cy="144" r="3.4" fill="#64748b"/><circle cx="196" cy="144" r="3.6" fill="#0284c7"/>
+          <circle cx="158" cy="182" r="3.6" fill="#0284c7"/><circle cx="36" cy="182" r="3.4" fill="#1e3a8a"/>
+          <circle cx="48" cy="82" r="3.8" fill="#dc2626"/>
+          <text x="58" y="142" font-size="12" font-weight="800" fill="#64748b">O</text>
+          <text x="202" y="150" font-size="11.5" font-weight="800" fill="#0369a1">A(1;1;−1)</text>
+          <text x="164" y="194" font-size="11.5" font-weight="800" fill="#0369a1">B(0;3;0)</text>
+          <text x="20" y="190" font-size="12.5" font-weight="800" fill="#1e3a8a">C</text>
+          <text x="74" y="34" font-size="12.5" font-weight="700" fill="#1e3a8a">O'</text>
+          <text x="214" y="42" font-size="12.5" font-weight="700" fill="#1e3a8a">A'</text>
+          <text x="176" y="84" font-size="12.5" font-weight="700" fill="#1e3a8a">B'</text>
+          <text x="6" y="72" font-size="11.5" font-weight="800" fill="#dc2626">C'(2;−3;6)</text>
+        </svg>
+      `,
+
+      // 14. Hình 2.43 (Vận dụng 2): Kiểm soát không lưu O, Ox hướng Tây, Oy hướng Nam, Oz lên trời
+      airportOxyz: `
+        <svg viewBox="0 0 320 175" class="w-full max-w-[330px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs>
+            <marker id="ar-ap-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/></marker>
+            <marker id="ar-ap-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+          </defs>
+          <!-- Mặt đất (Oxy) -->
+          <polygon points="74,126 300,126 254,166 28,166" fill="#f0fdf4" stroke="#bbf7d0"/>
+          <!-- Tháp kiểm soát không lưu tại O -->
+          <rect x="65" y="72" width="18" height="54" rx="2" fill="#e2e8f0" stroke="#475569" stroke-width="1.4"/>
+          <polygon points="60,72 88,72 84,56 64,56" fill="#cbd5e1" stroke="#475569" stroke-width="1.4"/>
+          <!-- Hệ trục Oxyz -->
+          <line x1="74" y1="126" x2="26" y2="165" stroke="#15803d" stroke-width="2" marker-end="url(#ar-ap-g)"/>
+          <line x1="74" y1="126" x2="296" y2="126" stroke="#15803d" stroke-width="2" marker-end="url(#ar-ap-g)"/>
+          <line x1="74" y1="126" x2="74" y2="18" stroke="#15803d" stroke-width="2" marker-end="url(#ar-ap-g)"/>
+          <!-- Đường bay thẳng về phía Nam (song song Oy) ở độ cao cố định -->
+          <line x1="118" y1="54" x2="256" y2="54" stroke="#dc2626" stroke-width="2.6" marker-end="url(#ar-ap-r)"/>
+          <!-- Biểu tượng máy bay nhỏ -->
+          <polygon points="118,54 106,49 110,54 106,59" fill="#1e3a8a"/>
+          <polygon points="274,54 260,48 264,54 260,60" fill="#dc2626"/>
+          <circle cx="74" cy="126" r="3.8" fill="#0284c7"/>
+          <text x="82" y="142" font-size="12" font-weight="800" fill="#0369a1">O (Đài không lưu)</text>
+          <text x="14" y="160" font-size="12" font-weight="800" fill="#15803d">x (Tây)</text>
+          <text x="274" y="144" font-size="12" font-weight="800" fill="#15803d">y (Nam)</text>
+          <text x="82" y="26" font-size="12" font-weight="800" fill="#15803d">z (Cao)</text>
+          <text x="188" y="42" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626">890 km/h • 0,5 giờ → 445 km</text>
+        </svg>
+      `,
+    };
+
+    // =========================================================
+    // 2. DỮ LIỆU 3 MỤC CỦA BÀI 7 (BÁM SÁT SGK TRANG 60–66 • 12-2-4 / MỤC)
+    // =========================================================
+    const SECTIONS = [
+      // -------------------------------------------------------
+      // MỤC 1: HỆ TRỤC TOẠ ĐỘ TRONG KHÔNG GIAN
+      // -------------------------------------------------------
+      {
+        id: "m1",
+        shortTitle: "Mục 1. Hệ trục toạ độ Oxyz",
+        fullTitle: "1. Hệ trục toạ độ trong không gian",
+        theoryHtml: `
+          <div class="space-y-3 quiz-theory-text text-slate-700">
+            <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/80">
+              <p class="font-bold text-navy mb-1.5">1. Định nghĩa hệ trục toạ độ $Oxyz$ (Descartes vuông góc):</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li>Gồm <strong>ba trục $Ox, Oy, Oz$ đôi một vuông góc</strong> với nhau tại gốc $O$ của mỗi trục ($O$ gọi là <strong>gốc toạ độ</strong>).</li>
+                <li>Gọi $\\vec{i}, \\vec{j}, \\vec{k}$ lần lượt là các <strong>vectơ đơn vị</strong> trên các trục $Ox, Oy, Oz$. Khi đó:
+                  $$|\\vec{i}| = |\\vec{j}| = |\\vec{k}| = 1 \\quad \\text{và} \\quad \\vec{i} \\cdot \\vec{j} = \\vec{j} \\cdot \\vec{k} = \\vec{k} \\cdot \\vec{i} = 0$$
+                </li>
+                <li>Ba mặt phẳng <strong>$(Oxy),\\; (Oyz),\\; (Ozx)$</strong> đôi một vuông góc với nhau gọi là các <strong>mặt phẳng toạ độ</strong>.</li>
+              </ul>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="svg-zoomable bg-white border border-slate-200 rounded-xl p-3 text-center">
+                ${SVGS.oxyzBasic}
+                <p class="text-xs font-semibold text-slate-600 mt-1">Hình 2.35: Hệ trục toạ độ $Oxyz$ và 3 mặt phẳng toạ độ</p>
+              </div>
+              <div class="svg-zoomable bg-white border border-slate-200 rounded-xl p-3 text-center">
+                ${SVGS.roomLamp}
+                <p class="text-xs font-semibold text-slate-600 mt-1">Hình 2.34: Góc căn phòng gợi hình ảnh hệ toạ độ $Oxyz$</p>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80">
+              <p class="font-bold text-emerald-800 mb-1">2. Điều kiện lập hệ toạ độ $Oxyz$ từ hình không gian:</p>
+              <p>Ba cạnh xuất phát từ cùng một đỉnh phải <strong>đôi một vuông góc</strong> (như hình lập phương, hình hộp chữ nhật). Nếu chọn luôn các vectơ cạnh làm $\\vec{i}, \\vec{j}, \\vec{k}$ thì độ dài mỗi cạnh đó phải <strong>bằng $1$</strong>.</p>
+            </div>
+          </div>
+        `,
+        mcq: [
+          {
+            id: "m1_q1",
+            level: "Nhận biết",
+            question: "Trong không gian, hệ trục toạ độ Descartes vuông góc $Oxyz$ gồm ba trục $Ox, Oy, Oz$ có tính chất nào sau đây?",
+            svg: SVGS.oxyzBasic,
+            options: [
+              "Chung gốc $O$ và đôi một vuông góc với nhau.",
+              "Song song với nhau từng đôi một.",
+              "Cùng nằm trên một mặt phẳng và cắt nhau tại $O$.",
+              "Đôi một tạo với nhau góc $60^\\circ$.",
+            ],
+            correct: 0,
+            explanation: "Theo định nghĩa SGK, ba trục $Ox, Oy, Oz$ đôi một vuông góc với nhau tại gốc $O$ của mỗi trục.",
+          },
+          {
+            id: "m1_q2",
+            level: "Nhận biết",
+            question: "Trong hệ trục toạ độ $Oxyz$ (như Hình 2.35), các mặt phẳng toạ độ là:",
+            svg: SVGS.oxyzBasic,
+            options: [
+              "$(Oxy),\\; (Oyz),\\; (Ozx)$",
+              "$(Oxy),\\; (Oyz),\\; (xyz)$",
+              "$Ox,\\; Oy,\\; Oz$",
+              "$\\vec{i},\\; \\vec{j},\\; \\vec{k}$",
+            ],
+            correct: 0,
+            explanation: "Ba mặt phẳng toạ độ trong không gian $Oxyz$ là $(Oxy),\\; (Oyz),\\; (Ozx)$.",
+          },
+          {
+            id: "m1_q3",
+            level: "Nhận biết",
+            question: "Trong không gian $Oxyz$, gọi $\\vec{i}, \\vec{j}, \\vec{k}$ lần lượt là các vectơ đơn vị trên các trục $Ox, Oy, Oz$. Khẳng định nào sau đây là đúng?",
+            options: [
+              "$|\\vec{i}| = |\\vec{j}| = |\\vec{k}| = 1$",
+              "$|\\vec{i}| = |\\vec{j}| = |\\vec{k}| = 0$",
+              "$\\vec{i} = \\vec{j} = \\vec{k}$",
+              "$|\\vec{i}| + |\\vec{j}| + |\\vec{k}| = 1$",
+            ],
+            correct: 0,
+            explanation: "Các vectơ đơn vị $\\vec{i}, \\vec{j}, \\vec{k}$ trên ba trục toạ độ đều có độ dài bằng $1$.",
+          },
+          {
+            id: "m1_q4",
+            level: "Nhận biết",
+            question: "Trong không gian $Oxyz$, góc giữa hai vectơ đơn vị $\\vec{i}$ và $\\vec{j}$ bằng:",
+            options: [
+              "$90^\\circ$",
+              "$0^\\circ$",
+              "$45^\\circ$",
+              "$180^\\circ$",
+            ],
+            correct: 0,
+            explanation: "Vì trục $Ox$ vuông góc với trục $Oy$ nên hai vectơ đơn vị $\\vec{i}$ và $\\vec{j}$ vuông góc với nhau: $(\\vec{i}, \\vec{j}) = 90^\\circ$.",
+          },
+          {
+            id: "m1_q5",
+            level: "Nhận biết",
+            question: "Trong không gian $Oxyz$, tích vô hướng $\\vec{j} \\cdot \\vec{k}$ có giá trị bằng:",
+            options: [
+              "$0$",
+              "$1$",
+              "$-1$",
+              "$2$",
+            ],
+            correct: 0,
+            explanation: "Vì $\\vec{j} \\perp \\vec{k}$ nên $\\vec{j} \\cdot \\vec{k} = 0$.",
+          },
+          {
+            id: "m1_q6",
+            level: "Nhận biết",
+            question: "Trong không gian $Oxyz$, khẳng định nào sau đây là đúng về ba mặt phẳng toạ độ $(Oxy), (Oyz), (Ozx)$?",
+            svg: SVGS.oxyzBasic,
+            options: [
+              "Chúng đôi một vuông góc với nhau.",
+              "Chúng đôi một song song với nhau.",
+              "Chỉ có $(Oxy)$ vuông góc với $(Oyz)$.",
+              "Chúng không có điểm chung nào.",
+            ],
+            correct: 0,
+            explanation: "Ba mặt phẳng toạ độ $(Oxy), (Oyz), (Ozx)$ đôi một vuông góc với nhau và cùng đi qua gốc $O$.",
+          },
+          {
+            id: "m1_q7",
+            level: "Nhận biết",
+            question: "Cho hình lập phương $ABCD.A'B'C'D'$ có độ dài mỗi cạnh bằng $1$ (như hình vẽ). Có thể lập hệ toạ độ $Oxyz$ với gốc $O \\equiv B'$ và $\\vec{i} = \\overrightarrow{B'A'},\\; \\vec{j} = \\overrightarrow{B'C'},\\; \\vec{k} = \\overrightarrow{B'B}$ hay không?",
+            svg: SVGS.cubeBPrime,
+            options: [
+              "Có, vì ba cạnh $B'A', B'C', B'B$ đôi một vuông góc và đều có độ dài bằng $1$.",
+              "Không, vì ba vectơ $\\overrightarrow{B'A'}, \\overrightarrow{B'C'}, \\overrightarrow{B'B}$ không chung điểm đầu.",
+              "Không, vì góc giữa $B'A'$ và $B'C'$ bằng $60^\\circ$.",
+              "Không, vì điểm $B'$ không thể chọn làm gốc toạ độ.",
+            ],
+            correct: 0,
+            explanation: "Theo Ví dụ 1 SGK, ba cạnh $B'A', B'C', B'B$ đôi một vuông góc và đều có độ dài bằng $1$ nên hoàn toàn lập được hệ toạ độ $Oxyz$.",
+          },
+          {
+            id: "m1_q8",
+            level: "Thông hiểu",
+            question: "Cho hình lập phương $ABCD.A'B'C'D'$ có độ dài mỗi cạnh bằng $2$ (như hình vẽ). Có thể chọn $\\vec{i} = \\overrightarrow{B'A'},\\; \\vec{j} = \\overrightarrow{B'C'},\\; \\vec{k} = \\overrightarrow{B'B}$ làm ba vectơ đơn vị của hệ toạ độ $Oxyz$ không?",
+            svg: SVGS.cubeBPrime,
+            options: [
+              "Không, vì độ dài của ba vectơ này đều bằng $2$ (khác $1$).",
+              "Có, vì ba cạnh $B'A', B'C', B'B$ đôi một vuông góc.",
+              "Có, vì độ dài ba vectơ này bằng nhau.",
+              "Không, vì ba cạnh này không vuông góc với nhau.",
+            ],
+            correct: 0,
+            explanation: "Các vectơ đơn vị $\\vec{i}, \\vec{j}, \\vec{k}$ bắt buộc phải có độ dài bằng $1$, trong khi $|\\overrightarrow{B'A'}| = 2 \\ne 1$.",
+          },
+          {
+            id: "m1_q9",
+            level: "Thông hiểu",
+            question: "Cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có kích thước bất kì (như hình vẽ). Có thể lập một hệ toạ độ $Oxyz$ với gốc $O \\equiv C$ và các vectơ đơn vị $\\vec{i}, \\vec{j}, \\vec{k}$ lần lượt <strong>cùng hướng</strong> với $\\overrightarrow{CB}, \\overrightarrow{CD}, \\overrightarrow{CC'}$ hay không?",
+            svg: SVGS.rectBoxC,
+            options: [
+              "Có, vì ba cạnh $CB, CD, CC'$ đôi một vuông góc tại $C$.",
+              "Không, vì ba cạnh $CB, CD, CC'$ có độ dài khác nhau.",
+              "Không, vì chỉ hình lập phương mới lập được hệ trục toạ độ.",
+              "Không, vì $\\overrightarrow{CB}$ và $\\overrightarrow{CD}$ không vuông góc.",
+            ],
+            correct: 0,
+            explanation: "Theo Luyện tập 1 SGK, chỉ cần các vectơ đơn vị cùng hướng với 3 cạnh đôi một vuông góc $CB, CD, CC'$ là lập được hệ toạ độ $Oxyz$ (không cần độ dài các cạnh bằng $1$).",
+          },
+          {
+            id: "m1_q10",
+            level: "Thông hiểu",
+            question: "Trong không gian, cho ba vectơ $\\vec{a}, \\vec{b}, \\vec{c}$ đều khác $\\vec{0}$ và có giá đôi một vuông góc. Khẳng định nào sau đây là đúng?",
+            options: [
+              "Có thể lập hệ toạ độ $Oxyz$ có các trục lần lượt song song với giá của các vectơ $\\vec{a}, \\vec{b}, \\vec{c}$.",
+              "Luôn lập được hệ toạ độ $Oxyz$ sao cho $\\vec{i} = \\vec{a},\\; \\vec{j} = \\vec{b},\\; \\vec{k} = \\vec{c}$.",
+              "Ba vectơ $\\vec{a}, \\vec{b}, \\vec{c}$ luôn có độ dài bằng $1$.",
+              "Không thể lập hệ toạ độ $Oxyz$ có $\\vec{i}, \\vec{j}, \\vec{k}$ cùng phương với $\\vec{a}, \\vec{b}, \\vec{c}$.",
+            ],
+            correct: 0,
+            explanation: "Theo Bài 2.13 SGK, từ điểm $O$ bất kì luôn dựng được ba trục $Ox, Oy, Oz$ song song với giá của $\\vec{a}, \\vec{b}, \\vec{c}$ (chúng đôi một vuông góc).",
+          },
+          {
+            id: "m1_q11",
+            level: "Thông hiểu",
+            question: "Trong căn phòng ở hình vẽ bên dưới, ta chọn hệ toạ độ $Oxyz$ sao cho gốc $O$ trùng với góc trên của căn phòng, khung tranh nằm trong mặt phẳng $(Oxy)$ và mặt trần nhà trùng với mặt phẳng $(Oxz)$. Giao tuyến giữa mặt tường treo tranh và mặt trần nhà là trục nào?",
+            svg: SVGS.roomCeiling,
+            options: [
+              "Trục $Ox$",
+              "Trục $Oy$",
+              "Trục $Oz$",
+              "Không thuộc trục toạ độ nào.",
+            ],
+            correct: 0,
+            explanation: "Theo Bài 2.14 SGK, mặt tường treo tranh là $(Oxy)$ và mặt trần nhà là $(Oxz)$, giao tuyến của hai mặt phẳng này chính là trục $Ox$.",
+          },
+          {
+            id: "m1_q12",
+            level: "Nhận biết",
+            question: "Trong tình huống góc căn phòng có treo bóng đèn (như hình vẽ), ta chọn góc dưới của hai bức tường làm gốc $O$, hai đường chân tường là $Ox, Oy$ và đường giao hai bức tường thẳng đứng là $Oz$. Khi đó mặt sàn nhà nằm trong mặt phẳng toạ độ nào?",
+            svg: SVGS.roomLamp,
+            options: [
+              "$(Oxy)$",
+              "$(Oyz)$",
+              "$(Ozx)$",
+              "Không nằm trong mặt phẳng toạ độ nào.",
+            ],
+            correct: 0,
+            explanation: "Vì hai trục $Ox$ và $Oy$ nằm trên mặt sàn nhà nên mặt sàn nhà chính là mặt phẳng toạ độ $(Oxy)$.",
+          },
+        ],
+        tf: [
+          {
+            id: "m1_tf1",
+            level: "Nhận biết",
+            question: "Trong không gian $Oxyz$ với các vectơ đơn vị $\\vec{i}, \\vec{j}, \\vec{k}$ trên các trục $Ox, Oy, Oz$ (như hình vẽ). Xét tính đúng sai của các khẳng định sau:",
+            svg: SVGS.oxyzBasic,
+            items: [
+              { key: "a", text: "Ba trục $Ox, Oy, Oz$ đôi một vuông góc với nhau tại gốc $O$.", correct: true },
+              { key: "b", text: "$|\\vec{i}| = |\\vec{j}| = |\\vec{k}| = 1$.", correct: true },
+              { key: "c", text: "Ba mặt phẳng toạ độ $(Oxy), (Oyz), (Ozx)$ đôi một vuông góc.", correct: true },
+              { key: "d", text: "Tổng ba vectơ đơn vị thoả mãn $\\vec{i} + \\vec{j} + \\vec{k} = \\vec{0}$.", correct: false },
+            ],
+            explanation: "Ta có $|\\vec{i} + \\vec{j} + \\vec{k}| = \\sqrt{1^2 + 1^2 + 1^2} = \\sqrt{3} \\ne 0$, nên ý d) sai.",
+          },
+          {
+            id: "m1_tf2",
+            level: "Thông hiểu",
+            question: "Trong không gian, cho ba vectơ $\\vec{a}, \\vec{b}, \\vec{c}$ đều khác $\\vec{0}$ và có giá đôi một vuông góc (Bài 2.13 SGK). Xét tính đúng sai của các khẳng định sau:",
+            items: [
+              { key: "a", text: "Có thể lập một hệ toạ độ $Oxyz$ có các trục lần lượt song song với giá của $\\vec{a}, \\vec{b}, \\vec{c}$.", correct: true },
+              { key: "b", text: "Có thể lập một hệ toạ độ $Oxyz$ có các vectơ $\\vec{i}, \\vec{j}, \\vec{k}$ lần lượt cùng phương với $\\vec{a}, \\vec{b}, \\vec{c}$.", correct: true },
+              { key: "c", text: "Tích vô hướng của từng cặp vectơ trong ba vectơ $\\vec{a}, \\vec{b}, \\vec{c}$ đều bằng $0$.", correct: true },
+              { key: "d", text: "Luôn có thể lập hệ toạ độ $Oxyz$ sao cho $\\vec{i} = \\vec{a},\\; \\vec{j} = \\vec{b},\\; \\vec{k} = \\vec{c}$.", correct: false },
+            ],
+            explanation: "Chỉ lập được $\\vec{i} = \\vec{a}, \\vec{j} = \\vec{b}, \\vec{k} = \\vec{c}$ khi cả ba vectơ đều có độ dài bằng $1$. Với độ dài bất kì thì ý d) sai.",
+          },
+        ],
+        short: [
+          {
+            id: "m1_s1",
+            level: "Nhận biết",
+            question: "Trong không gian $Oxyz$, tính giá trị của biểu thức $|\\vec{i}|^2 + |\\vec{j}|^2 + |\\vec{k}|^2$.",
+            answer: "3",
+            explanation: "Vì $|\\vec{i}| = |\\vec{j}| = |\\vec{k}| = 1$ nên $|\\vec{i}|^2 + |\\vec{j}|^2 + |\\vec{k}|^2 = 1 + 1 + 1 = 3$.",
+          },
+          {
+            id: "m1_s2",
+            level: "Nhận biết",
+            question: "Trong không gian $Oxyz$, góc giữa hai trục toạ độ $Ox$ và $Oz$ bằng bao nhiêu độ?",
+            answer: "90",
+            explanation: "Ba trục toạ độ $Ox, Oy, Oz$ đôi một vuông góc nên góc giữa $Ox$ và $Oz$ bằng $90^\\circ$.",
+          },
+          {
+            id: "m1_s3",
+            level: "Thông hiểu",
+            question: "Cho hình lập phương $ABCD.A'B'C'D'$ có độ dài mỗi cạnh bằng $a$ (như hình vẽ). Để có thể chọn gốc $O \\equiv B'$ và $\\vec{i} = \\overrightarrow{B'A'},\\; \\vec{j} = \\overrightarrow{B'C'},\\; \\vec{k} = \\overrightarrow{B'B}$ làm hệ trục toạ độ $Oxyz$ thì $a$ bằng bao nhiêu?",
+            svg: SVGS.cubeBPrime,
+            answer: "1",
+            explanation: "Để $\\overrightarrow{B'A'}, \\overrightarrow{B'C'}, \\overrightarrow{B'B}$ là các vectơ đơn vị thì độ dài của chúng phải bằng $1$, tức $a = 1$.",
+          },
+          {
+            id: "m1_s4",
+            level: "Thông hiểu",
+            question: "Trong không gian $Oxyz$, tính độ dài của vectơ $3\\vec{i} + 4\\vec{j}$.",
+            answer: "5",
+            explanation: "Vì $\\vec{i} \\perp \\vec{j}$ và $|\\vec{i}| = |\\vec{j}| = 1$ nên $|3\\vec{i} + 4\\vec{j}| = \\sqrt{3^2 + 4^2} = 5$.",
+          },
+        ],
+      },
+
+      // -------------------------------------------------------
+      // MỤC 2: TOẠ ĐỘ CỦA ĐIỂM TRONG KHÔNG GIAN
+      // -------------------------------------------------------
+      {
+        id: "m2",
+        shortTitle: "Mục 2. Toạ độ của điểm",
+        fullTitle: "2. Toạ độ của điểm trong không gian",
+        theoryHtml: `
+          <div class="space-y-3 quiz-theory-text text-slate-700">
+            <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/80">
+              <p class="font-bold text-navy mb-1.5">1. Định nghĩa toạ độ của điểm $M$:</p>
+              <p class="mb-1">Trong không gian $Oxyz$, bộ ba số thực $(x; y; z)$ duy nhất sao cho:</p>
+              <p class="text-center font-bold text-navy py-1">$$\\overrightarrow{OM} = x\\vec{i} + y\\vec{j} + z\\vec{k}$$</p>
+              <p>được gọi là <strong>toạ độ của điểm $M$</strong>, viết là $M(x; y; z)$ (hoặc $M = (x; y; z)$), trong đó $x$ là <em>hoành độ</em>, $y$ là <em>tung độ</em>, $z$ là <em>cao độ</em>. Đặc biệt gốc toạ độ là $O(0; 0; 0)$.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="svg-zoomable bg-white border border-slate-200 rounded-xl p-3 text-center">
+                ${SVGS.pointBox}
+                <p class="text-xs font-semibold text-slate-600 mt-1">Hình 2.37: $\\overrightarrow{OM} = \\overrightarrow{OA} + \\overrightarrow{OB} + \\overrightarrow{OC} = x\\vec{i} + y\\vec{j} + z\\vec{k}$</p>
+              </div>
+              <div class="svg-zoomable bg-white border border-slate-200 rounded-xl p-3 text-center">
+                ${SVGS.gridM}
+                <p class="text-xs font-semibold text-slate-600 mt-1">Hình 2.38 (Ví dụ 2): $\\overrightarrow{OM} = 3\\vec{i} + 4\\vec{j} + 3\\vec{k} \\Rightarrow M(3; 4; 3)$</p>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80">
+              <p class="font-bold text-emerald-800 mb-1.5">2. Hình chiếu vuông góc (Mẹo nhớ cực nhanh: <em>chiếu lên đâu thì giữ nguyên toạ độ đó, phần thiếu bằng $0$</em>):</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li><strong>Lên các trục $Ox, Oy, Oz$:</strong> lần lượt là $(x; 0; 0)$, $(0; y; 0)$ và $(0; 0; z)$.</li>
+                <li><strong>Lên các mặt phẳng $(Oxy), (Oyz), (Ozx)$:</strong> lần lượt là $(x; y; 0)$, $(0; y; z)$ và $(x; 0; z)$.</li>
+              </ul>
+            </div>
+          </div>
+        `,
+        mcq: [
+          {
+            id: "m2_q1",
+            level: "Nhận biết",
+            question: "Trong không gian $Oxyz$, nếu điểm $M$ thoả mãn $\\overrightarrow{OM} = x\\vec{i} + y\\vec{j} + z\\vec{k}$ thì toạ độ của điểm $M$ là:",
+            svg: SVGS.pointBox,
+            options: [
+              "$M(x; y; z)$",
+              "$M(z; y; x)$",
+              "$M(x + y + z; 0; 0)$",
+              "$M(y; x; z)$",
+            ],
+            correct: 0,
+            explanation: "Theo định nghĩa SGK, $\\overrightarrow{OM} = x\\vec{i} + y\\vec{j} + z\\vec{k} \\Leftrightarrow M(x; y; z)$.",
+          },
+          {
+            id: "m2_q2",
+            level: "Nhận biết",
+            question: "Trong không gian $Oxyz$, toạ độ của gốc toạ độ $O$ là:",
+            options: [
+              "$(0; 0; 0)$",
+              "$(1; 1; 1)$",
+              "$(1; 0; 0)$",
+              "$(0; 0; 1)$",
+            ],
+            correct: 0,
+            explanation: "Vì $\\overrightarrow{OO} = \\vec{0} = 0\\vec{i} + 0\\vec{j} + 0\\vec{k}$ nên $O(0; 0; 0)$.",
+          },
+          {
+            id: "m2_q3",
+            level: "Nhận biết",
+            question: "Trong không gian $Oxyz$, điểm $M(2; -3; 5)$ có tung độ bằng:",
+            options: [
+              "$-3$",
+              "$2$",
+              "$5$",
+              "$3$",
+            ],
+            correct: 0,
+            explanation: "Với $M(x; y; z) = (2; -3; 5)$: hoành độ $x = 2$, tung độ $y = -3$, cao độ $z = 5$.",
+          },
+          {
+            id: "m2_q4",
+            level: "Nhận biết",
+            question: "Trong không gian $Oxyz$, cho điểm $M$ thoả mãn $\\overrightarrow{OM} = 3\\vec{i} - 2\\vec{j} + 4\\vec{k}$. Toạ độ của điểm $M$ là:",
+            options: [
+              "$M(3; -2; 4)$",
+              "$M(3; 2; 4)$",
+              "$M(-2; 3; 4)$",
+              "$M(4; -2; 3)$",
+            ],
+            correct: 0,
+            explanation: "Từ hệ số của $\\vec{i}, \\vec{j}, \\vec{k}$ ta có ngay $M(3; -2; 4)$.",
+          },
+          {
+            id: "m2_q5",
+            level: "Nhận biết",
+            question: "Trong không gian $Oxyz$, cho điểm $P$ thoả mãn $\\overrightarrow{OP} = 2\\vec{i} - 5\\vec{k}$. Toạ độ của điểm $P$ là:",
+            options: [
+              "$P(2; 0; -5)$",
+              "$P(2; -5; 0)$",
+              "$P(0; 2; -5)$",
+              "$P(2; 1; -5)$",
+            ],
+            correct: 0,
+            explanation: "Ta viết đầy đủ $\\overrightarrow{OP} = 2\\vec{i} + 0\\vec{j} - 5\\vec{k}$, suy ra $P(2; 0; -5)$.",
+          },
+          {
+            id: "m2_q6",
+            level: "Nhận biết",
+            question: "Quan sát hệ toạ độ $Oxyz$ cùng các hình vuông đơn vị trong hình vẽ bên dưới (Hình 2.38 SGK). Toạ độ của điểm $M$ là:",
+            svg: SVGS.gridM,
+            options: [
+              "$M(3; 4; 3)$",
+              "$M(4; 3; 3)$",
+              "$M(3; 3; 4)$",
+              "$M(2; 4; 3)$",
+            ],
+            correct: 0,
+            explanation: "Đếm số ô vuông đơn vị theo ba trục: $OF = 3$ (dọc $Ox$), $OD = 4$ (dọc $Oy$), $OB = 3$ (dọc $Oz$). Vậy $M(3; 4; 3)$.",
+          },
+          {
+            id: "m2_q7",
+            level: "Thông hiểu",
+            question: "Quan sát hệ toạ độ $Oxyz$ cùng các hình vuông đơn vị trong hình vẽ bên dưới (Luyện tập 2 – Hình 2.39 SGK). Toạ độ của điểm $N$ là:",
+            svg: SVGS.gridN,
+            options: [
+              "$N(2; 4; 3)$",
+              "$N(4; 2; 3)$",
+              "$N(2; 3; 4)$",
+              "$N(3; 4; 2)$",
+            ],
+            correct: 0,
+            explanation: "Từ các đoạn thẳng chiếu vuông góc màu xanh lá, ta đếm được hoành độ $x = 2$ ô, tung độ $y = 4$ ô và cao độ $z = 3$ ô. Vậy $N(2; 4; 3)$.",
+          },
+          {
+            id: "m2_q8",
+            level: "Thông hiểu",
+            question: "Trong không gian $Oxyz$, cho điểm $A$ nằm trên tia đối của tia $Oy$ và $OA = 3$ (Bài 2.16c SGK). Toạ độ của điểm $A$ là:",
+            options: [
+              "$A(0; -3; 0)$",
+              "$A(0; 3; 0)$",
+              "$A(-3; 0; 0)$",
+              "$A(0; 0; -3)$",
+            ],
+            correct: 0,
+            explanation: "Vì $A$ thuộc tia đối tia $Oy$ và $OA = 3$ nên $\\overrightarrow{OA} = -3\\vec{j}$, suy ra $A(0; -3; 0)$.",
+          },
+          {
+            id: "m2_q9",
+            level: "Nhận biết",
+            question: "Trong không gian $Oxyz$, hình chiếu vuông góc của điểm $M(2; -1; 4)$ trên trục $Ox$ có toạ độ là:",
+            options: [
+              "$(2; 0; 0)$",
+              "$(0; -1; 4)$",
+              "$(2; -1; 0)$",
+              "$(0; 0; 4)$",
+            ],
+            correct: 0,
+            explanation: "Hình chiếu vuông góc của $M(x; y; z)$ trên trục $Ox$ là $(x; 0; 0) = (2; 0; 0)$.",
+          },
+          {
+            id: "m2_q10",
+            level: "Nhận biết",
+            question: "Trong không gian $Oxyz$, hình chiếu vuông góc của điểm $M(3; -2; 5)$ trên mặt phẳng $(Oxy)$ có toạ độ là:",
+            options: [
+              "$(3; -2; 0)$",
+              "$(0; -2; 5)$",
+              "$(3; 0; 5)$",
+              "$(0; 0; 5)$",
+            ],
+            correct: 0,
+            explanation: "Hình chiếu vuông góc của $M(x; y; z)$ trên mặt phẳng $(Oxy)$ là $(x; y; 0) = (3; -2; 0)$.",
+          },
+          {
+            id: "m2_q11",
+            level: "Nhận biết",
+            question: "Trong không gian $Oxyz$ với mặt phẳng $(Oxy)$ trùng với mặt đất, khi một chiếc máy bay di chuyển trên đường băng thì toạ độ của nó luôn có dạng nào sau đây (Bài 2.19 SGK)?",
+            svg: SVGS.airportOxyz,
+            options: [
+              "$(x; y; 0)$",
+              "$(0; y; z)$",
+              "$(x; 0; z)$",
+              "$(0; 0; z)$",
+            ],
+            correct: 0,
+            explanation: "Vì đường băng nằm trên mặt đất $(Oxy)$ nên mọi vị trí của máy bay đều có cao độ $z = 0$, tức dạng $(x; y; 0)$.",
+          },
+          {
+            id: "m2_q12",
+            level: "Thông hiểu",
+            question: "Trong không gian $Oxyz$, cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có $A' \\equiv O$, các đỉnh $D', B', A$ lần lượt thuộc các tia $Ox, Oy, Oz$ và đỉnh $C(2; 3; 5)$ (như Hình 2.40). Toạ độ của đỉnh $C'$ là:",
+            svg: SVGS.boxAprimeO,
+            options: [
+              "$C'(2; 3; 0)$",
+              "$C'(2; 0; 5)$",
+              "$C'(0; 3; 5)$",
+              "$C'(2; 0; 0)$",
+            ],
+            correct: 0,
+            explanation: "Theo Luyện tập 3 SGK, $C'$ là hình chiếu vuông góc của $C(2; 3; 5)$ lên mặt phẳng đáy $(Oxy)$, nên $C'(2; 3; 0)$.",
+          },
+        ],
+        tf: [
+          {
+            id: "m2_tf1",
+            level: "Thông hiểu",
+            question: "Trong không gian $Oxyz$, cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có $A' \\equiv O$, các đỉnh $D', B', A$ lần lượt thuộc các tia $Ox, Oy, Oz$ và $C(2; 3; 5)$ (Ví dụ 3 & Luyện tập 3 – Hình 2.40). Xét tính đúng sai của các khẳng định sau:",
+            svg: SVGS.boxAprimeO,
+            items: [
+              { key: "a", text: "Toạ độ các đỉnh $D'(2; 0; 0)$ và $B'(0; 3; 0)$.", correct: true },
+              { key: "b", text: "Toạ độ đỉnh $A$ là $(0; 0; 5)$.", correct: true },
+              { key: "c", text: "Toạ độ các đỉnh $B(0; 3; 5)$ và $D(2; 0; 5)$.", correct: true },
+              { key: "d", text: "Toạ độ đỉnh $C'$ là $(2; 5; 0)$.", correct: false },
+            ],
+            explanation: "Vì $C'$ là hình chiếu của $C(2; 3; 5)$ trên $(Oxy)$ nên $C'(2; 3; 0) \\ne (2; 5; 0)$, do đó ý d) sai.",
+          },
+          {
+            id: "m2_tf2",
+            level: "Thông hiểu",
+            question: "Trong không gian $Oxyz$, cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có $A \\equiv O$ và các đỉnh $D(2; 0; 0)$, $B(0; 4; 0)$, $A'(0; 0; 3)$ (Bài 2.17 – Hình 2.45). Xét tính đúng sai của các khẳng định sau:",
+            svg: SVGS.boxAO,
+            items: [
+              { key: "a", text: "Toạ độ đỉnh $C$ là $(2; 4; 0)$.", correct: true },
+              { key: "b", text: "Toạ độ các đỉnh $D'(2; 0; 3)$ và $B'(0; 4; 3)$.", correct: true },
+              { key: "c", text: "Toạ độ đỉnh $C'$ là $(2; 4; 3)$.", correct: true },
+              { key: "d", text: "Hình chiếu vuông góc của $C'$ trên mặt phẳng $(Oyz)$ là $(2; 0; 3)$.", correct: false },
+            ],
+            explanation: "Hình chiếu vuông góc của $C'(2; 4; 3)$ lên mặt phẳng $(Oyz)$ là $B'(0; 4; 3)$, không phải $(2; 0; 3)$, nên ý d) sai.",
+          },
+        ],
+        short: [
+          {
+            id: "m2_s1",
+            level: "Nhận biết",
+            question: "Trong không gian $Oxyz$, cho điểm $M(x; y; z)$ thoả mãn $\\overrightarrow{OM} = 4\\vec{i} + 2\\vec{j} + 3\\vec{k}$. Tính tổng $x + y + z$.",
+            answer: "9",
+            explanation: "Ta có $M(4; 2; 3)$, suy ra $x + y + z = 4 + 2 + 3 = 9$.",
+          },
+          {
+            id: "m2_s2",
+            level: "Thông hiểu",
+            question: "Trong tình huống mở đầu (Vận dụng 1 – Hình 2.34), một chiếc bóng đèn $M$ được treo cách mặt sàn $(Oxy)$ là $2\\text{ m}$, cách hai bức tường $(Oyz)$ và $(Ozx)$ lần lượt là $1\\text{ m}$ và $1{,}5\\text{ m}$ (như hình vẽ). Biết toạ độ bóng đèn là $(a; b; c)$ với $a, b, c > 0$. Tính $a + b + c$.",
+            svg: SVGS.roomLamp,
+            answer: "4.5",
+            explanation: "Bóng đèn có toạ độ $M(1; 1{,}5; 2)$, suy ra $a + b + c = 1 + 1{,}5 + 2 = 4{,}5$.",
+          },
+          {
+            id: "m2_s3",
+            level: "Nhận biết",
+            question: "Trong không gian $Oxyz$, cho điểm $A$ nằm trên tia $Ox$ và $OA = 2$ (Bài 2.16b SGK). Hoành độ của điểm $A$ bằng bao nhiêu?",
+            answer: "2",
+            explanation: "Vì $A$ nằm trên tia $Ox$ và $OA = 2$ nên $\\overrightarrow{OA} = 2\\vec{i}$, suy ra $A(2; 0; 0)$, có hoành độ bằng $2$.",
+          },
+          {
+            id: "m2_s4",
+            level: "Nhận biết",
+            question: "Trong không gian $Oxyz$, cho điểm $M(3; 5; -2)$. Gọi $H(x; y; z)$ là hình chiếu vuông góc của $M$ lên mặt phẳng $(Oxy)$. Tính tổng $x + y + z$.",
+            answer: "8",
+            explanation: "Hình chiếu của $M(3; 5; -2)$ lên $(Oxy)$ là $H(3; 5; 0)$. Vậy $x + y + z = 3 + 5 + 0 = 8$.",
+          },
+        ],
+      },
+
+      // -------------------------------------------------------
+      // MỤC 3: TOẠ ĐỘ CỦA VECTƠ TRONG KHÔNG GIAN
+      // -------------------------------------------------------
+      {
+        id: "m3",
+        shortTitle: "Mục 3. Toạ độ của vectơ",
+        fullTitle: "3. Toạ độ của vectơ trong không gian",
+        theoryHtml: `
+          <div class="space-y-3 quiz-theory-text text-slate-700">
+            <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/80">
+              <p class="font-bold text-navy mb-1.5">1. Định nghĩa và các tính chất cơ bản:</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li><strong>Toạ độ vectơ:</strong> $\\; \\vec{a} = (x; y; z) \\Leftrightarrow \\vec{a} = x\\vec{i} + y\\vec{j} + z\\vec{k}$ (cũng chính là toạ độ điểm $M$ sao cho $\\overrightarrow{OM} = \\vec{a}$).</li>
+                <li><strong>Các vectơ đặc biệt:</strong> $\\; \\vec{i} = (1; 0; 0),\\; \\vec{j} = (0; 1; 0),\\; \\vec{k} = (0; 0; 1),\\; \\vec{0} = (0; 0; 0)$.</li>
+                <li><strong>Hai vectơ bằng nhau:</strong> $\\; \\vec{a} = (x; y; z) = \\vec{b} = (x'; y'; z') \\Leftrightarrow x = x',\\; y = y',\\; z = z'$.</li>
+              </ul>
+            </div>
+            <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80">
+              <p class="font-bold text-emerald-800 mb-1">2. Toạ độ của vectơ theo toạ độ hai đầu mút (<em>lấy điểm cuối trừ điểm đầu</em>):</p>
+              <p class="text-center font-bold text-navy py-1">$$\\text{Với } M(x_M; y_M; z_M),\\; N(x_N; y_N; z_N) \\Rightarrow \\overrightarrow{MN} = (x_N - x_M;\\; y_N - y_M;\\; z_N - z_M)$$</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="svg-zoomable bg-white border border-slate-200 rounded-xl p-3 text-center">
+                ${SVGS.vecOM}
+                <p class="text-xs font-semibold text-slate-600 mt-1">Hình 2.41: Toạ độ của $\\vec{a}$ là toạ độ điểm $M$ với $\\overrightarrow{OM} = \\vec{a}$</p>
+              </div>
+              <div class="svg-zoomable bg-white border border-slate-200 rounded-xl p-3 text-center">
+                ${SVGS.prismOxyz}
+                <p class="text-xs font-semibold text-slate-600 mt-1">Hình 2.42 (Ví dụ 5): Dùng $\\overrightarrow{AA'} = \\overrightarrow{BB'} = \\overrightarrow{CC'}$ tìm $B', C'$</p>
+              </div>
+            </div>
+          </div>
+        `,
+        mcq: [
+          {
+            id: "m3_q1",
+            level: "Nhận biết",
+            question: "Trong không gian $Oxyz$, toạ độ của ba vectơ đơn vị $\\vec{i}, \\vec{j}, \\vec{k}$ lần lượt là (Ví dụ 4 SGK):",
+            options: [
+              "$(1; 0; 0),\\; (0; 1; 0),\\; (0; 0; 1)$",
+              "$(1; 1; 1),\\; (0; 1; 0),\\; (0; 0; 1)$",
+              "$(0; 0; 1),\\; (0; 1; 0),\\; (1; 0; 0)$",
+              "$(1; 0; 0),\\; (1; 1; 0),\\; (1; 1; 1)$",
+            ],
+            correct: 0,
+            explanation: "Ta có $\\vec{i} = (1; 0; 0)$, $\\vec{j} = (0; 1; 0)$ và $\\vec{k} = (0; 0; 1)$.",
+          },
+          {
+            id: "m3_q2",
+            level: "Nhận biết",
+            question: "Trong không gian $Oxyz$, toạ độ của vectơ $\\vec{u} = \\vec{i} + 2\\vec{j} + 5\\vec{k}$ là (Luyện tập 4 SGK):",
+            options: [
+              "$(1; 2; 5)$",
+              "$(0; 2; 5)$",
+              "$(1; 5; 2)$",
+              "$(2; 1; 5)$",
+            ],
+            correct: 0,
+            explanation: "Vì $\\vec{u} = 1\\cdot\\vec{i} + 2\\cdot\\vec{j} + 5\\cdot\\vec{k}$ nên $\\vec{u} = (1; 2; 5)$.",
+          },
+          {
+            id: "m3_q3",
+            level: "Nhận biết",
+            question: "Trong không gian $Oxyz$, toạ độ của vectơ $\\vec{v} = -3\\vec{j} + 4\\vec{k}$ là:",
+            options: [
+              "$(0; -3; 4)$",
+              "$(-3; 4; 0)$",
+              "$(-3; 0; 4)$",
+              "$(1; -3; 4)$",
+            ],
+            correct: 0,
+            explanation: "Ta viết $\\vec{v} = 0\\cdot\\vec{i} - 3\\cdot\\vec{j} + 4\\cdot\\vec{k}$, suy ra $\\vec{v} = (0; -3; 4)$.",
+          },
+          {
+            id: "m3_q4",
+            level: "Nhận biết",
+            question: "Trong không gian $Oxyz$, cho vectơ $\\vec{a} = (2; -1; 3)$. Lấy điểm $M$ sao cho $\\overrightarrow{OM} = \\vec{a}$ (như Hình 2.41). Toạ độ của điểm $M$ là:",
+            svg: SVGS.vecOM,
+            options: [
+              "$M(2; -1; 3)$",
+              "$M(-2; 1; -3)$",
+              "$M(2; 1; 3)$",
+              "$M(3; -1; 2)$",
+            ],
+            correct: 0,
+            explanation: "Theo nhận xét SGK, toạ độ của vectơ $\\vec{a}$ chính là toạ độ của điểm $M$ sao cho $\\overrightarrow{OM} = \\vec{a}$. Vậy $M(2; -1; 3)$.",
+          },
+          {
+            id: "m3_q5",
+            level: "Nhận biết",
+            question: "Trong không gian $Oxyz$, cho hai vectơ $\\vec{a} = (x; 2; -1)$ và $\\vec{b} = (3; y; -1)$. Khi $\\vec{a} = \\vec{b}$ thì giá trị của $x$ và $y$ là:",
+            options: [
+              "$x = 3$ và $y = 2$",
+              "$x = 2$ và $y = 3$",
+              "$x = -3$ và $y = -2$",
+              "$x = 3$ và $y = -1$",
+            ],
+            correct: 0,
+            explanation: "Hai vectơ bằng nhau khi và chỉ khi các toạ độ tương ứng bằng nhau: $x = 3$ và $y = 2$.",
+          },
+          {
+            id: "m3_q6",
+            level: "Nhận biết",
+            question: "Trong không gian $Oxyz$, cho hai điểm $M(x_M; y_M; z_M)$ và $N(x_N; y_N; z_N)$. Toạ độ của vectơ $\\overrightarrow{MN}$ được tính theo công thức:",
+            options: [
+              "$\\overrightarrow{MN} = (x_N - x_M;\\; y_N - y_M;\\; z_N - z_M)$",
+              "$\\overrightarrow{MN} = (x_M - x_N;\\; y_M - y_N;\\; z_M - z_N)$",
+              "$\\overrightarrow{MN} = (x_M + x_N;\\; y_M + y_N;\\; z_M + z_N)$",
+              "$\\overrightarrow{MN} = (x_M x_N;\\; y_M y_N;\\; z_M z_N)$",
+            ],
+            correct: 0,
+            explanation: "Toạ độ của vectơ $\\overrightarrow{MN}$ bằng toạ độ điểm cuối $N$ trừ toạ độ điểm đầu $M$.",
+          },
+          {
+            id: "m3_q7",
+            level: "Nhận biết",
+            question: "Trong không gian $Oxyz$, cho hai điểm $A(0; 0; 0)$ và $B(4; 2; -5)$ (Bài 2.15a SGK). Toạ độ của vectơ $\\overrightarrow{AB}$ là:",
+            options: [
+              "$(4; 2; -5)$",
+              "$(-4; -2; 5)$",
+              "$(4; 2; 5)$",
+              "$(0; 0; 0)$",
+            ],
+            correct: 0,
+            explanation: "Ta có $\\overrightarrow{AB} = (4 - 0;\\, 2 - 0;\\, -5 - 0) = (4; 2; -5)$.",
+          },
+          {
+            id: "m3_q8",
+            level: "Nhận biết",
+            question: "Trong không gian $Oxyz$, cho hai điểm $A(1; -3; 7)$ và $B(1; -3; 7)$ (Bài 2.15b SGK). Toạ độ của vectơ $\\overrightarrow{AB}$ là:",
+            options: [
+              "$(0; 0; 0)$",
+              "$(1; -3; 7)$",
+              "$(2; -6; 14)$",
+              "$(1; 1; 1)$",
+            ],
+            correct: 0,
+            explanation: "Vì $A$ và $B$ trùng nhau nên $\\overrightarrow{AB} = (1-1;\\, -3-(-3);\\, 7-7) = (0; 0; 0)$.",
+          },
+          {
+            id: "m3_q9",
+            level: "Thông hiểu",
+            question: "Trong không gian $Oxyz$, cho hai điểm $A(5; 4; 9)$ và $B(-5; 7; 2)$ (Bài 2.15c SGK). Toạ độ của vectơ $\\overrightarrow{AB}$ là:",
+            options: [
+              "$(-10; 3; -7)$",
+              "$(10; -3; 7)$",
+              "$(0; 11; 11)$",
+              "$(-10; -3; -7)$",
+            ],
+            correct: 0,
+            explanation: "Ta có $\\overrightarrow{AB} = (-5 - 5;\\, 7 - 4;\\, 2 - 9) = (-10; 3; -7)$.",
+          },
+          {
+            id: "m3_q10",
+            level: "Thông hiểu",
+            question: "Trong không gian $Oxyz$, cho hình lăng trụ tam giác $ABC.A'B'C'$ có $A(1; 0; 2)$ và $A'(5; 0; 1)$ (như Hình 2.42 – Ví dụ 5 SGK). Toạ độ của vectơ $\\overrightarrow{AA'}$ là:",
+            svg: SVGS.prismOxyz,
+            options: [
+              "$(4; 0; -1)$",
+              "$(-4; 0; 1)$",
+              "$(6; 0; 3)$",
+              "$(4; 0; 1)$",
+            ],
+            correct: 0,
+            explanation: "Ta có $\\overrightarrow{AA'} = (5 - 1;\\, 0 - 0;\\, 1 - 2) = (4; 0; -1)$.",
+          },
+          {
+            id: "m3_q11",
+            level: "Thông hiểu",
+            question: "Trong hình lăng trụ tam giác $ABC.A'B'C'$ ở Hình 2.42 có $\\overrightarrow{AA'} = (4; 0; -1)$ và $B(3; 2; 5)$. Toạ độ của điểm $B'$ là:",
+            svg: SVGS.prismOxyz,
+            options: [
+              "$B'(7; 2; 4)$",
+              "$B'(-1; 2; 6)$",
+              "$B'(7; 2; 6)$",
+              "$B'(4; 0; -1)$",
+            ],
+            correct: 0,
+            explanation: "Vì $ABB'A'$ là hình bình hành nên $\\overrightarrow{BB'} = \\overrightarrow{AA'} = (4; 0; -1)$. Suy ra $B'(3 + 4;\\, 2 + 0;\\, 5 - 1) = B'(7; 2; 4)$.",
+          },
+          {
+            id: "m3_q12",
+            level: "Thông hiểu",
+            question: "Trong hệ toạ độ $Oxyz$ (đơn vị: km) có $Ox$ hướng về phía Tây, $Oy$ hướng về phía Nam, $Oz$ hướng thẳng đứng lên trời (Vận dụng 2 – Hình 2.43). Một máy bay duy trì hướng bay về phía Nam với tốc độ không đổi $890\\text{ km/h}$ trong nửa giờ. Toạ độ vectơ biểu diễn độ dịch chuyển của máy bay trong nửa giờ đó là:",
+            svg: SVGS.airportOxyz,
+            options: [
+              "$(0; 445; 0)$",
+              "$(445; 0; 0)$",
+              "$(0; 890; 0)$",
+              "$(0; 0; 445)$",
+            ],
+            correct: 0,
+            explanation: "Trong nửa giờ ($0{,}5\\text{ h}$), máy bay đi được quãng đường $890 \\cdot 0{,}5 = 445\\text{ km}$ theo chiều dương trục $Oy$ (hướng Nam). Vậy vectơ độ dịch chuyển là $445\\vec{j} = (0; 445; 0)$.",
+          },
+        ],
+        tf: [
+          {
+            id: "m3_tf1",
+            level: "Thông hiểu",
+            question: "Trong không gian $Oxyz$, cho hình lăng trụ tam giác $ABC.A'B'C'$ có $A(1; 0; 2)$, $B(3; 2; 5)$, $C(7; -3; 9)$ và $A'(5; 0; 1)$ (Ví dụ 5 & Luyện tập 5 – Hình 2.42). Xét tính đúng sai của các khẳng định sau:",
+            svg: SVGS.prismOxyz,
+            items: [
+              { key: "a", text: "Toạ độ của vectơ $\\overrightarrow{AA'}$ là $(4; 0; -1)$.", correct: true },
+              { key: "b", text: "Toạ độ của đỉnh $B'$ là $(7; 2; 4)$.", correct: true },
+              { key: "c", text: "Toạ độ của đỉnh $C'$ là $(11; -3; 8)$.", correct: true },
+              { key: "d", text: "Điểm $D$ sao cho $ABCD$ là hình bình hành có toạ độ là $(5; -5; 4)$.", correct: false },
+            ],
+            explanation: "Ta có $\\overrightarrow{BC} = (4; -5; 4)$. Để $ABCD$ là hình bình hành thì $\\overrightarrow{AD} = \\overrightarrow{BC} \\Rightarrow D(1+4;\\, 0-5;\\, 2+4) = (5; -5; 6) \\ne (5; -5; 4)$ (ý d sai).",
+          },
+          {
+            id: "m3_tf2",
+            level: "Thông hiểu",
+            question: "Trong không gian $Oxyz$, cho hình hộp $OABC.O'A'B'C'$ có $O(0; 0; 0)$, $A(1; 1; -1)$, $B(0; 3; 0)$ và $C'(2; -3; 6)$ (Bài 2.18 SGK – như hình vẽ). Xét tính đúng sai của các khẳng định sau:",
+            svg: SVGS.boxOABC,
+            items: [
+              { key: "a", text: "Toạ độ của vectơ $\\overrightarrow{AB}$ là $(-1; 2; 1)$.", correct: true },
+              { key: "b", text: "Toạ độ của điểm $C$ là $(-1; 2; 1)$.", correct: true },
+              { key: "c", text: "Toạ độ của vectơ $\\overrightarrow{CC'}$ là $(3; -5; 5)$.", correct: true },
+              { key: "d", text: "Toạ độ của đỉnh $O'$ là $(3; 5; 5)$.", correct: false },
+            ],
+            explanation: "Vì $OABC$ là hình bình hành nên $\\overrightarrow{OC} = \\overrightarrow{AB} = (-1; 2; 1) \\Rightarrow C(-1; 2; 1)$. Suy ra $\\overrightarrow{OO'} = \\overrightarrow{CC'} = (3; -5; 5) \\Rightarrow O'(3; -5; 5) \\ne (3; 5; 5)$ (ý d sai).",
+          },
+        ],
+        short: [
+          {
+            id: "m3_s1",
+            level: "Nhận biết",
+            question: "Trong không gian $Oxyz$, cho vectơ $\\vec{a} = 2\\vec{i} + 3\\vec{j} + 4\\vec{k}$ có toạ độ $(x; y; z)$. Tính tổng $x + y + z$.",
+            answer: "9",
+            explanation: "Ta có $\\vec{a} = (2; 3; 4)$, suy ra $x + y + z = 2 + 3 + 4 = 9$.",
+          },
+          {
+            id: "m3_s2",
+            level: "Nhận biết",
+            question: "Trong không gian $Oxyz$, cho hai điểm $M(1; 2; 3)$ và $N(4; 6; 5)$. Biết $\\overrightarrow{MN} = (a; b; c)$, tính tổng $a + b + c$.",
+            answer: "9",
+            explanation: "Ta có $\\overrightarrow{MN} = (4 - 1;\\, 6 - 2;\\, 5 - 3) = (3; 4; 2)$, suy ra $a + b + c = 3 + 4 + 2 = 9$.",
+          },
+          {
+            id: "m3_s3",
+            level: "Nhận biết",
+            question: "Trong không gian $Oxyz$, cho hai vectơ $\\vec{a} = (m; 3; -2)$ và $\\vec{b} = (5; 3; -2)$ bằng nhau. Tìm giá trị của $m$.",
+            answer: "5",
+            explanation: "Vì $\\vec{a} = \\vec{b}$ nên hoành độ hai vectơ bằng nhau, suy ra $m = 5$.",
+          },
+          {
+            id: "m3_s4",
+            level: "Thông hiểu",
+            question: "Trong bài toán Vận dụng 2 (như Hình 2.43), một chiếc máy bay bay thẳng về phía Nam (chiều dương trục $Oy$) với tốc độ không đổi $890\\text{ km/h}$ trong nửa giờ. Tung độ của vectơ biểu diễn độ dịch chuyển (đơn vị: km) bằng bao nhiêu?",
+            svg: SVGS.airportOxyz,
+            answer: "445",
+            explanation: "Quãng đường bay được trong $0{,}5$ giờ là $890 \\cdot 0{,}5 = 445\\text{ km}$. Vectơ dịch chuyển là $(0; 445; 0)$ nên tung độ bằng $445$.",
+          },
+        ],
+      },
+    ];
+
+    // =========================================================
+    // 3. STATE MANAGEMENT & ĐẢO CÂU HỎI + ĐÁP ÁN MỖI LẦN LÀM
+    // =========================================================
+    let activeSectionId = "m1";
+    let theoryExpanded = { m1: true, m2: true, m3: true };
+    let sectionStates = {};
+
+    function fisherYatesShuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // Đảo mảng chỉ số câu hỏi sao cho khác lần trước (nếu có >= 2 phần tử)
+    function shuffleIndicesDifferent(length, prevOrder) {
+      const base = Array.from({ length }, (_, i) => i);
+      if (length <= 1) return base;
+      const prevKey = Array.isArray(prevOrder) ? prevOrder.join(",") : "";
+      for (let t = 0; t < 20; t++) {
+        const shuffled = fisherYatesShuffle(base);
+        if (shuffled.join(",") !== prevKey) return shuffled;
+      }
+      return base.slice(1).concat(base[0]);
+    }
+
+    // Đảo thứ tự 4 đáp án A/B/C/D cho mỗi câu Phần I (12 câu), đảm bảo phân bố đều A, B, C, D
+    function generateBalancedMcqOptOrder(sec, prevOptOrder) {
+      const n = sec.mcq.length;
+      const minPerLetter = Math.max(1, Math.floor(n / 4) - 1);
+      const maxPerLetter = Math.ceil(n / 4) + 1;
+
+      for (let attempt = 0; attempt < 80; attempt++) {
+        const orderMap = {};
+        const counts = [0, 0, 0, 0];
+        let diffFromPrev = 0;
+        sec.mcq.forEach((q) => {
+          const perm = fisherYatesShuffle([0, 1, 2, 3]);
+          orderMap[q.id] = perm;
+          const correctPos = perm.indexOf(q.correct);
+          if (correctPos >= 0) counts[correctPos]++;
+          if (!prevOptOrder || !prevOptOrder[q.id] || prevOptOrder[q.id].join(",") !== perm.join(",")) {
+            diffFromPrev++;
+          }
+        });
+        const minCount = Math.min(...counts);
+        const maxCount = Math.max(...counts);
+        if (minCount >= minPerLetter && maxCount <= maxPerLetter && diffFromPrev >= Math.ceil(n / 2)) {
+          return orderMap;
+        }
+      }
+      // Fallback rải đều 4 vị trí A, B, C, D
+      const targetPool = [];
+      for (let i = 0; i < n; i++) targetPool.push(i % 4);
+      const targetPositions = fisherYatesShuffle(targetPool);
+      const orderMap = {};
+      sec.mcq.forEach((q, idx) => {
+        const wrongOrigs = fisherYatesShuffle([0, 1, 2, 3].filter((i) => i !== q.correct));
+        const perm = [];
+        let wPtr = 0;
+        for (let pos = 0; pos < 4; pos++) {
+          perm[pos] = pos === targetPositions[idx] ? q.correct : wrongOrigs[wPtr++];
+        }
+        orderMap[q.id] = perm;
+      });
+      return orderMap;
+    }
+
+    function safeGetJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSetJSON(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {
+        console.error("Lỗi lưu localStorage:", e);
+      }
+    }
+
+    function createEmptySectionState(sec, prevState) {
+      return {
+        mcq: {},
+        tf: {},
+        short: {},
+        mcqQOrder: shuffleIndicesDifferent(sec.mcq.length, prevState && prevState.mcqQOrder),
+        tfQOrder: shuffleIndicesDifferent(sec.tf.length, prevState && prevState.tfQOrder),
+        shortQOrder: shuffleIndicesDifferent(sec.short.length, prevState && prevState.shortQOrder),
+        mcqOptOrder: generateBalancedMcqOptOrder(sec, prevState && prevState.mcqOptOrder),
+        attempt: prevState && prevState.attempt ? prevState.attempt + 1 : 1,
+        graded: false,
+        score: null,
+        syncStatus: "",
+      };
+    }
+
+    function initStates() {
+      const saved = safeGetJSON(STORAGE_KEYS.BAI7_SECTIONS, {});
+      SECTIONS.forEach((sec) => {
+        const s = saved[sec.id];
+        if (
+          s &&
+          Array.isArray(s.mcqQOrder) &&
+          s.mcqQOrder.length === sec.mcq.length &&
+          Array.isArray(s.tfQOrder) &&
+          s.tfQOrder.length === sec.tf.length &&
+          Array.isArray(s.shortQOrder) &&
+          s.shortQOrder.length === sec.short.length &&
+          s.mcqOptOrder
+        ) {
+          if (!s.attempt) s.attempt = 1;
+          sectionStates[sec.id] = s;
+        } else {
+          sectionStates[sec.id] = createEmptySectionState(sec, null);
+        }
+      });
+      persistStates();
+    }
+
+    function persistStates() {
+      safeSetJSON(STORAGE_KEYS.BAI7_SECTIONS, sectionStates);
+    }
+
+    // =========================================================
+    // 4. STUDENT INFO SYNC (ĐỒNG BỘ VỚI index.html)
+    // =========================================================
+    const studentNameInput = document.getElementById("studentName");
+    const studentClassInput = document.getElementById("studentClass");
+    const savedBadge = document.getElementById("savedBadge");
+
+    function loadStudentInfo() {
+      const info = safeGetJSON(STORAGE_KEYS.STUDENT, {});
+      studentNameInput.value = info.name || info.hoTen || "";
+      studentClassInput.value = info.className || info.lop || "";
+      updateSavedBadge();
+    }
+
+    function saveStudentInfo() {
+      const name = studentNameInput.value.trim();
+      const className = studentClassInput.value.trim().toUpperCase();
+      safeSetJSON(STORAGE_KEYS.STUDENT, {
+        name,
+        className,
+        hoTen: name,
+        lop: className,
+      });
+      updateSavedBadge();
+    }
+
+    function updateSavedBadge() {
+      const ok = studentNameInput.value.trim().length > 0 && studentClassInput.value.trim().length > 0;
+      savedBadge.classList.toggle("hidden", !ok);
+      savedBadge.classList.toggle("inline-flex", ok);
+    }
+
+    studentNameInput.addEventListener("input", saveStudentInfo);
+    studentClassInput.addEventListener("input", () => {
+      studentClassInput.value = studentClassInput.value.toUpperCase();
+      saveStudentInfo();
+    });
+
+    // =========================================================
+    // 5. TOAST, MODAL, CỠ CHỮ & PHÓNG TO HÌNH VẼ
+    // =========================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    const infoModal = document.getElementById("infoModal");
+    const infoModalTitle = document.getElementById("infoModalTitle");
+    const infoModalBody = document.getElementById("infoModalBody");
+    const closeInfoModalBtn = document.getElementById("closeInfoModalBtn");
+
+    function closeInfoModalAndFocus() {
+      infoModal.classList.add("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      const target = !studentNameInput.value.trim() ? studentNameInput : studentClassInput;
+      target.focus();
+      studentNameInput.classList.add("input-highlight");
+      studentClassInput.classList.add("input-highlight");
+      setTimeout(() => {
+        studentNameInput.classList.remove("input-highlight");
+        studentClassInput.classList.remove("input-highlight");
+      }, 2400);
+    }
+
+    closeInfoModalBtn.addEventListener("click", closeInfoModalAndFocus);
+    infoModal.addEventListener("click", (e) => {
+      if (e.target === infoModal) closeInfoModalAndFocus();
+    });
+
+    function showMissingInfoModal() {
+      infoModalTitle.textContent = "Chưa nhập Họ tên hoặc Lớp";
+      infoModalBody.innerHTML =
+        "<p>Em hãy nhập đầy đủ <strong>Họ và tên</strong> và <strong>Lớp</strong> ở phía trên trước khi nộp bài để hệ thống lưu điểm chính xác vào bảng điểm của giáo viên nhé!</p>";
+      infoModal.classList.remove("hidden");
+    }
+
+    // Tăng/giảm cỡ chữ trên điện thoại
+    let fontScale = Number(localStorage.getItem("toan12_font_scale")) || 1;
+    fontScale = Math.min(1.25, Math.max(0.9, fontScale));
+
+    function applyFontScale() {
+      document.documentElement.style.setProperty("--quiz-scale", fontScale.toFixed(2));
+      const label = document.getElementById("fontScaleLabel");
+      if (label) label.textContent = `${Math.round(fontScale * 100)}%`;
+      try {
+        localStorage.setItem("toan12_font_scale", fontScale.toFixed(2));
+      } catch (e) {}
+    }
+
+    document.getElementById("fontDecBtn").addEventListener("click", () => {
+      fontScale = Math.max(0.9, Math.round((fontScale - 0.1) * 100) / 100);
+      applyFontScale();
+    });
+
+    document.getElementById("fontIncBtn").addEventListener("click", () => {
+      fontScale = Math.min(1.25, Math.round((fontScale + 0.1) * 100) / 100);
+      applyFontScale();
+    });
+
+    // Chạm phóng to hình vẽ SVG
+    const svgZoomModal = document.getElementById("svgZoomModal");
+    const svgZoomBody = document.getElementById("svgZoomBody");
+    const closeSvgZoomBtn = document.getElementById("closeSvgZoomBtn");
+
+    function openSvgZoom(svgEl) {
+      if (!svgEl) return;
+      const cloned = svgEl.cloneNode(true);
+      cloned.removeAttribute("class");
+      cloned.style.width = "100%";
+      cloned.style.maxWidth = "640px";
+      cloned.style.height = "auto";
+      svgZoomBody.innerHTML = "";
+      svgZoomBody.appendChild(cloned);
+      svgZoomModal.classList.remove("hidden");
+    }
+
+    function closeSvgZoom() {
+      svgZoomModal.classList.add("hidden");
+    }
+
+    closeSvgZoomBtn.addEventListener("click", closeSvgZoom);
+    svgZoomModal.addEventListener("click", (e) => {
+      if (e.target === svgZoomModal) closeSvgZoom();
+    });
+
+    function bindSvgZoomHandlers(container) {
+      container.querySelectorAll(".svg-box svg, .svg-zoomable svg").forEach((svgEl) => {
+        svgEl.style.cursor = "zoom-in";
+        svgEl.setAttribute("title", "Chạm để phóng to hình vẽ");
+        svgEl.addEventListener("click", () => openSvgZoom(svgEl));
+      });
+    }
+
+    // =========================================================
+    // 6. KATEX RENDERER
+    // =========================================================
+    function renderMath(container) {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(container || document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false },
+          ],
+          throwOnError: false,
+        });
+      }
+    }
+
+    // =========================================================
+    // 7. OVERALL SUMMARY & SYNC TO index.html
+    // =========================================================
+    function updateOverallSummary() {
+      const gradedScores = SECTIONS
+        .map((s) => sectionStates[s.id].score)
+        .filter((v) => v !== null && v !== undefined);
+
+      const avgEl = document.getElementById("headerAvgScore");
+      const countEl = document.getElementById("headerProgressCount");
+      const syncText = document.getElementById("syncSummaryText");
+
+      if (countEl) countEl.textContent = `${gradedScores.length}/${SECTIONS.length} mục`;
+
+      const progress = safeGetJSON(STORAGE_KEYS.PROGRESS, {});
+      const scores = safeGetJSON(STORAGE_KEYS.SCORES, {});
+
+      if (gradedScores.length > 0) {
+        const avg = gradedScores.reduce((a, b) => a + b, 0) / gradedScores.length;
+        const avgRounded = Number(avg.toFixed(1));
+        if (avgEl) avgEl.textContent = avgRounded.toFixed(1);
+        if (syncText) {
+          syncText.textContent = `Em đã hoàn thành ${gradedScores.length}/${SECTIONS.length} mục với điểm trung bình ${avgRounded.toFixed(1)}/10đ. Kết quả đã được đồng bộ lên Trang chủ.`;
+        }
+        progress[LESSON_ID] = avgRounded;
+        scores[LESSON_ID] = avgRounded;
+      } else {
+        if (avgEl) avgEl.textContent = "--";
+        if (syncText) {
+          syncText.textContent = "Hoàn thành từng mục để hệ thống tự động tính điểm trung bình và lưu vào Trang chủ.";
+        }
+        delete progress[LESSON_ID];
+        delete scores[LESSON_ID];
+      }
+
+      safeSetJSON(STORAGE_KEYS.PROGRESS, progress);
+      safeSetJSON(STORAGE_KEYS.SCORES, scores);
+    }
+
+    // =========================================================
+    // 8. RENDER TABS
+    // =========================================================
+    function renderTabs() {
+      const container = document.getElementById("sectionTabs");
+      if (!container) return;
+
+      container.innerHTML = SECTIONS.map((sec) => {
+        const st = sectionStates[sec.id];
+        const isActive = sec.id === activeSectionId;
+        const badge = st.graded
+          ? `<span class="ml-1.5 px-2 py-0.5 rounded-full text-[11px] font-bold ${
+              isActive
+                ? "bg-white/20 text-white"
+                : "bg-emerald-50 text-emerald-700 border border-emerald-200"
+            }">${st.score.toFixed(1)}đ</span>`
+          : `<span class="ml-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium ${
+              isActive ? "bg-white/15 text-blue-100" : "bg-slate-100 text-slate-500"
+            }">Chưa làm</span>`;
+
+        return `
+          <button
+            type="button"
+            data-sec="${sec.id}"
+            class="shrink-0 inline-flex items-center px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer ${
+              isActive
+                ? "bg-royal text-white shadow-sm"
+                : "bg-slate-50 text-slate-700 hover:bg-blue-50 hover:text-royal"
+            }"
+          >
+            <span>${sec.shortTitle}</span>
+            ${badge}
+          </button>
+        `;
+      }).join("");
+
+      container.querySelectorAll("button[data-sec]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeSectionId = btn.getAttribute("data-sec");
+          renderTabs();
+          renderActiveSection();
+          window.scrollTo({ top: 160, behavior: "smooth" });
+        });
+      });
+    }
+
+    // =========================================================
+    // 9. RENDER ACTIVE SECTION (THEORY + 18 QUESTIONS: 12-2-4)
+    // =========================================================
+    function renderActiveSection() {
+      const sec = SECTIONS.find((s) => s.id === activeSectionId);
+      const st = sectionStates[sec.id];
+      const isExpanded = theoryExpanded[sec.id];
+      const secIdx = SECTIONS.findIndex((s) => s.id === activeSectionId);
+      const nextSec = SECTIONS[secIdx + 1] || null;
+
+      // Result Banner
+      let resultBannerHtml = "";
+      if (st.graded) {
+        const isHigh = st.score >= 8.0;
+        const isPass = st.score >= 5.0;
+        const bannerStyle = isHigh
+          ? "bg-emerald-50 border-emerald-300 text-emerald-900"
+          : isPass
+          ? "bg-blue-50 border-blue-300 text-blue-900"
+          : "bg-amber-50 border-amber-300 text-amber-900";
+        const msg = isHigh
+          ? "🎉 Xuất sắc! Em nắm rất vững kiến thức mục này!"
+          : isPass
+          ? "👍 Khá tốt! Em có thể xem lời giải và làm lại (đảo đề mới) để đạt điểm tối đa nhé."
+          : "💪 Cố gắng lên nhé! Em hãy xem lời giải chi tiết bên dưới rồi bấm Làm lại để luyện thêm.";
+
+        const syncLine = st.syncStatus || "✓ Đã lưu điểm vào trình duyệt và gửi lên sheet Bài 7.";
+
+        resultBannerHtml = `
+          <div id="resultBanner" class="rounded-2xl border-2 p-4 sm:p-5 ${bannerStyle} flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider opacity-80">Kết quả ${sec.shortTitle} • Lần làm thứ ${st.attempt || 1}</p>
+              <p class="text-base sm:text-lg font-extrabold mt-0.5">${msg}</p>
+              <p id="bannerSyncStatus" class="text-xs mt-1 font-medium opacity-90">${syncLine}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
+              <div class="px-5 py-2.5 rounded-xl bg-white/85 border border-current/15 text-center">
+                <span class="text-2xl sm:text-3xl font-extrabold">${st.score.toFixed(2).replace(/\.00$/, ".0")}</span>
+                <span class="text-sm font-bold opacity-75"> / 10đ</span>
+              </div>
+              <button
+                id="bannerRetryBtn"
+                type="button"
+                class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white text-sm font-bold shadow-sm transition cursor-pointer"
+              >
+                🔄 Làm lại (Đảo câu hỏi &amp; đáp án)
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // Phần I: Trắc nghiệm nhiều lựa chọn (12 câu, mỗi câu 1/3đ • Tổng 4.0đ)
+      const mcqList = (st.mcqQOrder || sec.mcq.map((_, i) => i)).map((i) => sec.mcq[i]);
+      const mcqHtml = mcqList
+        .map((q, idx) => {
+          const userAns = st.mcq[q.id];
+          const letters = ["A", "B", "C", "D"];
+          const perm = (st.mcqOptOrder && st.mcqOptOrder[q.id]) || [0, 1, 2, 3];
+          const correctPos = perm.indexOf(q.correct);
+
+          const optionsHtml = perm
+            .map((origIdx, dispIdx) => {
+              const opt = q.options[origIdx];
+              const isSelected = userAns === dispIdx;
+              let cls = "border-slate-200 bg-white text-slate-700";
+              if (st.graded) {
+                if (dispIdx === correctPos) {
+                  cls = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold ring-1 ring-emerald-400";
+                } else if (isSelected && dispIdx !== correctPos) {
+                  cls = "border-rose-400 bg-rose-50 text-rose-800 ring-1 ring-rose-300";
+                }
+              } else if (isSelected) {
+                cls = "border-royal bg-blue-50 text-navy font-semibold ring-1 ring-blue-400";
+              }
+              return `
+                <button
+                  type="button"
+                  data-type="mcq"
+                  data-qid="${q.id}"
+                  data-val="${dispIdx}"
+                  class="opt-card ${st.graded ? "locked cursor-default" : "cursor-pointer"} text-left w-full px-3.5 py-3.5 rounded-xl border ${cls} flex items-start gap-3 quiz-opt-text"
+                >
+                  <span class="w-7 h-7 rounded-full shrink-0 flex items-center justify-center text-xs sm:text-sm font-bold ${
+                    isSelected ? "bg-royal text-white" : "bg-slate-100 text-slate-600"
+                  }">${letters[dispIdx]}</span>
+                  <span class="pt-0.5 leading-snug break-words min-w-0 flex-1">${opt}</span>
+                </button>
+              `;
+            })
+            .join("");
+
+          const expHtml = st.graded
+            ? `<div class="mt-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 quiz-exp-text text-slate-700">
+                 <span class="font-bold ${userAns === correctPos ? "text-emerald-700" : "text-rose-600"}">
+                   ${userAns === correctPos ? `✓ Chính xác (+1/3đ) — Đáp án: ${letters[correctPos]}` : `✗ Chưa đúng (Đáp án đúng: ${letters[correctPos]})`}
+                 </span> — ${q.explanation}
+               </div>`
+            : "";
+
+          return `
+            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-5 shadow-xs">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="text-xs sm:text-[13px] font-bold text-royal bg-blue-50 px-2.5 py-0.5 rounded-full">Câu ${idx + 1}</span>
+                <span class="text-[11px] sm:text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">${q.level}</span>
+              </div>
+              <div class="quiz-q-text font-semibold text-slate-800 mb-3">${q.question}</div>
+              ${q.svg ? `<div class="my-3.5"><div class="svg-box">${q.svg}</div><p class="text-[11px] text-center text-slate-400 mt-1">🔍 Chạm vào hình để phóng to</p></div>` : ""}
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${optionsHtml}</div>
+              ${expHtml}
+            </div>
+          `;
+        })
+        .join("");
+
+      // Phần II: Trắc nghiệm Đúng / Sai (2 câu x 1.0đ = 2.0đ)
+      const tfList = (st.tfQOrder || sec.tf.map((_, i) => i)).map((i) => sec.tf[i]);
+      const tfHtml = tfList
+        .map((q, idx) => {
+          const userMap = st.tf[q.id] || {};
+          let rightSubCount = 0;
+          const rowsHtml = q.items
+            .map((item) => {
+              const val = userMap[item.key];
+              if (st.graded && val === item.correct) rightSubCount++;
+
+              const trueCls =
+                val === true
+                  ? st.graded
+                    ? item.correct === true
+                      ? "bg-emerald-600 text-white border-emerald-600"
+                      : "bg-rose-600 text-white border-rose-600"
+                    : "bg-royal text-white border-royal"
+                  : "bg-white text-slate-600 border-slate-300 hover:border-blue-400";
+
+              const falseCls =
+                val === false
+                  ? st.graded
+                    ? item.correct === false
+                      ? "bg-emerald-600 text-white border-emerald-600"
+                      : "bg-rose-600 text-white border-rose-600"
+                    : "bg-royal text-white border-royal"
+                  : "bg-white text-slate-600 border-slate-300 hover:border-blue-400";
+
+              const statusIcon = st.graded
+                ? val === item.correct
+                  ? `<span class="text-emerald-600 font-bold text-xs ml-1">✓</span>`
+                  : `<span class="text-rose-600 font-bold text-xs ml-1">✗ (${item.correct ? "Đúng" : "Sai"})</span>`
+                : "";
+
+              return `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80">
+                  <div class="quiz-opt-text text-slate-800 break-words">
+                    <span class="font-bold text-navy mr-1">${item.key})</span>
+                    <span>${item.text}</span>
+                    ${statusIcon}
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto">
+                    <button
+                      type="button"
+                      data-type="tf"
+                      data-qid="${q.id}"
+                      data-key="${item.key}"
+                      data-val="true"
+                      class="flex-1 sm:flex-none px-4 py-2.5 sm:py-1.5 rounded-xl sm:rounded-lg border text-sm sm:text-xs font-bold transition ${st.graded ? "cursor-default" : "cursor-pointer"} ${trueCls}"
+                    >Đúng</button>
+                    <button
+                      type="button"
+                      data-type="tf"
+                      data-qid="${q.id}"
+                      data-key="${item.key}"
+                      data-val="false"
+                      class="flex-1 sm:flex-none px-4 py-2.5 sm:py-1.5 rounded-xl sm:rounded-lg border text-sm sm:text-xs font-bold transition ${st.graded ? "cursor-default" : "cursor-pointer"} ${falseCls}"
+                    >Sai</button>
+                  </div>
+                </div>
+              `;
+            })
+            .join("");
+
+          const tfPointsMap = [0, 0.1, 0.2, 0.5, 1.0];
+          const earned = tfPointsMap[rightSubCount] || 0;
+          const expHtml = st.graded
+            ? `<div class="mt-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 quiz-exp-text text-slate-700">
+                 <span class="font-bold ${rightSubCount === 4 ? "text-emerald-700" : "text-blue-700"}">
+                   Đúng ${rightSubCount}/4 ý (+${earned}đ)
+                 </span> — ${q.explanation}
+               </div>`
+            : "";
+
+          return `
+            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-5 shadow-xs">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="text-xs sm:text-[13px] font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full">Câu ${sec.mcq.length + idx + 1}</span>
+                <span class="text-[11px] sm:text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">${q.level}</span>
+              </div>
+              <div class="quiz-q-text font-semibold text-slate-800 mb-3">${q.question}</div>
+              ${q.svg ? `<div class="my-3.5"><div class="svg-box">${q.svg}</div><p class="text-[11px] text-center text-slate-400 mt-1">🔍 Chạm vào hình để phóng to</p></div>` : ""}
+              <div class="space-y-2.5">${rowsHtml}</div>
+              ${expHtml}
+            </div>
+          `;
+        })
+        .join("");
+
+      // Phần III: Trắc nghiệm trả lời ngắn (4 câu x 1.0đ = 4.0đ)
+      const shortList = (st.shortQOrder || sec.short.map((_, i) => i)).map((i) => sec.short[i]);
+      const shortHtml = shortList
+        .map((q, idx) => {
+          const val = st.short[q.id] || "";
+          const isCorrect = st.graded && normalizeAnswer(val) === normalizeAnswer(q.answer);
+          const inputCls = st.graded
+            ? isCorrect
+              ? "border-emerald-500 bg-emerald-50 text-emerald-900 font-bold"
+              : "border-rose-400 bg-rose-50 text-rose-800 font-bold"
+            : "border-slate-300 bg-white text-slate-800 focus:border-royal focus:ring-2 focus:ring-blue-500/25";
+
+          const expHtml = st.graded
+            ? `<div class="mt-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 quiz-exp-text text-slate-700">
+                 <span class="font-bold ${isCorrect ? "text-emerald-700" : "text-rose-600"}">
+                   ${isCorrect ? "✓ Chính xác (+1.0đ)" : `✗ Chưa đúng (Đáp án: ${q.answer})`}
+                 </span> — ${q.explanation}
+               </div>`
+            : "";
+
+          return `
+            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-5 shadow-xs">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="text-xs sm:text-[13px] font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full">Câu ${sec.mcq.length + sec.tf.length + idx + 1}</span>
+                <span class="text-[11px] sm:text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">${q.level}</span>
+              </div>
+              <div class="quiz-q-text font-semibold text-slate-800 mb-3">${q.question}</div>
+              ${q.svg ? `<div class="my-3.5"><div class="svg-box">${q.svg}</div><p class="text-[11px] text-center text-slate-400 mt-1">🔍 Chạm vào hình để phóng to</p></div>` : ""}
+              <div class="flex flex-wrap items-center gap-2.5">
+                <label class="text-sm font-semibold text-slate-600">Đáp số:</label>
+                <input
+                  type="text"
+                  maxlength="4"
+                  inputmode="decimal"
+                  data-type="short"
+                  data-qid="${q.id}"
+                  value="${val}"
+                  ${st.graded ? "disabled" : ""}
+                  placeholder="VD: 9"
+                  class="w-36 px-4 py-2.5 rounded-xl border text-center text-lg font-bold tracking-wider focus:outline-none transition ${inputCls}"
+                />
+                <span class="text-xs text-slate-400">(Tối đa 4 ký tự số)</span>
+              </div>
+              ${expHtml}
+            </div>
+          `;
+        })
+        .join("");
+
+      const container = document.getElementById("sectionContent");
+      container.innerHTML = `
+        ${resultBannerHtml}
+
+        <!-- PHẦN A: TÓM TẮT LÝ THUYẾT -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <button
+            id="toggleTheoryBtn"
+            type="button"
+            class="w-full px-5 py-4 bg-slate-50/80 hover:bg-slate-100/80 flex items-center justify-between gap-3 text-left transition cursor-pointer"
+          >
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-royal text-white text-xs font-extrabold flex items-center justify-center">A</span>
+              <div>
+                <h2 class="text-sm sm:text-base font-bold text-navy">${sec.fullTitle} — Tóm tắt lý thuyết</h2>
+                <p class="text-xs text-slate-500">Đọc nhanh kiến thức trọng tâm SGK trước khi làm 18 câu luyện tập</p>
+              </div>
+            </div>
+            <span class="text-slate-500 font-bold text-sm shrink-0">${isExpanded ? "Thu gọn ▲" : "Mở rộng ▼"}</span>
+          </button>
+          <div id="theoryBody" class="${isExpanded ? "block" : "hidden"} px-5 py-4 border-t border-slate-200">
+            ${sec.theoryHtml}
+          </div>
+        </section>
+
+        <!-- PHẦN B: BÀI TẬP TRẮC NGHIỆM -->
+        <section id="quizSectionTop" class="space-y-5">
+          <!-- Thanh thông báo lượt làm & chế độ đảo đề -->
+          <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-blue-50/70 border border-blue-200/80 text-xs sm:text-[13px]">
+            <div class="flex items-center gap-2 font-semibold text-navy">
+              <span class="px-2 py-0.5 rounded-full bg-royal text-white text-[11px] font-bold">Lần làm #${st.attempt || 1}</span>
+              <span>🔀 Câu hỏi &amp; đáp án tự động đảo ngẫu nhiên mỗi lượt làm bài</span>
+            </div>
+            <button
+              id="topShuffleRetryBtn"
+              type="button"
+              class="text-xs font-bold text-amber-700 hover:text-amber-800 bg-amber-100/90 hover:bg-amber-200/80 px-3 py-1 rounded-lg transition cursor-pointer"
+            >
+              🔄 Đổi đề / Làm lại mục này
+            </button>
+          </div>
+
+          <!-- Phần I -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+              <h3 class="text-sm sm:text-base font-extrabold text-navy">Phần I. Trắc nghiệm nhiều lựa chọn (12 câu)</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-royal border border-blue-200">1/3 điểm / câu • Tổng 4.0đ</span>
+            </div>
+            ${mcqHtml}
+          </div>
+
+          <!-- Phần II -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+              <h3 class="text-sm sm:text-base font-extrabold text-indigo-900">Phần II. Trắc nghiệm Đúng / Sai (2 câu)</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">1đ / câu (1 ý: 0,1đ • 2 ý: 0,2đ • 3 ý: 0,5đ • 4 ý: 1đ)</span>
+            </div>
+            ${tfHtml}
+          </div>
+
+          <!-- Phần III -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+              <h3 class="text-sm sm:text-base font-extrabold text-teal-900">Phần III. Trắc nghiệm trả lời ngắn (4 câu)</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200">1.0 điểm / câu • Tổng 4.0đ</span>
+            </div>
+            ${shortHtml}
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+              <button
+                id="gradeBtn"
+                type="button"
+                ${st.graded ? "disabled" : ""}
+                class="w-full sm:w-auto px-5 py-3 sm:py-2.5 rounded-xl text-[15px] sm:text-sm font-bold shadow-sm transition ${
+                  st.graded
+                    ? "bg-slate-200 text-slate-500 cursor-not-allowed"
+                    : "bg-royal hover:bg-blue-700 text-white cursor-pointer"
+                }"
+              >
+                ✓ Nộp bài &amp; Lưu điểm
+              </button>
+              <button
+                id="retryBtn"
+                type="button"
+                class="w-full sm:w-auto px-5 py-3 sm:py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white text-[15px] sm:text-sm font-bold shadow-sm transition cursor-pointer"
+              >
+                🔄 Làm lại mục này (Đảo đề)
+              </button>
+            </div>
+            ${
+              nextSec
+                ? `<button id="nextSecBtn" type="button" class="w-full sm:w-auto px-4 py-3 sm:py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-[15px] sm:text-sm font-semibold transition cursor-pointer">Chuyển sang ${nextSec.shortTitle} →</button>`
+                : `<a href="index.html" class="w-full sm:w-auto text-center px-4 py-3 sm:py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[15px] sm:text-sm font-semibold transition no-underline">Hoàn thành • Về Trang chủ →</a>`
+            }
+          </div>
+        </section>
+      `;
+
+      // Bind toggle theory
+      document.getElementById("toggleTheoryBtn").addEventListener("click", () => {
+        theoryExpanded[sec.id] = !theoryExpanded[sec.id];
+        renderActiveSection();
+      });
+
+      if (!st.graded) {
+        container.querySelectorAll('button[data-type="mcq"]').forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const qid = btn.getAttribute("data-qid");
+            const val = Number(btn.getAttribute("data-val"));
+            st.mcq[qid] = val;
+            persistStates();
+            renderActiveSection();
+          });
+        });
+
+        container.querySelectorAll('button[data-type="tf"]').forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const qid = btn.getAttribute("data-qid");
+            const key = btn.getAttribute("data-key");
+            const val = btn.getAttribute("data-val") === "true";
+            if (!st.tf[qid]) st.tf[qid] = {};
+            st.tf[qid][key] = val;
+            persistStates();
+            renderActiveSection();
+          });
+        });
+
+        container.querySelectorAll('input[data-type="short"]').forEach((inp) => {
+          inp.addEventListener("input", () => {
+            inp.value = inp.value.replace(/[^0-9.,-]/g, "").slice(0, 4);
+            st.short[inp.getAttribute("data-qid")] = inp.value;
+            persistStates();
+          });
+        });
+
+        const gradeBtn = document.getElementById("gradeBtn");
+        if (gradeBtn) gradeBtn.addEventListener("click", () => handleGradeSection(sec));
+      }
+
+      // Bind các nút làm lại (Đảo đề)
+      const doRetry = () => handleRetrySection(sec);
+      const retryBtn = document.getElementById("retryBtn");
+      const bannerRetryBtn = document.getElementById("bannerRetryBtn");
+      const topShuffleRetryBtn = document.getElementById("topShuffleRetryBtn");
+      if (retryBtn) retryBtn.addEventListener("click", doRetry);
+      if (bannerRetryBtn) bannerRetryBtn.addEventListener("click", doRetry);
+      if (topShuffleRetryBtn) topShuffleRetryBtn.addEventListener("click", doRetry);
+
+      const nextBtn = document.getElementById("nextSecBtn");
+      if (nextBtn && nextSec) {
+        nextBtn.addEventListener("click", () => {
+          activeSectionId = nextSec.id;
+          renderTabs();
+          renderActiveSection();
+          window.scrollTo({ top: 180, behavior: "smooth" });
+        });
+      }
+
+      bindSvgZoomHandlers(container);
+      renderMath(container);
+    }
+
+    // =========================================================
+    // 10. RETRY SECTION (LÀM LẠI NHIỀU LẦN — ĐẢO CÂU HỎI & ĐÁP ÁN)
+    // =========================================================
+    function handleRetrySection(sec) {
+      const prev = sectionStates[sec.id];
+      sectionStates[sec.id] = createEmptySectionState(sec, prev);
+      persistStates();
+      updateOverallSummary();
+      renderTabs();
+      renderActiveSection();
+
+      const quizTop = document.getElementById("quizSectionTop");
+      if (quizTop) {
+        quizTop.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      showToast(`🔀 Đã tạo đề mới (Lần #${sectionStates[sec.id].attempt}) — đã đảo câu hỏi và đáp án cho ${sec.shortTitle}!`);
+    }
+
+    function handleRetryAllSections() {
+      SECTIONS.forEach((sec) => {
+        const prev = sectionStates[sec.id];
+        sectionStates[sec.id] = createEmptySectionState(sec, prev);
+      });
+      persistStates();
+      updateOverallSummary();
+      renderTabs();
+      renderActiveSection();
+      window.scrollTo({ top: 180, behavior: "smooth" });
+      showToast("🔀 Đã làm mới và đảo lại toàn bộ câu hỏi & đáp án cho cả 3 mục của Bài 7!");
+    }
+
+    // =========================================================
+    // 11. GRADING (THANG ĐIỂM 4 - 2 - 4) & GOOGLE SHEET SUBMISSION
+    // =========================================================
+    function normalizeAnswer(str) {
+      return String(str || "")
+        .trim()
+        .replace(",", ".")
+        .replace(/^\+/, "");
+    }
+
+    function getScriptUrl() {
+      const appsUrl = (localStorage.getItem("toan12_apps_script_url") || "").trim();
+      const localUrl = (localStorage.getItem("toan12_script_url") || "").trim();
+      const teacherCfg = safeGetJSON(STORAGE_KEYS.TEACHER, {});
+      const teacherUrl = (teacherCfg.scriptUrl || "").trim();
+      return appsUrl || localUrl || teacherUrl || DEFAULT_SCRIPT_URL;
+    }
+
+    function setSyncStatusUI(sec, text, pillText, pillType) {
+      if (sec) {
+        sectionStates[sec.id].syncStatus = text;
+        persistStates();
+      }
+      const bannerStatus = document.getElementById("bannerSyncStatus");
+      if (bannerStatus) bannerStatus.textContent = text;
+
+      const pill = document.getElementById("sheetStatusPill");
+      if (pill) {
+        pill.textContent = pillText;
+        pill.className =
+          "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border " +
+          (pillType === "loading"
+            ? "bg-amber-50 text-amber-700 border-amber-200"
+            : pillType === "error"
+            ? "bg-rose-50 text-rose-700 border-rose-200"
+            : "bg-emerald-50 text-emerald-700 border-emerald-200");
+      }
+    }
+
+    function handleGradeSection(sec) {
+      const name = studentNameInput.value.trim();
+      const cls = studentClassInput.value.trim();
+
+      if (!name || !cls) {
+        showMissingInfoModal();
+        return;
+      }
+
+      const st = sectionStates[sec.id];
+      let p1Score = 0;
+      let p2Score = 0;
+      let p3Score = 0;
+
+      // Phần I: 12 câu, tổng 4.0đ (mỗi câu 1/3 điểm)
+      let p1Correct = 0;
+      sec.mcq.forEach((q) => {
+        const perm = (st.mcqOptOrder && st.mcqOptOrder[q.id]) || [0, 1, 2, 3];
+        const correctPos = perm.indexOf(q.correct);
+        if (st.mcq[q.id] === correctPos) p1Correct++;
+      });
+      p1Score = Math.round(((p1Correct * 4) / sec.mcq.length) * 100) / 100;
+
+      // Phần II: 2 câu x 1.0đ = 2.0đ (1 ý: 0,1đ • 2 ý: 0,2đ • 3 ý: 0,5đ • 4 ý: 1đ)
+      const tfScale = [0, 0.1, 0.2, 0.5, 1.0];
+      sec.tf.forEach((q) => {
+        const u = st.tf[q.id] || {};
+        let c = 0;
+        q.items.forEach((it) => {
+          if (u[it.key] === it.correct) c++;
+        });
+        p2Score += tfScale[c];
+      });
+      p2Score = Math.round(p2Score * 100) / 100;
+
+      // Phần III: 4 câu x 1.0đ = 4.0đ
+      sec.short.forEach((q) => {
+        const u = normalizeAnswer(st.short[q.id]);
+        const ans = normalizeAnswer(q.answer);
+        if (u !== "" && u === ans) p3Score += 1.0;
+      });
+      p3Score = Math.round(p3Score * 100) / 100;
+
+      const total = Math.round((p1Score + p2Score + p3Score) * 100) / 100;
+      st.score = total;
+      st.graded = true;
+      st.syncStatus = "⏳ Đang gửi điểm lên Google Sheet...";
+      persistStates();
+
+      // Lưu lịch sử làm bài (đồng bộ với index.html)
+      const history = safeGetJSON(STORAGE_KEYS.HISTORY, []);
+      history.push({
+        lessonId: LESSON_ID,
+        lessonTitle: `${LESSON_TITLE} (${sec.shortTitle})`,
+        studentName: name,
+        studentClass: cls,
+        score: st.score,
+        timestamp: new Date().toLocaleString("vi-VN", {
+          hour: "2-digit",
+          minute: "2-digit",
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+        }),
+      });
+      safeSetJSON(STORAGE_KEYS.HISTORY, history);
+
+      updateOverallSummary();
+      renderTabs();
+      renderActiveSection();
+
+      const banner = document.getElementById("resultBanner");
+      if (banner) banner.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      // Gửi điểm lên Google Sheet (sheet riêng "Bài 7")
+      const detailText = `Lần ${st.attempt || 1} | P1: ${p1Score}/4đ | P2: ${p2Score}/2đ | P3: ${p3Score}/4đ`;
+      submitToGoogleSheet(sec, sec.shortTitle, st.score, detailText);
+    }
+
+    async function submitToGoogleSheet(secObj, sectionTitle, scoreVal, detailText) {
+      const scriptUrl = getScriptUrl();
+      const hoTen = studentNameInput.value.trim();
+      const lop = studentClassInput.value.trim();
+      if (!scriptUrl || !hoTen || !lop) return;
+
+      setSyncStatusUI(secObj, "⏳ Đang gửi điểm lên Google Sheet...", "⏳ Đang gửi...", "loading");
+
+      const payload = {
+        hoTen,
+        lop,
+        baiHoc: "Bài 7",
+        muc: sectionTitle,
+        diem: scoreVal,
+        chiTiet: detailText,
+      };
+
+      try {
+        await fetch(scriptUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload),
+        });
+        setSyncStatusUI(
+          secObj,
+          "✓ Đã gửi điểm lên Google Sheet thành công (Sheet: Bài 7).",
+          "✓ Đã gửi lên Sheet",
+          "success"
+        );
+        showToast(`✓ Đã gửi điểm (${scoreVal}đ) vào sheet Bài 7 thành công!`);
+      } catch (err) {
+        setSyncStatusUI(
+          secObj,
+          "⚠ Đã lưu điểm trên máy, nhưng chưa gửi được lên mạng.",
+          "⚠ Chưa gửi được",
+          "error"
+        );
+        showToast("Đã lưu điểm trên máy, nhưng chưa gửi được lên mạng. Em kiểm tra lại Wi-Fi nhé!");
+      }
+    }
+
+    document.getElementById("syncSheetBtn").addEventListener("click", () => {
+      const name = studentNameInput.value.trim();
+      const cls = studentClassInput.value.trim();
+      if (!name || !cls) {
+        showMissingInfoModal();
+        return;
+      }
+
+      const gradedScores = SECTIONS
+        .map((s) => sectionStates[s.id].score)
+        .filter((v) => v !== null && v !== undefined);
+      if (gradedScores.length === 0) {
+        showToast("Em hãy nộp bài ít nhất 1 mục trước khi gửi điểm tổng hợp nhé!");
+        return;
+      }
+
+      const avg = Number((gradedScores.reduce((a, b) => a + b, 0) / gradedScores.length).toFixed(1));
+      const detail = `Mục 1: ${sectionStates.m1.score ?? "--"}đ | Mục 2: ${sectionStates.m2.score ?? "--"}đ | Mục 3: ${sectionStates.m3.score ?? "--"}đ`;
+      submitToGoogleSheet(null, `Tổng hợp (${gradedScores.length}/3 mục)`, avg, detail);
+    });
+
+    // Sự kiện nút Làm lại cả Bài 7 (dùng hộp xác nhận trực tiếp, không dùng confirm)
+    const retryAllBtn = document.getElementById("retryAllBtn");
+    const retryAllConfirmBox = document.getElementById("retryAllConfirmBox");
+    const cancelRetryAllBtn = document.getElementById("cancelRetryAllBtn");
+    const confirmRetryAllBtn = document.getElementById("confirmRetryAllBtn");
+
+    retryAllBtn.addEventListener("click", () => {
+      retryAllConfirmBox.classList.remove("hidden");
+    });
+    cancelRetryAllBtn.addEventListener("click", () => {
+      retryAllConfirmBox.classList.add("hidden");
+    });
+    confirmRetryAllBtn.addEventListener("click", () => {
+      retryAllConfirmBox.classList.add("hidden");
+      handleRetryAllSections();
+    });
+
+    // =========================================================
+    // 12. INITIALIZATION
+    // =========================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      applyFontScale();
+      initStates();
+      loadStudentInfo();
+      updateOverallSummary();
+      renderTabs();
+      renderActiveSection();
+
+      window.addEventListener("load", () => renderMath(document.body));
+    });
+  </script>
+</body>
+</html>
