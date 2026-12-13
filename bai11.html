@@ -1,0 +1,2515 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 11. Nguyên hàm | Toán 12 KNTT</title>
+
+  <!-- Google Fonts: Be Vietnam Pro & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: '#1e3a8a',
+            royal: '#2563eb',
+            pagebg: '#f4f6fa',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- KaTeX CDN for crisp math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --quiz-scale: 1;
+    }
+
+    body {
+      background-color: #f4f6fa;
+      color: #1e293b;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .opt-card {
+      transition: all 0.16s ease;
+    }
+    .opt-card:hover:not(.locked) {
+      border-color: #93c5fd;
+      background-color: #eff6ff;
+    }
+
+    /* Font chữ tối ưu trên điện thoại & điều chỉnh được bằng A-/A+ */
+    .quiz-q-text {
+      font-size: calc(15.5px * var(--quiz-scale));
+      line-height: 1.62;
+    }
+    .quiz-opt-text {
+      font-size: calc(15px * var(--quiz-scale));
+      line-height: 1.5;
+    }
+    .quiz-theory-text {
+      font-size: calc(14.5px * var(--quiz-scale));
+      line-height: 1.65;
+    }
+    .quiz-exp-text {
+      font-size: calc(14px * var(--quiz-scale));
+      line-height: 1.55;
+    }
+
+    @media (min-width: 640px) {
+      .quiz-q-text { font-size: calc(16px * var(--quiz-scale)); }
+      .quiz-opt-text { font-size: calc(15.5px * var(--quiz-scale)); }
+      .quiz-theory-text { font-size: calc(15px * var(--quiz-scale)); }
+    }
+
+    .katex {
+      font-size: 1.05em;
+    }
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      max-width: 100%;
+      padding: 4px 0;
+    }
+
+    /* Bảng công thức nguyên hàm gọn đẹp, cuộn mượt trên điện thoại */
+    .formula-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+    }
+    .formula-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: calc(13.5px * var(--quiz-scale));
+      min-width: 320px;
+    }
+    .formula-table th,
+    .formula-table td {
+      padding: 8px 12px;
+      border: 1px solid #e2e8f0;
+      text-align: center;
+    }
+    .formula-table thead th {
+      background-color: #eff6ff;
+      color: #1e3a8a;
+      font-weight: 700;
+    }
+
+    /* Khung hình vẽ SVG sắc nét + hỗ trợ chạm phóng to */
+    .svg-box {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+    }
+    .svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .svg-zoomable {
+      position: relative;
+      cursor: zoom-in;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .svg-zoomable:hover {
+      border-color: #60a5fa;
+      box-shadow: 0 4px 14px -4px rgba(37, 99, 235, 0.18);
+    }
+
+    /* Tránh Safari iPhone tự zoom khi chạm vào ô nhập liệu */
+    input[type="text"] {
+      font-size: 16px;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.35); }
+      50% { box-shadow: 0 0 0 5px rgba(239, 68, 68, 0.12); }
+    }
+    .input-highlight {
+      border-color: #ef4444 !important;
+      animation: pulseRing 1.2s ease-in-out 2;
+    }
+  </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col">
+
+  <!-- =========================================================
+       1. TOP HEADER BANNER
+       ========================================================= -->
+  <header class="w-full bg-gradient-to-r from-[#1e3a8a] to-[#2563eb] text-white shadow-md">
+    <div class="max-w-[1120px] mx-auto px-3.5 sm:px-6 py-4 sm:py-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3.5">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <a
+              href="index.html"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/20 text-xs sm:text-sm font-semibold text-white transition no-underline"
+            >
+              <span>← Trang chủ</span>
+            </a>
+            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.05em] text-blue-100/95">
+              TRƯỜNG TRUNG CẤP KỸ THUẬT VÂN PHONG
+            </span>
+          </div>
+          <h1 class="text-[19px] sm:text-[24px] md:text-[26px] font-extrabold tracking-tight leading-snug text-white">
+            Bài 11. Nguyên hàm
+          </h1>
+          <p class="text-xs sm:text-sm text-blue-100/90 mt-0.5">
+            Chương IV • Toán 12 – Kết nối tri thức với cuộc sống (Tập 2 • Trang 5 – 11)
+          </p>
+        </div>
+
+        <!-- Overall Lesson Progress & Score Badge -->
+        <div class="flex items-center gap-3 self-start md:self-center">
+          <div class="px-4 py-2 rounded-xl bg-white/15 border border-white/25 backdrop-blur-sm text-left md:text-right">
+            <p class="text-[11px] text-blue-100 font-medium">Điểm TB Bài 11</p>
+            <p class="text-lg font-extrabold text-white leading-tight">
+              <span id="headerAvgScore">--</span><span class="text-xs font-semibold text-blue-100"> / 10đ</span>
+              <span class="ml-1.5 text-xs font-semibold px-2 py-0.5 rounded-full bg-white/20" id="headerProgressCount">0/3 mục</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN CONTENT
+       ========================================================= -->
+  <main class="flex-1 w-full max-w-[1120px] mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-5">
+
+    <!-- =======================================================
+         2. STUDENT INFORMATION BAR
+         ======================================================= -->
+    <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3.5 sm:p-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 text-royal flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-[15px] sm:text-base font-bold text-slate-800">Thông tin học sinh</h2>
+              <span
+                id="savedBadge"
+                class="hidden items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                </svg>
+                Đã tự động lưu
+              </span>
+            </div>
+            <p class="text-xs sm:text-[13px] text-slate-500 mt-0.5">
+              Tự động đồng bộ với Trang chủ và gửi điểm vào sheet <strong>Bài 11</strong> trên Google Sheet khi nộp bài.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
+          <input
+            id="studentName"
+            type="text"
+            placeholder="Họ và tên học sinh..."
+            class="w-full sm:w-64 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-base text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-royal transition"
+          />
+          <input
+            id="studentClass"
+            type="text"
+            placeholder="Lớp (VD: 12A1...)"
+            class="w-full sm:w-44 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-base font-medium uppercase text-slate-800 placeholder-slate-400 placeholder:normal-case focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-royal transition"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         3. SECTION NAVIGATION TABS + CỠ CHỮ CHO ĐIỆN THOẠI (STICKY)
+         ======================================================= -->
+    <nav class="sticky top-2 z-30 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200 shadow-sm p-2">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div id="sectionTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0">
+          <!-- Rendered by JS -->
+        </div>
+        <!-- Nút chỉnh cỡ chữ tiện lợi trên điện thoại -->
+        <div class="flex items-center justify-between sm:justify-end gap-2 px-1 pt-1.5 sm:pt-0 border-t sm:border-t-0 border-slate-100 shrink-0">
+          <span class="text-xs font-medium text-slate-500 sm:hidden">Cỡ chữ trên màn hình:</span>
+          <div class="inline-flex items-center rounded-xl bg-slate-100 p-0.5 border border-slate-200">
+            <button
+              id="fontDecBtn"
+              type="button"
+              title="Giảm cỡ chữ"
+              class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-700 hover:bg-white transition cursor-pointer"
+            >A−</button>
+            <span id="fontScaleLabel" class="px-2 text-[11px] font-bold text-navy select-none">100%</span>
+            <button
+              id="fontIncBtn"
+              type="button"
+              title="Tăng cỡ chữ"
+              class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-700 hover:bg-white transition cursor-pointer"
+            >A+</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- =======================================================
+         4. ACTIVE SUBSECTION CONTAINER (THEORY + 18 QUESTIONS)
+         ======================================================= -->
+    <div id="sectionContent" class="space-y-5">
+      <!-- Rendered dynamically by JS -->
+    </div>
+
+    <!-- =======================================================
+         5. OVERALL LESSON SUMMARY & GOOGLE SHEET SYNC BAR
+         ======================================================= -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h3 class="text-sm sm:text-base font-bold text-slate-800 flex flex-wrap items-center gap-2">
+            <span>Tổng kết Bài 11 &amp; Đồng bộ Google Sheet</span>
+            <span id="sheetStatusPill" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              ● Đã kết nối Sheet
+            </span>
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1" id="syncSummaryText">
+            Hoàn thành từng mục để hệ thống tự động tính điểm trung bình và lưu vào Trang chủ.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            id="retryAllBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white text-sm font-bold shadow-sm transition cursor-pointer"
+          >
+            <span>🔄 Làm lại cả Bài 11 (Đảo đề)</span>
+          </button>
+          <button
+            id="syncSheetBtn"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-sm font-semibold shadow-sm transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
+            </svg>
+            <span>Gửi lại điểm tổng hợp</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Xác nhận làm lại cả bài (không dùng confirm) -->
+      <div id="retryAllConfirmBox" class="hidden mt-3.5 p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <span class="text-xs sm:text-sm font-medium text-amber-900">
+          Em có muốn làm lại toàn bộ 3 mục của Bài 11 với bộ câu hỏi và đáp án được đảo mới hoàn toàn không?
+        </span>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="cancelRetryAllBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 cursor-pointer">Huỷ</button>
+          <button id="confirmRetryAllBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white cursor-pointer">Đồng ý làm lại</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full border-t border-slate-200/80 bg-white/70 mt-6">
+    <div class="max-w-[1120px] mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>© 2026 Trường Trung cấp Kỹ thuật Vân Phong • Toán 12 Kết nối tri thức</span>
+      <span>Bài 11: Nguyên hàm (54 câu luyện tập)</span>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL: NHẮC NHẬP THÔNG TIN HỌC SINH (KHÔNG DÙNG alert)
+       ========================================================= -->
+  <div id="infoModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[2px]">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md p-6">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+          </svg>
+        </div>
+        <div class="flex-1">
+          <h3 id="infoModalTitle" class="font-bold text-slate-800 text-base">Chưa nhập thông tin học sinh</h3>
+          <div id="infoModalBody" class="text-sm text-slate-600 mt-1.5 space-y-2"></div>
+        </div>
+      </div>
+      <div class="mt-5 flex justify-end">
+        <button
+          id="closeInfoModalBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-royal hover:bg-blue-700 text-white text-sm font-semibold transition cursor-pointer"
+        >
+          Nhập thông tin ngay
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: PHÓNG TO HÌNH VẼ / ĐỒ THỊ TRÊN ĐIỆN THOẠI
+       ========================================================= -->
+  <div id="svgZoomModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-900/75 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <span class="text-sm font-bold text-navy">🔍 Xem rõ hình minh hoạ / Đồ thị</span>
+        <button
+          id="closeSvgZoomBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition cursor-pointer"
+        >
+          ✕ Đóng
+        </button>
+      </div>
+      <div id="svgZoomBody" class="p-4 sm:p-6 overflow-auto flex items-center justify-center bg-white"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-lg"></div>
+
+  <!-- =========================================================
+       JAVASCRIPT: DATA, SVGs, GRADING (4-2-4), RETRY & SHEET SYNC
+       ========================================================= -->
+  <script>
+    // =========================================================
+    // 0. CẤU HÌNH GOOGLE APPS SCRIPT & LOCALSTORAGE
+    // =========================================================
+    const DEFAULT_SCRIPT_URL =
+      "https://script.google.com/macros/s/AKfycbxaPbm3T1Oo_lBM0-lbz_ess_wTcw6jXq2-sbiIOiGxSKzYg7s--xu485bi7j5f1GIwPA/exec";
+
+    const LESSON_ID = "bai11";
+    const LESSON_TITLE = "Bài 11. Nguyên hàm";
+
+    const STORAGE_KEYS = {
+      STUDENT: "toan12_student_info",
+      PROGRESS: "toan12_progress",
+      SCORES: "toan12_scores",
+      HISTORY: "toan12_history",
+      TEACHER: "toan12_teacher_config",
+      BAI11_SECTIONS: "toan12_bai11_sections_v1",
+    };
+
+    // =========================================================
+    // 1. HÀM VẼ ĐỒ THỊ & SƠ ĐỒ SVG TRỰC QUAN CHO BÀI 11
+    // =========================================================
+    function buildCurvePath(fn, xMin, xMax, ox, oy, sx, sy, yMinPx, yMaxPx, steps = 95) {
+      let d = "";
+      let penDown = false;
+      for (let i = 0; i <= steps; i++) {
+        const x = xMin + ((xMax - xMin) * i) / steps;
+        const y = fn(x);
+        if (!Number.isFinite(y)) {
+          penDown = false;
+          continue;
+        }
+        const px = ox + x * sx;
+        const py = oy - y * sy;
+        if (py >= yMinPx && py <= yMaxPx) {
+          d += `${penDown ? " L " : " M "}${px.toFixed(1)},${py.toFixed(1)}`;
+          penDown = true;
+        } else {
+          penDown = false;
+        }
+      }
+      return d.trim();
+    }
+
+    // 1. Họ đường cong nguyên hàm F(x) = x^2 + C (C = -1, 0, 2) của f(x) = 2x
+    function makeFamilyParabolaSVG() {
+      const ox = 142, oy = 148, sx = 40, sy = 25;
+      const toX = (x) => (ox + x * sx).toFixed(1);
+      const toY = (y) => (oy - y * sy).toFixed(1);
+      const p1 = buildCurvePath((x) => x * x + 2, -2.1, 2.1, ox, oy, sx, sy, 14, 196, 90);
+      const p2 = buildCurvePath((x) => x * x, -2.5, 2.5, ox, oy, sx, sy, 14, 196, 90);
+      const p3 = buildCurvePath((x) => x * x - 1, -2.7, 2.7, ox, oy, sx, sy, 14, 196, 90);
+      return `
+        <svg viewBox="0 0 295 206" class="w-full max-w-[310px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs>
+            <marker id="ar-fp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+            </marker>
+          </defs>
+          <line x1="18" y1="${oy}" x2="278" y2="${oy}" stroke="#1e293b" stroke-width="1.6" marker-end="url(#ar-fp)"/>
+          <line x1="${ox}" y1="196" x2="${ox}" y2="12" stroke="#1e293b" stroke-width="1.6" marker-end="url(#ar-fp)"/>
+          <!-- 3 đường cong họ F(x) = x^2 + C -->
+          <path d="${p1}" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="${p2}" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="${p3}" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Các giao điểm với trục tung Oy -->
+          <circle cx="${toX(0)}" cy="${toY(2)}" r="3.8" fill="#dc2626"/>
+          <circle cx="${toX(0)}" cy="${toY(0)}" r="3.8" fill="#2563eb"/>
+          <circle cx="${toX(0)}" cy="${toY(-1)}" r="3.8" fill="#16a34a"/>
+          <text x="272" y="${oy + 15}" font-size="12.5" font-style="italic" font-weight="700" fill="#1e293b">x</text>
+          <text x="${ox + 8}" y="20" font-size="12.5" font-style="italic" font-weight="700" fill="#1e293b">y</text>
+          <text x="${ox - 13}" y="${oy + 14}" font-size="11" font-weight="700" fill="#334155">O</text>
+          <text x="${ox - 13}" y="${Number(toY(2)) + 4}" font-size="11.5" font-weight="800" fill="#dc2626">2</text>
+          <text x="${ox - 17}" y="${Number(toY(-1)) + 4}" font-size="11.5" font-weight="800" fill="#16a34a">−1</text>
+          <text x="218" y="34" font-size="11" font-weight="800" fill="#dc2626">y = x² + 2</text>
+          <text x="228" y="64" font-size="11" font-weight="800" fill="#2563eb">y = x²</text>
+          <text x="234" y="96" font-size="11" font-weight="800" fill="#16a34a">y = x² − 1</text>
+        </svg>
+      `;
+    }
+
+    // 2. Sơ đồ quan hệ ngược giữa Đạo hàm và Nguyên hàm
+    const dualDiagram = `
+      <svg viewBox="0 0 360 124" class="w-full max-w-[380px] bg-white rounded-xl border border-slate-200 p-2">
+        <defs>
+          <marker id="ar-dd-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+          </marker>
+          <marker id="ar-dd-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+          </marker>
+        </defs>
+        <!-- Hộp trái F(x) + C -->
+        <rect x="16" y="38" width="112" height="48" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <text x="72" y="67" text-anchor="middle" font-size="15" font-weight="800" fill="#1e3a8a">F(x) + C</text>
+        <!-- Hộp phải f(x) -->
+        <rect x="232" y="38" width="112" height="48" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+        <text x="288" y="67" text-anchor="middle" font-size="15" font-weight="800" fill="#166534">f(x)</text>
+        <!-- Mũi tên trên: Lấy đạo hàm -->
+        <path d="M 134 46 Q 180 18 224 44" fill="none" stroke="#2563eb" stroke-width="2.4" marker-end="url(#ar-dd-b)"/>
+        <text x="180" y="22" text-anchor="middle" font-size="11.5" font-weight="800" fill="#2563eb">Đạo hàm: F'(x) = f(x)</text>
+        <!-- Mũi tên dưới: Lấy nguyên hàm -->
+        <path d="M 226 78 Q 180 106 136 80" fill="none" stroke="#16a34a" stroke-width="2.4" marker-end="url(#ar-dd-g)"/>
+        <text x="180" y="112" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803d">Nguyên hàm: ∫ f(x)dx</text>
+      </svg>
+    `;
+
+    // 3. Đồ thị hàm số F(x) = x^2 + ln x + 2 trên (0; +∞) đi qua (1; 3)
+    function makeLogPowerSVG() {
+      const ox = 54, oy = 166, sx = 72, sy = 22;
+      const toX = (x) => (ox + x * sx).toFixed(1);
+      const toY = (y) => (oy - y * sy).toFixed(1);
+      const fn = (x) => x * x + Math.log(x) + 2;
+      const curve = buildCurvePath(fn, 0.08, 2.45, ox, oy, sx, sy, 14, 192, 100);
+      return `
+        <svg viewBox="0 0 280 202" class="w-full max-w-[295px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs>
+            <marker id="ar-lp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+            </marker>
+          </defs>
+          <line x1="22" y1="${oy}" x2="262" y2="${oy}" stroke="#1e293b" stroke-width="1.6" marker-end="url(#ar-lp)"/>
+          <line x1="${ox}" y1="194" x2="${ox}" y2="12" stroke="#1e293b" stroke-width="1.6" marker-end="url(#ar-lp)"/>
+          <!-- Đường gióng điểm (1; 3) -->
+          <line x1="${toX(1)}" y1="${oy}" x2="${toX(1)}" y2="${toY(3)}" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3"/>
+          <line x1="${ox}" y1="${toY(3)}" x2="${toX(1)}" y2="${toY(3)}" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3"/>
+          <path d="${curve}" fill="none" stroke="#2563eb" stroke-width="2.7" stroke-linecap="round"/>
+          <circle cx="${toX(1)}" cy="${toY(3)}" r="4.5" fill="#dc2626"/>
+          <text x="255" y="${oy + 15}" font-size="12.5" font-style="italic" font-weight="700" fill="#1e293b">x</text>
+          <text x="${ox + 8}" y="20" font-size="12.5" font-style="italic" font-weight="700" fill="#1e293b">y</text>
+          <text x="${ox - 14}" y="${oy + 15}" font-size="11" font-weight="700" fill="#334155">O</text>
+          <text x="${toX(1)}" y="${oy + 15}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626">1</text>
+          <text x="${ox - 13}" y="${Number(toY(3)) + 4}" font-size="11.5" font-weight="800" fill="#dc2626">3</text>
+          <text x="${Number(toX(1)) + 10}" y="${Number(toY(3)) + 14}" font-size="11.5" font-weight="800" fill="#dc2626">A(1; 3)</text>
+          <text x="150" y="34" font-size="11" font-weight="800" fill="#2563eb">F(x) = x² + ln x + 2</text>
+        </svg>
+      `;
+    }
+
+    // 4. Đồ thị vận tốc v(t) = 4t + 2 và quãng đường s(t) = 2t^2 + 2t
+    function makeMotionSVG() {
+      const ox = 46, oy = 158, sx = 64, sy = 5.0;
+      const toX = (t) => (ox + t * sx).toFixed(1);
+      const toY = (y) => (oy - y * sy).toFixed(1);
+      const sCurve = buildCurvePath((t) => 2 * t * t + 2 * t, 0, 3.25, ox, oy, sx, sy, 14, 162, 85);
+      return `
+        <svg viewBox="0 0 295 190" class="w-full max-w-[305px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs>
+            <marker id="ar-mot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+            </marker>
+          </defs>
+          <line x1="22" y1="${oy}" x2="278" y2="${oy}" stroke="#1e293b" stroke-width="1.6" marker-end="url(#ar-mot)"/>
+          <line x1="${ox}" y1="176" x2="${ox}" y2="12" stroke="#1e293b" stroke-width="1.6" marker-end="url(#ar-mot)"/>
+          <!-- Đường gióng tại t = 3 -> s(3) = 24 -->
+          <line x1="${toX(3)}" y1="${oy}" x2="${toX(3)}" y2="${toY(24)}" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3"/>
+          <line x1="${ox}" y1="${toY(24)}" x2="${toX(3)}" y2="${toY(24)}" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3"/>
+          <!-- Đường thẳng vận tốc v(t) = 4t + 2 -->
+          <line x1="${toX(0)}" y1="${toY(2)}" x2="${toX(3.3)}" y2="${toY(15.2)}" stroke="#16a34a" stroke-width="2.2" stroke-dasharray="5,3"/>
+          <!-- Đường cong quãng đường s(t) = 2t^2 + 2t -->
+          <path d="${sCurve}" fill="none" stroke="#2563eb" stroke-width="2.7" stroke-linecap="round"/>
+          <circle cx="${toX(3)}" cy="${toY(24)}" r="4.5" fill="#dc2626"/>
+          <circle cx="${toX(0)}" cy="${toY(0)}" r="3.4" fill="#2563eb"/>
+          <text x="272" y="${oy + 15}" font-size="12" font-style="italic" font-weight="700" fill="#1e293b">t (s)</text>
+          <text x="${ox + 8}" y="20" font-size="12" font-style="italic" font-weight="700" fill="#1e293b">s (m)</text>
+          <text x="${ox - 13}" y="${oy + 15}" font-size="11" font-weight="700" fill="#334155">O</text>
+          <text x="${toX(3)}" y="${oy + 15}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626">3</text>
+          <text x="${ox - 16}" y="${Number(toY(24)) + 4}" font-size="11.5" font-weight="800" fill="#dc2626">s(3)</text>
+          <text x="150" y="34" font-size="11" font-weight="800" fill="#2563eb">s(t) = ∫ v(t)dt</text>
+          <text x="210" y="102" font-size="10.5" font-weight="800" fill="#16a34a">v(t) = 4t + 2</text>
+        </svg>
+      `;
+    }
+
+    // 5. Đồ thị y = sin x và y = cos x minh hoạ quan hệ nguyên hàm lượng giác
+    function makeTrigSVG() {
+      const ox = 42, oy = 104, sx = 34, sy = 56;
+      const toX = (x) => (ox + x * sx).toFixed(1);
+      const toY = (y) => (oy - y * sy).toFixed(1);
+      const sinCurve = buildCurvePath((x) => Math.sin(x), -0.4, 6.4, ox, oy, sx, sy, 14, 194, 110);
+      const cosCurve = buildCurvePath((x) => Math.cos(x), -0.4, 6.4, ox, oy, sx, sy, 14, 194, 110);
+      return `
+        <svg viewBox="0 0 295 198" class="w-full max-w-[310px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs>
+            <marker id="ar-tr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+            </marker>
+          </defs>
+          <line x1="18" y1="${oy}" x2="278" y2="${oy}" stroke="#1e293b" stroke-width="1.6" marker-end="url(#ar-tr)"/>
+          <line x1="${ox}" y1="190" x2="${ox}" y2="12" stroke="#1e293b" stroke-width="1.6" marker-end="url(#ar-tr)"/>
+          <!-- Các đường biên y = 1 và y = -1 -->
+          <line x1="24" y1="${toY(1)}" x2="272" y2="${toY(1)}" stroke="#cbd5e1" stroke-width="1.1" stroke-dasharray="4,3"/>
+          <line x1="24" y1="${toY(-1)}" x2="272" y2="${toY(-1)}" stroke="#cbd5e1" stroke-width="1.1" stroke-dasharray="4,3"/>
+          <path d="${sinCurve}" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="${cosCurve}" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5,3" stroke-linecap="round"/>
+          <circle cx="${toX(Math.PI / 2)}" cy="${toY(1)}" r="3.6" fill="#2563eb"/>
+          <circle cx="${toX(0)}" cy="${toY(1)}" r="3.6" fill="#dc2626"/>
+          <text x="272" y="${oy + 15}" font-size="12" font-style="italic" font-weight="700" fill="#1e293b">x</text>
+          <text x="${ox + 8}" y="20" font-size="12" font-style="italic" font-weight="700" fill="#1e293b">y</text>
+          <text x="${ox - 13}" y="${oy + 14}" font-size="11" font-weight="700" fill="#334155">O</text>
+          <text x="${toX(Math.PI / 2)}" y="${oy + 15}" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">π/2</text>
+          <text x="${toX(Math.PI)}" y="${oy + 15}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">π</text>
+          <text x="${ox - 13}" y="${Number(toY(1)) + 4}" font-size="11" font-weight="700" fill="#334155">1</text>
+          <text x="${ox - 17}" y="${Number(toY(-1)) + 4}" font-size="11" font-weight="700" fill="#334155">−1</text>
+          <text x="112" y="34" font-size="11" font-weight="800" fill="#2563eb">y = sin x</text>
+          <text x="194" y="34" font-size="11" font-weight="800" fill="#dc2626">y = cos x</text>
+        </svg>
+      `;
+    }
+
+    // 6. Đồ thị hàm số mũ y = e^x và y = 2e^x
+    function makeExpSVG() {
+      const ox = 114, oy = 166, sx = 54, sy = 26;
+      const toX = (x) => (ox + x * sx).toFixed(1);
+      const toY = (y) => (oy - y * sy).toFixed(1);
+      const eCurve = buildCurvePath((x) => Math.exp(x), -1.8, 1.75, ox, oy, sx, sy, 14, 190, 90);
+      const e2Curve = buildCurvePath((x) => 2 * Math.exp(x), -1.8, 1.1, ox, oy, sx, sy, 14, 190, 90);
+      return `
+        <svg viewBox="0 0 280 198" class="w-full max-w-[295px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs>
+            <marker id="ar-ex" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+            </marker>
+          </defs>
+          <line x1="18" y1="${oy}" x2="262" y2="${oy}" stroke="#1e293b" stroke-width="1.6" marker-end="url(#ar-ex)"/>
+          <line x1="${ox}" y1="190" x2="${ox}" y2="12" stroke="#1e293b" stroke-width="1.6" marker-end="url(#ar-ex)"/>
+          <path d="${eCurve}" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="${e2Curve}" fill="none" stroke="#16a34a" stroke-width="2.3" stroke-dasharray="5,3" stroke-linecap="round"/>
+          <circle cx="${toX(0)}" cy="${toY(1)}" r="3.8" fill="#2563eb"/>
+          <circle cx="${toX(0)}" cy="${toY(2)}" r="3.8" fill="#16a34a"/>
+          <text x="255" y="${oy + 15}" font-size="12" font-style="italic" font-weight="700" fill="#1e293b">x</text>
+          <text x="${ox + 8}" y="20" font-size="12" font-style="italic" font-weight="700" fill="#1e293b">y</text>
+          <text x="${ox - 13}" y="${oy + 15}" font-size="11" font-weight="700" fill="#334155">O</text>
+          <text x="${ox - 13}" y="${Number(toY(1)) + 4}" font-size="11.5" font-weight="800" fill="#2563eb">1</text>
+          <text x="${ox - 13}" y="${Number(toY(2)) + 4}" font-size="11.5" font-weight="800" fill="#16a34a">2</text>
+          <text x="206" y="42" font-size="11.5" font-weight="800" fill="#2563eb">y = eˣ</text>
+          <text x="150" y="28" font-size="11.5" font-weight="800" fill="#16a34a">y = 2eˣ</text>
+        </svg>
+      `;
+    }
+
+    const SVGS = {
+      familyParabola: makeFamilyParabolaSVG(),
+      dualDiagram,
+      logPower: makeLogPowerSVG(),
+      motion: makeMotionSVG(),
+      trig: makeTrigSVG(),
+      exp: makeExpSVG(),
+    };
+
+    // =========================================================
+    // 2. DỮ LIỆU 3 MỤC CỦA BÀI 11 (54 CÂU CHUẨN 12-2-4 / MỤC)
+    // =========================================================
+    const SECTIONS = [
+      // -------------------------------------------------------
+      // MỤC 1: KHÁI NIỆM VÀ TÍNH CHẤT CƠ BẢN CỦA NGUYÊN HÀM
+      // -------------------------------------------------------
+      {
+        id: "m1",
+        shortTitle: "Mục 1. Khái niệm nguyên hàm",
+        fullTitle: "1. Khái niệm và tính chất cơ bản của nguyên hàm",
+        theoryHtml: `
+          <div class="space-y-3 quiz-theory-text text-slate-700">
+            <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/80">
+              <p class="font-bold text-navy mb-1.5">1. Định nghĩa và họ nguyên hàm:</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li>Cho hàm số $f(x)$ xác định trên khoảng (đoạn, nửa khoảng) $K$. Hàm số $F(x)$ gọi là <strong>một nguyên hàm</strong> của $f(x)$ trên $K$ nếu:
+                  $$F'(x) = f(x) \\quad \\text{với mọi } x \\in K$$
+                </li>
+                <li>Nếu $F(x)$ là một nguyên hàm của $f(x)$ trên $K$ thì mọi nguyên hàm của $f(x)$ trên $K$ đều có dạng $F(x) + C$ ($C \\in \\mathbb{R}$ là hằng số).</li>
+                <li><strong>Kí hiệu họ nguyên hàm:</strong> $\\; \\displaystyle\\int f(x)\\,\\mathrm{d}x = F(x) + C$.</li>
+              </ul>
+            </div>
+            <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80">
+              <p class="font-bold text-emerald-800 mb-1.5">2. Tính chất cơ bản của nguyên hàm:</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li>$\\displaystyle\\int k\\,f(x)\\,\\mathrm{d}x = k\\int f(x)\\,\\mathrm{d}x$ (với mọi hằng số $k \\ne 0$).</li>
+                <li>$\\displaystyle\\int \\big[f(x) + g(x)\\big]\\,\\mathrm{d}x = \\int f(x)\\,\\mathrm{d}x + \\int g(x)\\,\\mathrm{d}x$.</li>
+                <li>$\\displaystyle\\int \\big[f(x) - g(x)\\big]\\,\\mathrm{d}x = \\int f(x)\\,\\mathrm{d}x - \\int g(x)\\,\\mathrm{d}x$.</li>
+              </ul>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="svg-zoomable bg-white border border-slate-200 rounded-xl p-3 text-center flex flex-col justify-center">
+                ${SVGS.dualDiagram}
+                <p class="text-xs font-semibold text-slate-600 mt-1.5">Tìm nguyên hàm là phép toán ngược của lấy đạo hàm</p>
+              </div>
+              <div class="svg-zoomable bg-white border border-slate-200 rounded-xl p-3 text-center">
+                ${SVGS.familyParabola}
+                <p class="text-xs font-semibold text-slate-600 mt-1">Họ nguyên hàm $F(x) = x^2 + C$ của $f(x) = 2x$ tịnh tiến dọc trục $Oy$</p>
+              </div>
+            </div>
+          </div>
+        `,
+        mcq: [
+          {
+            id: "m1_q1",
+            level: "Nhận biết",
+            question: "Cho hai hàm số $f(x)$ và $F(x)$ xác định trên khoảng $K$. Hàm số $F(x)$ được gọi là một nguyên hàm của hàm số $f(x)$ trên $K$ nếu:",
+            svg: SVGS.dualDiagram,
+            options: [
+              "$F'(x) = f(x)$ với mọi $x \\in K$.",
+              "$f'(x) = F(x)$ với mọi $x \\in K$.",
+              "$F'(x) = -f(x)$ với mọi $x \\in K$.",
+              "$F(x) = f(x)$ với mọi $x \\in K$.",
+            ],
+            correct: 0,
+            explanation: "Theo định nghĩa, $F(x)$ là một nguyên hàm của $f(x)$ trên $K$ khi và chỉ khi $F'(x) = f(x)$ với mọi $x \\in K$.",
+          },
+          {
+            id: "m1_q2",
+            level: "Nhận biết",
+            question: "Nếu $F(x)$ là một nguyên hàm của hàm số $f(x)$ trên khoảng $K$ thì họ tất cả các nguyên hàm của $f(x)$ trên $K$ có dạng nào sau đây?",
+            svg: SVGS.familyParabola,
+            options: [
+              "$F(x) + C$ (với $C \\in \\mathbb{R}$ là hằng số tuỳ ý).",
+              "$C \\cdot F(x)$ (với $C \\in \\mathbb{R}$ là hằng số tuỳ ý).",
+              "$F(x + C)$ (với $C \\in \\mathbb{R}$ là hằng số tuỳ ý).",
+              "$F'(x) + C$ (với $C \\in \\mathbb{R}$ là hằng số tuỳ ý).",
+            ],
+            correct: 0,
+            explanation: "Mọi nguyên hàm của $f(x)$ trên $K$ đều sai khác nhau một hằng số cộng $C$: $\\int f(x)\\,\\mathrm{d}x = F(x) + C$.",
+          },
+          {
+            id: "m1_q3",
+            level: "Nhận biết",
+            question: "Hàm số $F(x) = x^3$ là một nguyên hàm của hàm số nào sau đây trên $\\mathbb{R}$?",
+            options: [
+              "$f(x) = 3x^2$",
+              "$f(x) = \\dfrac{x^4}{4}$",
+              "$f(x) = x^2$",
+              "$f(x) = 3x$",
+            ],
+            correct: 0,
+            explanation: "Ta tính đạo hàm $F'(x) = (x^3)' = 3x^2$, nên $F(x) = x^3$ là một nguyên hàm của $f(x) = 3x^2$.",
+          },
+          {
+            id: "m1_q4",
+            level: "Nhận biết",
+            question: "Hàm số nào sau đây là một nguyên hàm của hàm số $f(x) = 2x$ trên $\\mathbb{R}$?",
+            options: [
+              "$F(x) = x^2 + 5$",
+              "$F(x) = 2$",
+              "$F(x) = 2x^2$",
+              "$F(x) = x^3$",
+            ],
+            correct: 0,
+            explanation: "Vì $(x^2 + 5)' = 2x = f(x)$ nên $F(x) = x^2 + 5$ là một nguyên hàm của $f(x) = 2x$.",
+          },
+          {
+            id: "m1_q5",
+            level: "Nhận biết",
+            question: "Quan sát đồ thị ba đường cong trong họ nguyên hàm $F(x) = x^2 + C$ như hình vẽ. Đường cong màu đỏ đi qua điểm $(0; 2)$ có công thức là:",
+            svg: SVGS.familyParabola,
+            options: [
+              "$F(x) = x^2 + 2$",
+              "$F(x) = x^2 - 1$",
+              "$F(x) = x^2$",
+              "$F(x) = 2x + 2$",
+            ],
+            correct: 0,
+            explanation: "Đồ thị đi qua điểm $(0; 2)$ nghĩa là $F(0) = 0^2 + C = 2 \\Rightarrow C = 2$. Vậy $F(x) = x^2 + 2$.",
+          },
+          {
+            id: "m1_q6",
+            level: "Thông hiểu",
+            question: "Biết $F(x) = x^2 + C$ là họ nguyên hàm của $f(x) = 2x$ (như hình vẽ) và $F(1) = 0$. Công thức của $F(x)$ là:",
+            svg: SVGS.familyParabola,
+            options: [
+              "$F(x) = x^2 - 1$",
+              "$F(x) = x^2 + 1$",
+              "$F(x) = x^2 + 2$",
+              "$F(x) = x^2$",
+            ],
+            correct: 0,
+            explanation: "Từ $F(1) = 0 \\Leftrightarrow 1^2 + C = 0 \\Leftrightarrow C = -1$. Vậy $F(x) = x^2 - 1$.",
+          },
+          {
+            id: "m1_q7",
+            level: "Nhận biết",
+            question: "Với mọi hằng số $k \\ne 0$ và hàm số $f(x)$ liên tục trên $K$, khẳng định nào sau đây là đúng?",
+            options: [
+              "$\\displaystyle\\int k\\,f(x)\\,\\mathrm{d}x = k\\int f(x)\\,\\mathrm{d}x$",
+              "$\\displaystyle\\int k\\,f(x)\\,\\mathrm{d}x = \\dfrac{1}{k}\\int f(x)\\,\\mathrm{d}x$",
+              "$\\displaystyle\\int k\\,f(x)\\,\\mathrm{d}x = k + \\int f(x)\\,\\mathrm{d}x$",
+              "$\\displaystyle\\int k\\,f(x)\\,\\mathrm{d}x = k^2\\int f(x)\\,\\mathrm{d}x$",
+            ],
+            correct: 0,
+            explanation: "Theo tính chất cơ bản của nguyên hàm, ta có thể đưa hằng số $k \\ne 0$ ra ngoài dấu nguyên hàm.",
+          },
+          {
+            id: "m1_q8",
+            level: "Nhận biết",
+            question: "Cho hai hàm số $f(x)$ và $g(x)$ liên tục trên $K$. Khẳng định nào sau đây là đúng?",
+            options: [
+              "$\\displaystyle\\int \\big[f(x) + g(x)\\big]\\,\\mathrm{d}x = \\int f(x)\\,\\mathrm{d}x + \\int g(x)\\,\\mathrm{d}x$",
+              "$\\displaystyle\\int \\big[f(x) \\cdot g(x)\\big]\\,\\mathrm{d}x = \\int f(x)\\,\\mathrm{d}x \\cdot \\int g(x)\\,\\mathrm{d}x$",
+              "$\\displaystyle\\int \\dfrac{f(x)}{g(x)}\\,\\mathrm{d}x = \\dfrac{\\int f(x)\\,\\mathrm{d}x}{\\int g(x)\\,\\mathrm{d}x}$",
+              "$\\displaystyle\\int \\big[f(x) + g(x)\\big]\\,\\mathrm{d}x = \\int f(x)\\,\\mathrm{d}x - \\int g(x)\\,\\mathrm{d}x$",
+            ],
+            correct: 0,
+            explanation: "Nguyên hàm của tổng bằng tổng các nguyên hàm (lưu ý: không có công thức tách cho tích hay thương hai hàm số).",
+          },
+          {
+            id: "m1_q9",
+            level: "Nhận biết",
+            question: "Cho hai hàm số $f(x)$ và $g(x)$ liên tục trên $K$. Khẳng định nào sau đây là đúng?",
+            options: [
+              "$\\displaystyle\\int \\big[f(x) - g(x)\\big]\\,\\mathrm{d}x = \\int f(x)\\,\\mathrm{d}x - \\int g(x)\\,\\mathrm{d}x$",
+              "$\\displaystyle\\int \\big[f(x) - g(x)\\big]\\,\\mathrm{d}x = \\int g(x)\\,\\mathrm{d}x - \\int f(x)\\,\\mathrm{d}x$",
+              "$\\displaystyle\\int \\big[f(x) - g(x)\\big]\\,\\mathrm{d}x = \\int f(x)\\,\\mathrm{d}x + \\int g(x)\\,\\mathrm{d}x$",
+              "$\\displaystyle\\int \\big[f(x) - g(x)\\big]\\,\\mathrm{d}x = f'(x) - g'(x)$",
+            ],
+            correct: 0,
+            explanation: "Theo tính chất nguyên hàm của hiệu: $\\int [f(x) - g(x)]\\,\\mathrm{d}x = \\int f(x)\\,\\mathrm{d}x - \\int g(x)\\,\\mathrm{d}x$.",
+          },
+          {
+            id: "m1_q10",
+            level: "Nhận biết",
+            question: "Hàm số $F(x) = \\sin x$ là một nguyên hàm của hàm số nào sau đây trên $\\mathbb{R}$?",
+            options: [
+              "$f(x) = \\cos x$",
+              "$f(x) = -\\cos x$",
+              "$f(x) = \\sin x$",
+              "$f(x) = -\\sin x$",
+            ],
+            correct: 0,
+            explanation: "Ta có $(\\sin x)' = \\cos x$, nên $F(x) = \\sin x$ là một nguyên hàm của $f(x) = \\cos x$.",
+          },
+          {
+            id: "m1_q11",
+            level: "Nhận biết",
+            question: "Hàm số $F(x) = e^x + 3$ là một nguyên hàm của hàm số nào sau đây trên $\\mathbb{R}$?",
+            options: [
+              "$f(x) = e^x$",
+              "$f(x) = e^x + 3$",
+              "$f(x) = e^x + 3x$",
+              "$f(x) = x e^x$",
+            ],
+            correct: 0,
+            explanation: "Ta tính đạo hàm $F'(x) = (e^x + 3)' = e^x + 0 = e^x$, nên $F(x)$ là nguyên hàm của $f(x) = e^x$.",
+          },
+          {
+            id: "m1_q12",
+            level: "Thông hiểu",
+            question: "Biết $F(x)$ là một nguyên hàm của $f(x)$ và $G(x)$ là một nguyên hàm của $g(x)$ trên $K$. Họ nguyên hàm $\\displaystyle\\int \\big[2f(x) - 3g(x)\\big]\\,\\mathrm{d}x$ bằng:",
+            options: [
+              "$2F(x) - 3G(x) + C$",
+              "$2F(x) + 3G(x) + C$",
+              "$3F(x) - 2G(x) + C$",
+              "$6F(x)G(x) + C$",
+            ],
+            correct: 0,
+            explanation: "Áp dụng tính chất tuyến tính của nguyên hàm: $\\int [2f(x) - 3g(x)]\\,\\mathrm{d}x = 2\\int f(x)\\,\\mathrm{d}x - 3\\int g(x)\\,\\mathrm{d}x = 2F(x) - 3G(x) + C$.",
+          },
+        ],
+        tf: [
+          {
+            id: "m1_tf1",
+            level: "Thông hiểu",
+            question: "Cho hàm số $f(x) = 3x^2 - 2x$ và hàm số $F(x) = x^3 - x^2 + 5$ trên $\\mathbb{R}$. Xét tính đúng sai của các khẳng định sau:",
+            items: [
+              { key: "a", text: "$F'(x) = 3x^2 - 2x = f(x)$ với mọi $x \\in \\mathbb{R}$.", correct: true },
+              { key: "b", text: "$F(x)$ là một nguyên hàm của $f(x)$ trên $\\mathbb{R}$.", correct: true },
+              { key: "c", text: "Hàm số $G(x) = x^3 - x^2 - 10$ cũng là một nguyên hàm của $f(x)$ trên $\\mathbb{R}$.", correct: true },
+              { key: "d", text: "Hàm số $f(x)$ chỉ có duy nhất một nguyên hàm trên $\\mathbb{R}$.", correct: false },
+            ],
+            explanation: "Một hàm số có vô số nguyên hàm dạng $x^3 - x^2 + C$ (sai khác nhau hằng số $C$), nên ý d) sai.",
+          },
+          {
+            id: "m1_tf2",
+            level: "Thông hiểu",
+            question: "Cho $F(x)$ là một nguyên hàm của hàm số $f(x) = 2x$ trên $\\mathbb{R}$ (minh hoạ bởi họ đường cong trong hình vẽ). Xét tính đúng sai của các khẳng định sau:",
+            svg: SVGS.familyParabola,
+            items: [
+              { key: "a", text: "Họ nguyên hàm của $f(x) = 2x$ là $\\displaystyle\\int 2x\\,\\mathrm{d}x = x^2 + C$.", correct: true },
+              { key: "b", text: "Nếu $F(0) = -1$ thì $F(x) = x^2 - 1$.", correct: true },
+              { key: "c", text: "Nếu $F(1) = 3$ thì $F(x) = x^2 + 2$.", correct: true },
+              { key: "d", text: "Với hai nguyên hàm bất kì $F_1(x)$ và $F_2(x)$ của $f(x)$, hiệu $F_1(x) - F_2(x)$ luôn bằng $0$.", correct: false },
+            ],
+            explanation: "Hiệu của hai nguyên hàm bất kì là một hằng số $C$ (có thể khác $0$, ví dụ $(x^2 + 2) - (x^2 - 1) = 3$), nên ý d) sai.",
+          },
+        ],
+        short: [
+          {
+            id: "m1_s1",
+            level: "Nhận biết",
+            question: "Biết $F(x) = x^2 + C$ là một nguyên hàm của hàm số $f(x) = 2x$ trên $\\mathbb{R}$ thoả mãn $F(1) = 5$. Tìm hằng số $C$.",
+            answer: "4",
+            explanation: "Thay $x = 1$ vào $F(x) = x^2 + C$ ta được $1^2 + C = 5 \\Rightarrow C = 4$.",
+          },
+          {
+            id: "m1_s2",
+            level: "Thông hiểu",
+            question: "Biết $F(x) = x^3 + C$ là một nguyên hàm của hàm số $f(x) = 3x^2$ trên $\\mathbb{R}$ thoả mãn $F(0) = 2$. Tính giá trị $F(2)$.",
+            answer: "10",
+            explanation: "Từ $F(0) = 2 \\Rightarrow C = 2$, nên $F(x) = x^3 + 2$. Suy ra $F(2) = 2^3 + 2 = 10$.",
+          },
+          {
+            id: "m1_s3",
+            level: "Thông hiểu",
+            question: "Biết hàm số $F(x) = ax^3 + 2x$ là một nguyên hàm của hàm số $f(x) = 6x^2 + 2$ trên $\\mathbb{R}$. Tìm giá trị của $a$.",
+            answer: "2",
+            explanation: "Ta có $F'(x) = 3ax^2 + 2$. Để $F'(x) = 6x^2 + 2$ với mọi $x \\in \\mathbb{R}$ thì $3a = 6 \\Leftrightarrow a = 2$.",
+          },
+          {
+            id: "m1_s4",
+            level: "Thông hiểu",
+            question: "Một vật chuyển động thẳng với vận tốc $v(t) = 2t$ (m/s). Biết hàm quãng đường $s(t)$ là một nguyên hàm của $v(t)$ thoả mãn $s(0) = 0$. Tính quãng đường (đơn vị: mét) vật đi được sau $3$ giây.",
+            answer: "9",
+            explanation: "Ta có $s(t) = \\int 2t\\,\\mathrm{d}t = t^2 + C$. Vì $s(0) = 0 \\Rightarrow C = 0$, nên $s(3) = 3^2 = 9\\text{ m}$.",
+          },
+        ],
+      },
+
+      // -------------------------------------------------------
+      // MỤC 2: NGUYÊN HÀM CỦA HÀM SỐ LUỸ THỪA
+      // -------------------------------------------------------
+      {
+        id: "m2",
+        shortTitle: "Mục 2. Nguyên hàm luỹ thừa",
+        fullTitle: "2. Nguyên hàm của hàm số luỹ thừa và hàm đa thức",
+        theoryHtml: `
+          <div class="space-y-3 quiz-theory-text text-slate-700">
+            <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/80">
+              <p class="font-bold text-navy mb-2">1. Bảng công thức nguyên hàm luỹ thừa cần thuộc lòng:</p>
+              <div class="formula-table-wrap">
+                <table class="formula-table">
+                  <thead>
+                    <tr>
+                      <th>Hàm số $f(x)$</th>
+                      <th>Nguyên hàm $\\displaystyle\\int f(x)\\,\\mathrm{d}x$</th>
+                      <th>Điều kiện</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>$0$</td>
+                      <td>$C$</td>
+                      <td>$x \\in \\mathbb{R}$</td>
+                    </tr>
+                    <tr>
+                      <td>$1$ (hoặc hằng số $k$)</td>
+                      <td>$x + C$ (hoặc $kx + C$)</td>
+                      <td>$x \\in \\mathbb{R}$</td>
+                    </tr>
+                    <tr>
+                      <td>$x^\\alpha$</td>
+                      <td>$\\dfrac{x^{\\alpha + 1}}{\\alpha + 1} + C$</td>
+                      <td>$\\alpha \\ne -1$</td>
+                    </tr>
+                    <tr>
+                      <td>$\\dfrac{1}{x}$</td>
+                      <td>$\\ln|x| + C$</td>
+                      <td>$x \\ne 0$</td>
+                    </tr>
+                    <tr>
+                      <td>$\\dfrac{1}{x^2}$</td>
+                      <td>$-\\dfrac{1}{x} + C$</td>
+                      <td>$x \\ne 0$</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200">
+              <p class="font-bold text-amber-800 mb-1">2. Mẹo tính nhanh hàm căn thức và phân thức đơn giản:</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li><strong>Căn thức:</strong> Chuyển về số mũ phân số $\\sqrt{x} = x^{\\frac{1}{2}} \\Rightarrow \\displaystyle\\int \\sqrt{x}\\,\\mathrm{d}x = \\dfrac{2}{3}x^{\\frac{3}{2}} + C = \\dfrac{2}{3}x\\sqrt{x} + C$.</li>
+                <li><strong>Biểu thức tích hoặc chia cho $x$:</strong> Khai triển hằng đẳng thức hoặc chia từng hạng tử cho $x$ rồi lấy nguyên hàm từng số hạng.</li>
+              </ul>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="svg-zoomable bg-white border border-slate-200 rounded-xl p-3 text-center">
+                ${SVGS.logPower}
+                <p class="text-xs font-semibold text-slate-600 mt-1">Nguyên hàm $F(x) = x^2 + \\ln x + 2$ đi qua điểm $A(1; 3)$</p>
+              </div>
+              <div class="svg-zoomable bg-white border border-slate-200 rounded-xl p-3 text-center">
+                ${SVGS.motion}
+                <p class="text-xs font-semibold text-slate-600 mt-1">Ứng dụng thực tế: Tìm quãng đường $s(t) = \\int v(t)\\,\\mathrm{d}t$</p>
+              </div>
+            </div>
+          </div>
+        `,
+        mcq: [
+          {
+            id: "m2_q1",
+            level: "Nhận biết",
+            question: "Với mọi số thực $\\alpha \\ne -1$, họ nguyên hàm $\\displaystyle\\int x^\\alpha\\,\\mathrm{d}x$ bằng:",
+            options: [
+              "$\\dfrac{x^{\\alpha + 1}}{\\alpha + 1} + C$",
+              "$\\alpha x^{\\alpha - 1} + C$",
+              "$\\dfrac{x^{\\alpha - 1}}{\\alpha - 1} + C$",
+              "$x^{\\alpha + 1} + C$",
+            ],
+            correct: 0,
+            explanation: "Theo công thức nguyên hàm hàm luỹ thừa: $\\int x^\\alpha\\,\\mathrm{d}x = \\dfrac{x^{\\alpha + 1}}{\\alpha + 1} + C$ ($\\alpha \\ne -1$).",
+          },
+          {
+            id: "m2_q2",
+            level: "Nhận biết",
+            question: "Họ nguyên hàm $\\displaystyle\\int \\dfrac{1}{x}\\,\\mathrm{d}x$ (với $x \\ne 0$) bằng:",
+            options: [
+              "$\\ln|x| + C$",
+              "$-\\dfrac{1}{x^2} + C$",
+              "$\\dfrac{1}{x^2} + C$",
+              "$\\log x + C$",
+            ],
+            correct: 0,
+            explanation: "Với $x \\ne 0$, ta có $(\\ln|x|)' = \\dfrac{1}{x}$ nên $\\int \\dfrac{1}{x}\\,\\mathrm{d}x = \\ln|x| + C$.",
+          },
+          {
+            id: "m2_q3",
+            level: "Nhận biết",
+            question: "Họ nguyên hàm $\\displaystyle\\int 5\\,\\mathrm{d}x$ trên $\\mathbb{R}$ bằng:",
+            options: [
+              "$5x + C$",
+              "$5 + C$",
+              "$C$",
+              "$\\dfrac{5}{2}x^2 + C$",
+            ],
+            correct: 0,
+            explanation: "Ta có $\\int 5\\,\\mathrm{d}x = 5\\int 1\\,\\mathrm{d}x = 5x + C$.",
+          },
+          {
+            id: "m2_q4",
+            level: "Nhận biết",
+            question: "Họ nguyên hàm của hàm số $f(x) = x^4$ trên $\\mathbb{R}$ là:",
+            options: [
+              "$\\dfrac{x^5}{5} + C$",
+              "$4x^3 + C$",
+              "$x^5 + C$",
+              "$\\dfrac{x^3}{3} + C$",
+            ],
+            correct: 0,
+            explanation: "Áp dụng công thức với $\\alpha = 4$: $\\int x^4\\,\\mathrm{d}x = \\dfrac{x^{4+1}}{4+1} + C = \\dfrac{x^5}{5} + C$.",
+          },
+          {
+            id: "m2_q5",
+            level: "Nhận biết",
+            question: "Họ nguyên hàm $\\displaystyle\\int (3x^2 + 2x)\\,\\mathrm{d}x$ bằng:",
+            options: [
+              "$x^3 + x^2 + C$",
+              "$6x + 2 + C$",
+              "$3x^3 + 2x^2 + C$",
+              "$x^3 + 2x^2 + C$",
+            ],
+            correct: 0,
+            explanation: "Ta có $\\int (3x^2 + 2x)\\,\\mathrm{d}x = 3\\cdot\\dfrac{x^3}{3} + 2\\cdot\\dfrac{x^2}{2} + C = x^3 + x^2 + C$.",
+          },
+          {
+            id: "m2_q6",
+            level: "Thông hiểu",
+            question: "Họ nguyên hàm $\\displaystyle\\int (4x^3 - 6x + 1)\\,\\mathrm{d}x$ bằng:",
+            options: [
+              "$x^4 - 3x^2 + x + C$",
+              "$12x^2 - 6 + C$",
+              "$x^4 - 6x^2 + x + C$",
+              "$4x^4 - 3x^2 + x + C$",
+            ],
+            correct: 0,
+            explanation: "Ta có $\\int (4x^3 - 6x + 1)\\,\\mathrm{d}x = 4\\cdot\\dfrac{x^4}{4} - 6\\cdot\\dfrac{x^2}{2} + x + C = x^4 - 3x^2 + x + C$.",
+          },
+          {
+            id: "m2_q7",
+            level: "Thông hiểu",
+            question: "Họ nguyên hàm $\\displaystyle\\int \\dfrac{1}{x^2}\\,\\mathrm{d}x$ trên khoảng $(0; +\\infty)$ bằng:",
+            options: [
+              "$-\\dfrac{1}{x} + C$",
+              "$\\dfrac{1}{x} + C$",
+              "$\\ln x^2 + C$",
+              "$-\\dfrac{2}{x^3} + C$",
+            ],
+            correct: 0,
+            explanation: "Viết $\\dfrac{1}{x^2} = x^{-2}$, suy ra $\\int x^{-2}\\,\\mathrm{d}x = \\dfrac{x^{-1}}{-1} + C = -\\dfrac{1}{x} + C$.",
+          },
+          {
+            id: "m2_q8",
+            level: "Thông hiểu",
+            question: "Họ nguyên hàm $\\displaystyle\\int \\sqrt{x}\\,\\mathrm{d}x$ trên khoảng $(0; +\\infty)$ bằng:",
+            options: [
+              "$\\dfrac{2}{3}x\\sqrt{x} + C$",
+              "$\\dfrac{1}{2\\sqrt{x}} + C$",
+              "$\\dfrac{3}{2}x\\sqrt{x} + C$",
+              "$2x\\sqrt{x} + C$",
+            ],
+            correct: 0,
+            explanation: "Viết $\\sqrt{x} = x^{\\frac{1}{2}}$, suy ra $\\int x^{\\frac{1}{2}}\\,\\mathrm{d}x = \\dfrac{x^{\\frac{3}{2}}}{\\frac{3}{2}} + C = \\dfrac{2}{3}x\\sqrt{x} + C$.",
+          },
+          {
+            id: "m2_q9",
+            level: "Nhận biết",
+            question: "Trên khoảng $(0; +\\infty)$, họ nguyên hàm $\\displaystyle\\int \\dfrac{3}{x}\\,\\mathrm{d}x$ bằng:",
+            options: [
+              "$3\\ln x + C$",
+              "$\\ln(3x) + C$",
+              "$-\\dfrac{3}{x^2} + C$",
+              "$\\dfrac{3}{2}x^2 + C$",
+            ],
+            correct: 0,
+            explanation: "Vì $x > 0$ nên $|x| = x$. Do đó $\\int \\dfrac{3}{x}\\,\\mathrm{d}x = 3\\int \\dfrac{1}{x}\\,\\mathrm{d}x = 3\\ln x + C$.",
+          },
+          {
+            id: "m2_q10",
+            level: "Thông hiểu",
+            question: "Họ nguyên hàm $\\displaystyle\\int (2x - 1)^2\\,\\mathrm{d}x$ bằng:",
+            options: [
+              "$\\dfrac{4}{3}x^3 - 2x^2 + x + C$",
+              "$\\dfrac{4}{3}x^3 + 2x^2 + x + C$",
+              "$4x^3 - 4x^2 + x + C$",
+              "$\\dfrac{(2x - 1)^3}{3} + C$",
+            ],
+            correct: 0,
+            explanation: "Khai triển $(2x - 1)^2 = 4x^2 - 4x + 1$, suy ra $\\int (4x^2 - 4x + 1)\\,\\mathrm{d}x = \\dfrac{4}{3}x^3 - 2x^2 + x + C$.",
+          },
+          {
+            id: "m2_q11",
+            level: "Thông hiểu",
+            question: "Trên khoảng $(0; +\\infty)$, họ nguyên hàm $\\displaystyle\\int \\dfrac{x^2 + 1}{x}\\,\\mathrm{d}x$ bằng:",
+            options: [
+              "$\\dfrac{x^2}{2} + \\ln x + C$",
+              "$x^2 + \\ln x + C$",
+              "$\\dfrac{x^3}{3} + x + C$",
+              "$\\dfrac{x^2}{2} - \\dfrac{1}{x} + C$",
+            ],
+            correct: 0,
+            explanation: "Chia từng hạng tử cho $x$: $\\dfrac{x^2 + 1}{x} = x + \\dfrac{1}{x}$. Suy ra $\\int \\left(x + \\dfrac{1}{x}\\right)\\mathrm{d}x = \\dfrac{x^2}{2} + \\ln x + C$.",
+          },
+          {
+            id: "m2_q12",
+            level: "Thông hiểu",
+            question: "Nguyên hàm $F(x)$ của hàm số $f(x) = 3x^2 - 1$ trên $\\mathbb{R}$ thoả mãn điều kiện $F(1) = 4$ là:",
+            options: [
+              "$F(x) = x^3 - x + 4$",
+              "$F(x) = x^3 - x + 3$",
+              "$F(x) = x^3 - x$",
+              "$F(x) = 3x^3 - x + 2$",
+            ],
+            correct: 0,
+            explanation: "Ta có $F(x) = x^3 - x + C$. Từ $F(1) = 1 - 1 + C = 4 \\Rightarrow C = 4$. Vậy $F(x) = x^3 - x + 4$.",
+          },
+        ],
+        tf: [
+          {
+            id: "m2_tf1",
+            level: "Thông hiểu",
+            question: "Cho hàm số $f(x) = 3x^2 + 4x - 2$ xác định trên $\\mathbb{R}$. Xét tính đúng sai của các khẳng định sau:",
+            items: [
+              { key: "a", text: "$\\displaystyle\\int 3x^2\\,\\mathrm{d}x = x^3 + C$.", correct: true },
+              { key: "b", text: "$\\displaystyle\\int f(x)\\,\\mathrm{d}x = x^3 + 2x^2 - 2x + C$.", correct: true },
+              { key: "c", text: "Nguyên hàm $F(x)$ của $f(x)$ thoả mãn $F(0) = 1$ là $F(x) = x^3 + 2x^2 - 2x + 1$.", correct: true },
+              { key: "d", text: "Với nguyên hàm $F(x)$ ở ý c), giá trị $F(1)$ bằng $3$.", correct: false },
+            ],
+            explanation: "Thay $x = 1$ vào $F(x) = x^3 + 2x^2 - 2x + 1$ ta được $F(1) = 1 + 2 - 2 + 1 = 2 \\ne 3$ (ý d sai).",
+          },
+          {
+            id: "m2_tf2",
+            level: "Thông hiểu",
+            question: "Cho hàm số $f(x) = 2x + \\dfrac{1}{x}$ xác định trên khoảng $(0; +\\infty)$. Xét tính đúng sai của các khẳng định sau:",
+            svg: SVGS.logPower,
+            items: [
+              { key: "a", text: "$\\displaystyle\\int 2x\\,\\mathrm{d}x = x^2 + C$.", correct: true },
+              { key: "b", text: "Trên khoảng $(0; +\\infty)$, ta có $\\displaystyle\\int \\dfrac{1}{x}\\,\\mathrm{d}x = \\ln x + C$.", correct: true },
+              { key: "c", text: "Nguyên hàm $F(x)$ của $f(x)$ có đồ thị đi qua điểm $A(1; 3)$ là $F(x) = x^2 + \\ln x + 2$.", correct: true },
+              { key: "d", text: "Đạo hàm của $F(x) = x^2 + \\ln x + 2$ tại điểm $x = 1$ bằng $2$.", correct: false },
+            ],
+            explanation: "Ta có $F'(1) = f(1) = 2 \\cdot 1 + \\dfrac{1}{1} = 3 \\ne 2$, nên ý d) sai.",
+          },
+        ],
+        short: [
+          {
+            id: "m2_s1",
+            level: "Nhận biết",
+            question: "Biết $F(x)$ là một nguyên hàm của hàm số $f(x) = 2x + 3$ trên $\\mathbb{R}$ thoả mãn $F(0) = 1$. Tính $F(2)$.",
+            answer: "11",
+            explanation: "Ta có $F(x) = x^2 + 3x + C$. Do $F(0) = 1 \\Rightarrow C = 1$. Vậy $F(2) = 2^2 + 3\\cdot 2 + 1 = 11$.",
+          },
+          {
+            id: "m2_s2",
+            level: "Thông hiểu",
+            question: "Biết $F(x)$ là một nguyên hàm của hàm số $f(x) = 3x^2 - 2x$ trên $\\mathbb{R}$ thoả mãn $F(1) = 5$. Tính $F(2)$.",
+            answer: "9",
+            explanation: "Ta có $F(x) = x^3 - x^2 + C$. Từ $F(1) = 1 - 1 + C = 5 \\Rightarrow C = 5$. Vậy $F(2) = 8 - 4 + 5 = 9$.",
+          },
+          {
+            id: "m2_s3",
+            level: "Thông hiểu",
+            question: "Biết $F(x)$ là một nguyên hàm của hàm số $f(x) = \\dfrac{2}{x^2}$ trên khoảng $(0; +\\infty)$ thoả mãn $F(1) = 4$. Tính $F(2)$.",
+            answer: "5",
+            explanation: "Ta có $F(x) = -\\dfrac{2}{x} + C$. Từ $F(1) = -2 + C = 4 \\Rightarrow C = 6$. Vậy $F(2) = -\\dfrac{2}{2} + 6 = 5$.",
+          },
+          {
+            id: "m2_s4",
+            level: "Thông hiểu",
+            question: "Một ô tô bắt đầu tăng tốc với vận tốc $v(t) = 4t + 2$ (m/s) trong $t$ giây ($t \\ge 0$, như đồ thị minh hoạ). Biết quãng đường $s(t)$ là nguyên hàm của $v(t)$ thoả mãn $s(0) = 0$. Tính quãng đường (đơn vị: mét) ô tô đi được sau $3$ giây.",
+            svg: SVGS.motion,
+            answer: "24",
+            explanation: "Ta có $s(t) = \\int (4t + 2)\\,\\mathrm{d}t = 2t^2 + 2t + C$. Vì $s(0) = 0 \\Rightarrow C = 0$, nên $s(3) = 2\\cdot 3^2 + 2\\cdot 3 = 24\\text{ m}$.",
+          },
+        ],
+      },
+
+      // -------------------------------------------------------
+      // MỤC 3: NGUYÊN HÀM CỦA HÀM SỐ LƯỢNG GIÁC & HÀM SỐ MŨ
+      // -------------------------------------------------------
+      {
+        id: "m3",
+        shortTitle: "Mục 3. Lượng giác & Hàm mũ",
+        fullTitle: "3. Nguyên hàm của hàm số lượng giác và hàm số mũ",
+        theoryHtml: `
+          <div class="space-y-3 quiz-theory-text text-slate-700">
+            <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/80">
+              <p class="font-bold text-navy mb-2">1. Bảng công thức nguyên hàm lượng giác và hàm mũ:</p>
+              <div class="formula-table-wrap">
+                <table class="formula-table">
+                  <thead>
+                    <tr>
+                      <th>Hàm số lượng giác</th>
+                      <th>Hàm số mũ</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>$\\displaystyle\\int \\cos x\\,\\mathrm{d}x = \\sin x + C$</td>
+                      <td>$\\displaystyle\\int e^x\\,\\mathrm{d}x = e^x + C$</td>
+                    </tr>
+                    <tr>
+                      <td>$\\displaystyle\\int \\sin x\\,\\mathrm{d}x = -\\cos x + C$</td>
+                      <td>$\\displaystyle\\int a^x\\,\\mathrm{d}x = \\dfrac{a^x}{\\ln a} + C$ ($0 < a \\ne 1$)</td>
+                    </tr>
+                    <tr>
+                      <td>$\\displaystyle\\int \\dfrac{1}{\\cos^2 x}\\,\\mathrm{d}x = \\tan x + C$</td>
+                      <td rowspan="2" class="text-left text-xs sm:text-sm text-amber-800 bg-amber-50/60">
+                        <strong>Mẹo tránh nhầm dấu:</strong><br/>
+                        • Đạo hàm $\\sin x \\to +\\cos x$, còn nguyên hàm $\\sin x \\to -\\cos x$.<br/>
+                        • Nguyên hàm $a^x$ thì <strong>chia</strong> cho $\\ln a$ (khác đạo hàm là nhân $\\ln a$).
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>$\\displaystyle\\int \\dfrac{1}{\\sin^2 x}\\,\\mathrm{d}x = -\\cot x + C$</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="svg-zoomable bg-white border border-slate-200 rounded-xl p-3 text-center">
+                ${SVGS.trig}
+                <p class="text-xs font-semibold text-slate-600 mt-1">Đồ thị $y = \\sin x$ và $y = \\cos x$: $\\int \\cos x\\,\\mathrm{d}x = \\sin x + C$</p>
+              </div>
+              <div class="svg-zoomable bg-white border border-slate-200 rounded-xl p-3 text-center">
+                ${SVGS.exp}
+                <p class="text-xs font-semibold text-slate-600 mt-1">Hàm mũ $y = e^x$ giữ nguyên qua phép lấy đạo hàm và nguyên hàm</p>
+              </div>
+            </div>
+          </div>
+        `,
+        mcq: [
+          {
+            id: "m3_q1",
+            level: "Nhận biết",
+            question: "Họ nguyên hàm $\\displaystyle\\int \\cos x\\,\\mathrm{d}x$ bằng:",
+            svg: SVGS.trig,
+            options: [
+              "$\\sin x + C$",
+              "$-\\sin x + C$",
+              "$\\cos x + C$",
+              "$-\\cos x + C$",
+            ],
+            correct: 0,
+            explanation: "Vì $(\\sin x)' = \\cos x$ nên $\\int \\cos x\\,\\mathrm{d}x = \\sin x + C$.",
+          },
+          {
+            id: "m3_q2",
+            level: "Nhận biết",
+            question: "Họ nguyên hàm $\\displaystyle\\int \\sin x\\,\\mathrm{d}x$ bằng:",
+            options: [
+              "$-\\cos x + C$",
+              "$\\cos x + C$",
+              "$\\sin x + C$",
+              "$-\\sin x + C$",
+            ],
+            correct: 0,
+            explanation: "Vì $(-\\cos x)' = \\sin x$ nên $\\int \\sin x\\,\\mathrm{d}x = -\\cos x + C$.",
+          },
+          {
+            id: "m3_q3",
+            level: "Nhận biết",
+            question: "Họ nguyên hàm $\\displaystyle\\int \\dfrac{1}{\\cos^2 x}\\,\\mathrm{d}x$ (với $\\cos x \\ne 0$) bằng:",
+            options: [
+              "$\\tan x + C$",
+              "$-\\tan x + C$",
+              "$\\cot x + C$",
+              "$-\\cot x + C$",
+            ],
+            correct: 0,
+            explanation: "Vì $(\\tan x)' = \\dfrac{1}{\\cos^2 x}$ nên $\\int \\dfrac{1}{\\cos^2 x}\\,\\mathrm{d}x = \\tan x + C$.",
+          },
+          {
+            id: "m3_q4",
+            level: "Nhận biết",
+            question: "Họ nguyên hàm $\\displaystyle\\int \\dfrac{1}{\\sin^2 x}\\,\\mathrm{d}x$ (với $\\sin x \\ne 0$) bằng:",
+            options: [
+              "$-\\cot x + C$",
+              "$\\cot x + C$",
+              "$\\tan x + C$",
+              "$-\\tan x + C$",
+            ],
+            correct: 0,
+            explanation: "Vì $(-\\cot x)' = \\dfrac{1}{\\sin^2 x}$ nên $\\int \\dfrac{1}{\\sin^2 x}\\,\\mathrm{d}x = -\\cot x + C$.",
+          },
+          {
+            id: "m3_q5",
+            level: "Nhận biết",
+            question: "Họ nguyên hàm $\\displaystyle\\int e^x\\,\\mathrm{d}x$ trên $\\mathbb{R}$ bằng:",
+            svg: SVGS.exp,
+            options: [
+              "$e^x + C$",
+              "$\\dfrac{e^{x+1}}{x+1} + C$",
+              "$x e^{x-1} + C$",
+              "$\\ln x + C$",
+            ],
+            correct: 0,
+            explanation: "Vì $(e^x)' = e^x$ nên $\\int e^x\\,\\mathrm{d}x = e^x + C$.",
+          },
+          {
+            id: "m3_q6",
+            level: "Nhận biết",
+            question: "Với số thực $a > 0$ và $a \\ne 1$, họ nguyên hàm $\\displaystyle\\int a^x\\,\\mathrm{d}x$ bằng:",
+            options: [
+              "$\\dfrac{a^x}{\\ln a} + C$",
+              "$a^x \\ln a + C$",
+              "$\\dfrac{a^{x+1}}{x+1} + C$",
+              "$a^x + C$",
+            ],
+            correct: 0,
+            explanation: "Theo công thức nguyên hàm hàm số mũ: $\\int a^x\\,\\mathrm{d}x = \\dfrac{a^x}{\\ln a} + C$ ($0 < a \\ne 1$).",
+          },
+          {
+            id: "m3_q7",
+            level: "Nhận biết",
+            question: "Họ nguyên hàm $\\displaystyle\\int 2^x\\,\\mathrm{d}x$ trên $\\mathbb{R}$ bằng:",
+            options: [
+              "$\\dfrac{2^x}{\\ln 2} + C$",
+              "$2^x \\ln 2 + C$",
+              "$2^x + C$",
+              "$\\dfrac{2^{x+1}}{x+1} + C$",
+            ],
+            correct: 0,
+            explanation: "Áp dụng công thức $\\int a^x\\,\\mathrm{d}x = \\dfrac{a^x}{\\ln a} + C$ với $a = 2$, ta được $\\dfrac{2^x}{\\ln 2} + C$.",
+          },
+          {
+            id: "m3_q8",
+            level: "Thông hiểu",
+            question: "Họ nguyên hàm $\\displaystyle\\int (2\\cos x - 3\\sin x)\\,\\mathrm{d}x$ bằng:",
+            options: [
+              "$2\\sin x + 3\\cos x + C$",
+              "$2\\sin x - 3\\cos x + C$",
+              "$-2\\sin x + 3\\cos x + C$",
+              "$-2\\sin x - 3\\cos x + C$",
+            ],
+            correct: 0,
+            explanation: "Ta có $\\int (2\\cos x - 3\\sin x)\\,\\mathrm{d}x = 2\\sin x - 3(-\\cos x) + C = 2\\sin x + 3\\cos x + C$.",
+          },
+          {
+            id: "m3_q9",
+            level: "Thông hiểu",
+            question: "Họ nguyên hàm $\\displaystyle\\int (3e^x + 2x)\\,\\mathrm{d}x$ trên $\\mathbb{R}$ bằng:",
+            options: [
+              "$3e^x + x^2 + C$",
+              "$3e^x + 2 + C$",
+              "$e^x + x^2 + C$",
+              "$3e^x + 2x^2 + C$",
+            ],
+            correct: 0,
+            explanation: "Ta có $\\int (3e^x + 2x)\\,\\mathrm{d}x = 3e^x + x^2 + C$.",
+          },
+          {
+            id: "m3_q10",
+            level: "Thông hiểu",
+            question: "Họ nguyên hàm $\\displaystyle\\int \\left(\\dfrac{1}{\\cos^2 x} + \\dfrac{1}{\\sin^2 x}\\right)\\mathrm{d}x$ bằng:",
+            options: [
+              "$\\tan x - \\cot x + C$",
+              "$\\tan x + \\cot x + C$",
+              "$-\\tan x - \\cot x + C$",
+              "$-\\tan x + \\cot x + C$",
+            ],
+            correct: 0,
+            explanation: "Ta có $\\int \\dfrac{1}{\\cos^2 x}\\,\\mathrm{d}x = \\tan x + C_1$ và $\\int \\dfrac{1}{\\sin^2 x}\\,\\mathrm{d}x = -\\cot x + C_2$. Cộng lại được $\\tan x - \\cot x + C$.",
+          },
+          {
+            id: "m3_q11",
+            level: "Thông hiểu",
+            question: "Họ nguyên hàm $\\displaystyle\\int e^{x + 1}\\,\\mathrm{d}x$ trên $\\mathbb{R}$ bằng:",
+            options: [
+              "$e^{x + 1} + C$",
+              "$e^x + C$",
+              "$\\dfrac{e^{x+1}}{x+1} + C$",
+              "$e^{x+2} + C$",
+            ],
+            correct: 0,
+            explanation: "Viết $e^{x+1} = e \\cdot e^x$, suy ra $\\int e\\cdot e^x\\,\\mathrm{d}x = e\\cdot e^x + C = e^{x+1} + C$.",
+          },
+          {
+            id: "m3_q12",
+            level: "Thông hiểu",
+            question: "Nguyên hàm $F(x)$ của hàm số $f(x) = \\cos x$ trên $\\mathbb{R}$ thoả mãn $F(0) = 2$ là:",
+            options: [
+              "$F(x) = \\sin x + 2$",
+              "$F(x) = \\sin x - 2$",
+              "$F(x) = -\\sin x + 2$",
+              "$F(x) = \\cos x + 1$",
+            ],
+            correct: 0,
+            explanation: "Ta có $F(x) = \\sin x + C$. Từ $F(0) = \\sin 0 + C = 2 \\Rightarrow C = 2$. Vậy $F(x) = \\sin x + 2$.",
+          },
+        ],
+        tf: [
+          {
+            id: "m3_tf1",
+            level: "Thông hiểu",
+            question: "Cho hàm số $f(x) = 2\\sin x + 3\\cos x$ trên $\\mathbb{R}$. Xét tính đúng sai của các khẳng định sau:",
+            svg: SVGS.trig,
+            items: [
+              { key: "a", text: "$\\displaystyle\\int \\sin x\\,\\mathrm{d}x = -\\cos x + C$.", correct: true },
+              { key: "b", text: "$\\displaystyle\\int f(x)\\,\\mathrm{d}x = -2\\cos x + 3\\sin x + C$.", correct: true },
+              { key: "c", text: "Nguyên hàm $F(x)$ của $f(x)$ thoả mãn $F(0) = 1$ là $F(x) = -2\\cos x + 3\\sin x + 3$.", correct: true },
+              { key: "d", text: "Với nguyên hàm $F(x)$ ở ý c), giá trị $F\\left(\\dfrac{\\pi}{2}\\right)$ bằng $3$.", correct: false },
+            ],
+            explanation: "Thay $x = \\dfrac{\\pi}{2}$ vào $F(x) = -2\\cos x + 3\\sin x + 3$ ta được $F\\left(\\dfrac{\\pi}{2}\\right) = -2\\cdot 0 + 3\\cdot 1 + 3 = 6 \\ne 3$ (ý d sai).",
+          },
+          {
+            id: "m3_tf2",
+            level: "Thông hiểu",
+            question: "Cho hàm số $f(x) = 2e^x + 3^x$ trên $\\mathbb{R}$. Xét tính đúng sai của các khẳng định sau:",
+            svg: SVGS.exp,
+            items: [
+              { key: "a", text: "$\\displaystyle\\int 2e^x\\,\\mathrm{d}x = 2e^x + C$.", correct: true },
+              { key: "b", text: "$\\displaystyle\\int 3^x\\,\\mathrm{d}x = \\dfrac{3^x}{\\ln 3} + C$.", correct: true },
+              { key: "c", text: "$\\displaystyle\\int f(x)\\,\\mathrm{d}x = 2e^x + \\dfrac{3^x}{\\ln 3} + C$.", correct: true },
+              { key: "d", text: "Hàm số $F(x) = 2e^x + 3^x \\ln 3$ là một nguyên hàm của $f(x)$.", correct: false },
+            ],
+            explanation: "Nguyên hàm của $3^x$ là $\\dfrac{3^x}{\\ln 3} + C$ (chia cho $\\ln 3$, không phải nhân $\\ln 3$), nên ý d) sai.",
+          },
+        ],
+        short: [
+          {
+            id: "m3_s1",
+            level: "Nhận biết",
+            question: "Biết $F(x)$ là một nguyên hàm của hàm số $f(x) = \\cos x$ trên $\\mathbb{R}$ thoả mãn $F(0) = 3$. Tính giá trị $F\\left(\\dfrac{\\pi}{2}\\right)$.",
+            answer: "4",
+            explanation: "Ta có $F(x) = \\sin x + C$. Từ $F(0) = 3 \\Rightarrow C = 3$. Vậy $F\\left(\\dfrac{\\pi}{2}\\right) = \\sin\\dfrac{\\pi}{2} + 3 = 1 + 3 = 4$.",
+          },
+          {
+            id: "m3_s2",
+            level: "Thông hiểu",
+            question: "Biết $F(x)$ là một nguyên hàm của hàm số $f(x) = 2\\sin x$ trên $\\mathbb{R}$ thoả mãn $F(0) = 1$. Tính giá trị $F(\\pi)$.",
+            answer: "5",
+            explanation: "Ta có $F(x) = -2\\cos x + C$. Từ $F(0) = -2 + C = 1 \\Rightarrow C = 3$. Vậy $F(\\pi) = -2(-1) + 3 = 5$.",
+          },
+          {
+            id: "m3_s3",
+            level: "Thông hiểu",
+            question: "Biết $F(x)$ là một nguyên hàm của hàm số $f(x) = 3e^x$ trên $\\mathbb{R}$ thoả mãn $F(0) = 5$. Tính giá trị $F(\\ln 2)$.",
+            answer: "8",
+            explanation: "Ta có $F(x) = 3e^x + C$. Từ $F(0) = 3 + C = 5 \\Rightarrow C = 2$. Vậy $F(\\ln 2) = 3e^{\\ln 2} + 2 = 3\\cdot 2 + 2 = 8$.",
+          },
+          {
+            id: "m3_s4",
+            level: "Thông hiểu",
+            question: "Biết $F(x)$ là một nguyên hàm của hàm số $f(x) = \\dfrac{2}{\\cos^2 x}$ trên khoảng $\\left(-\\dfrac{\\pi}{2}; \\dfrac{\\pi}{2}\\right)$ thoả mãn $F(0) = 1$. Tính giá trị $F\\left(\\dfrac{\\pi}{4}\\right)$.",
+            answer: "3",
+            explanation: "Ta có $F(x) = 2\\tan x + C$. Từ $F(0) = 1 \\Rightarrow C = 1$. Vậy $F\\left(\\dfrac{\\pi}{4}\\right) = 2\\tan\\dfrac{\\pi}{4} + 1 = 2\\cdot 1 + 1 = 3$.",
+          },
+        ],
+      },
+    ];
+
+    // =========================================================
+    // 3. STATE MANAGEMENT & ĐẢO CÂU HỎI + ĐÁP ÁN MỖI LẦN LÀM
+    // =========================================================
+    let activeSectionId = "m1";
+    let theoryExpanded = { m1: true, m2: true, m3: true };
+    let sectionStates = {};
+
+    function fisherYatesShuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // Đảo mảng chỉ số câu hỏi sao cho khác lần trước (nếu có >= 2 phần tử)
+    function shuffleIndicesDifferent(length, prevOrder) {
+      const base = Array.from({ length }, (_, i) => i);
+      if (length <= 1) return base;
+      const prevKey = Array.isArray(prevOrder) ? prevOrder.join(",") : "";
+      for (let t = 0; t < 20; t++) {
+        const shuffled = fisherYatesShuffle(base);
+        if (shuffled.join(",") !== prevKey) return shuffled;
+      }
+      return base.slice(1).concat(base[0]);
+    }
+
+    // Đảo thứ tự 4 đáp án A/B/C/D cho mỗi câu Phần I (12 câu), đảm bảo phân bố đều A, B, C, D
+    function generateBalancedMcqOptOrder(sec, prevOptOrder) {
+      const n = sec.mcq.length;
+      const minPerLetter = Math.max(1, Math.floor(n / 4) - 1);
+      const maxPerLetter = Math.ceil(n / 4) + 1;
+
+      for (let attempt = 0; attempt < 80; attempt++) {
+        const orderMap = {};
+        const counts = [0, 0, 0, 0];
+        let diffFromPrev = 0;
+        sec.mcq.forEach((q) => {
+          const perm = fisherYatesShuffle([0, 1, 2, 3]);
+          orderMap[q.id] = perm;
+          const correctPos = perm.indexOf(q.correct);
+          if (correctPos >= 0) counts[correctPos]++;
+          if (!prevOptOrder || !prevOptOrder[q.id] || prevOptOrder[q.id].join(",") !== perm.join(",")) {
+            diffFromPrev++;
+          }
+        });
+        const minCount = Math.min(...counts);
+        const maxCount = Math.max(...counts);
+        if (minCount >= minPerLetter && maxCount <= maxPerLetter && diffFromPrev >= Math.ceil(n / 2)) {
+          return orderMap;
+        }
+      }
+      // Fallback rải đều 4 vị trí A, B, C, D
+      const targetPool = [];
+      for (let i = 0; i < n; i++) targetPool.push(i % 4);
+      const targetPositions = fisherYatesShuffle(targetPool);
+      const orderMap = {};
+      sec.mcq.forEach((q, idx) => {
+        const wrongOrigs = fisherYatesShuffle([0, 1, 2, 3].filter((i) => i !== q.correct));
+        const perm = [];
+        let wPtr = 0;
+        for (let pos = 0; pos < 4; pos++) {
+          perm[pos] = pos === targetPositions[idx] ? q.correct : wrongOrigs[wPtr++];
+        }
+        orderMap[q.id] = perm;
+      });
+      return orderMap;
+    }
+
+    function safeGetJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSetJSON(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {
+        console.error("Lỗi lưu localStorage:", e);
+      }
+    }
+
+    function createEmptySectionState(sec, prevState) {
+      return {
+        mcq: {},
+        tf: {},
+        short: {},
+        mcqQOrder: shuffleIndicesDifferent(sec.mcq.length, prevState && prevState.mcqQOrder),
+        tfQOrder: shuffleIndicesDifferent(sec.tf.length, prevState && prevState.tfQOrder),
+        shortQOrder: shuffleIndicesDifferent(sec.short.length, prevState && prevState.shortQOrder),
+        mcqOptOrder: generateBalancedMcqOptOrder(sec, prevState && prevState.mcqOptOrder),
+        attempt: prevState && prevState.attempt ? prevState.attempt + 1 : 1,
+        graded: false,
+        score: null,
+        syncStatus: "",
+      };
+    }
+
+    function initStates() {
+      const saved = safeGetJSON(STORAGE_KEYS.BAI11_SECTIONS, {});
+      SECTIONS.forEach((sec) => {
+        const s = saved[sec.id];
+        if (
+          s &&
+          Array.isArray(s.mcqQOrder) &&
+          s.mcqQOrder.length === sec.mcq.length &&
+          Array.isArray(s.tfQOrder) &&
+          s.tfQOrder.length === sec.tf.length &&
+          Array.isArray(s.shortQOrder) &&
+          s.shortQOrder.length === sec.short.length &&
+          s.mcqOptOrder
+        ) {
+          if (!s.attempt) s.attempt = 1;
+          sectionStates[sec.id] = s;
+        } else {
+          sectionStates[sec.id] = createEmptySectionState(sec, null);
+        }
+      });
+      persistStates();
+    }
+
+    function persistStates() {
+      safeSetJSON(STORAGE_KEYS.BAI11_SECTIONS, sectionStates);
+    }
+
+    // =========================================================
+    // 4. STUDENT INFO SYNC (ĐỒNG BỘ VỚI index.html)
+    // =========================================================
+    const studentNameInput = document.getElementById("studentName");
+    const studentClassInput = document.getElementById("studentClass");
+    const savedBadge = document.getElementById("savedBadge");
+
+    function loadStudentInfo() {
+      const info = safeGetJSON(STORAGE_KEYS.STUDENT, {});
+      studentNameInput.value = info.name || info.hoTen || "";
+      studentClassInput.value = info.className || info.lop || "";
+      updateSavedBadge();
+    }
+
+    function saveStudentInfo() {
+      const name = studentNameInput.value.trim();
+      const className = studentClassInput.value.trim().toUpperCase();
+      safeSetJSON(STORAGE_KEYS.STUDENT, {
+        name,
+        className,
+        hoTen: name,
+        lop: className,
+      });
+      updateSavedBadge();
+    }
+
+    function updateSavedBadge() {
+      const ok = studentNameInput.value.trim().length > 0 && studentClassInput.value.trim().length > 0;
+      savedBadge.classList.toggle("hidden", !ok);
+      savedBadge.classList.toggle("inline-flex", ok);
+    }
+
+    studentNameInput.addEventListener("input", saveStudentInfo);
+    studentClassInput.addEventListener("input", () => {
+      studentClassInput.value = studentClassInput.value.toUpperCase();
+      saveStudentInfo();
+    });
+
+    // =========================================================
+    // 5. TOAST, MODAL, CỠ CHỮ & PHÓNG TO HÌNH VẼ
+    // =========================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    const infoModal = document.getElementById("infoModal");
+    const infoModalTitle = document.getElementById("infoModalTitle");
+    const infoModalBody = document.getElementById("infoModalBody");
+    const closeInfoModalBtn = document.getElementById("closeInfoModalBtn");
+
+    function closeInfoModalAndFocus() {
+      infoModal.classList.add("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      const target = !studentNameInput.value.trim() ? studentNameInput : studentClassInput;
+      target.focus();
+      studentNameInput.classList.add("input-highlight");
+      studentClassInput.classList.add("input-highlight");
+      setTimeout(() => {
+        studentNameInput.classList.remove("input-highlight");
+        studentClassInput.classList.remove("input-highlight");
+      }, 2400);
+    }
+
+    closeInfoModalBtn.addEventListener("click", closeInfoModalAndFocus);
+    infoModal.addEventListener("click", (e) => {
+      if (e.target === infoModal) closeInfoModalAndFocus();
+    });
+
+    function showMissingInfoModal() {
+      infoModalTitle.textContent = "Chưa nhập Họ tên hoặc Lớp";
+      infoModalBody.innerHTML =
+        "<p>Em hãy nhập đầy đủ <strong>Họ và tên</strong> và <strong>Lớp</strong> ở phía trên trước khi nộp bài để hệ thống lưu điểm chính xác vào bảng điểm của giáo viên nhé!</p>";
+      infoModal.classList.remove("hidden");
+    }
+
+    // Tăng/giảm cỡ chữ trên điện thoại
+    let fontScale = Number(localStorage.getItem("toan12_font_scale")) || 1;
+    fontScale = Math.min(1.25, Math.max(0.9, fontScale));
+
+    function applyFontScale() {
+      document.documentElement.style.setProperty("--quiz-scale", fontScale.toFixed(2));
+      const label = document.getElementById("fontScaleLabel");
+      if (label) label.textContent = `${Math.round(fontScale * 100)}%`;
+      try {
+        localStorage.setItem("toan12_font_scale", fontScale.toFixed(2));
+      } catch (e) {}
+    }
+
+    document.getElementById("fontDecBtn").addEventListener("click", () => {
+      fontScale = Math.max(0.9, Math.round((fontScale - 0.1) * 100) / 100);
+      applyFontScale();
+    });
+
+    document.getElementById("fontIncBtn").addEventListener("click", () => {
+      fontScale = Math.min(1.25, Math.round((fontScale + 0.1) * 100) / 100);
+      applyFontScale();
+    });
+
+    // Chạm phóng to hình vẽ SVG
+    const svgZoomModal = document.getElementById("svgZoomModal");
+    const svgZoomBody = document.getElementById("svgZoomBody");
+    const closeSvgZoomBtn = document.getElementById("closeSvgZoomBtn");
+
+    function openSvgZoom(svgEl) {
+      if (!svgEl) return;
+      const cloned = svgEl.cloneNode(true);
+      cloned.removeAttribute("class");
+      cloned.style.width = "100%";
+      cloned.style.maxWidth = "640px";
+      cloned.style.height = "auto";
+      svgZoomBody.innerHTML = "";
+      svgZoomBody.appendChild(cloned);
+      svgZoomModal.classList.remove("hidden");
+    }
+
+    function closeSvgZoom() {
+      svgZoomModal.classList.add("hidden");
+    }
+
+    closeSvgZoomBtn.addEventListener("click", closeSvgZoom);
+    svgZoomModal.addEventListener("click", (e) => {
+      if (e.target === svgZoomModal) closeSvgZoom();
+    });
+
+    function bindSvgZoomHandlers(container) {
+      container.querySelectorAll(".svg-box svg, .svg-zoomable svg").forEach((svgEl) => {
+        svgEl.style.cursor = "zoom-in";
+        svgEl.setAttribute("title", "Chạm để phóng to hình vẽ");
+        svgEl.addEventListener("click", () => openSvgZoom(svgEl));
+      });
+    }
+
+    // =========================================================
+    // 6. KATEX RENDERER
+    // =========================================================
+    function renderMath(container) {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(container || document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false },
+          ],
+          throwOnError: false,
+        });
+      }
+    }
+
+    // =========================================================
+    // 7. OVERALL SUMMARY & SYNC TO index.html
+    // =========================================================
+    function updateOverallSummary() {
+      const gradedScores = SECTIONS
+        .map((s) => sectionStates[s.id].score)
+        .filter((v) => v !== null && v !== undefined);
+
+      const avgEl = document.getElementById("headerAvgScore");
+      const countEl = document.getElementById("headerProgressCount");
+      const syncText = document.getElementById("syncSummaryText");
+
+      if (countEl) countEl.textContent = `${gradedScores.length}/${SECTIONS.length} mục`;
+
+      const progress = safeGetJSON(STORAGE_KEYS.PROGRESS, {});
+      const scores = safeGetJSON(STORAGE_KEYS.SCORES, {});
+
+      if (gradedScores.length > 0) {
+        const avg = gradedScores.reduce((a, b) => a + b, 0) / gradedScores.length;
+        const avgRounded = Number(avg.toFixed(1));
+        if (avgEl) avgEl.textContent = avgRounded.toFixed(1);
+        if (syncText) {
+          syncText.textContent = `Em đã hoàn thành ${gradedScores.length}/${SECTIONS.length} mục với điểm trung bình ${avgRounded.toFixed(1)}/10đ. Kết quả đã được đồng bộ lên Trang chủ.`;
+        }
+        progress[LESSON_ID] = avgRounded;
+        scores[LESSON_ID] = avgRounded;
+      } else {
+        if (avgEl) avgEl.textContent = "--";
+        if (syncText) {
+          syncText.textContent = "Hoàn thành từng mục để hệ thống tự động tính điểm trung bình và lưu vào Trang chủ.";
+        }
+        delete progress[LESSON_ID];
+        delete scores[LESSON_ID];
+      }
+
+      safeSetJSON(STORAGE_KEYS.PROGRESS, progress);
+      safeSetJSON(STORAGE_KEYS.SCORES, scores);
+    }
+
+    // =========================================================
+    // 8. RENDER TABS
+    // =========================================================
+    function renderTabs() {
+      const container = document.getElementById("sectionTabs");
+      if (!container) return;
+
+      container.innerHTML = SECTIONS.map((sec) => {
+        const st = sectionStates[sec.id];
+        const isActive = sec.id === activeSectionId;
+        const badge = st.graded
+          ? `<span class="ml-1.5 px-2 py-0.5 rounded-full text-[11px] font-bold ${
+              isActive
+                ? "bg-white/20 text-white"
+                : "bg-emerald-50 text-emerald-700 border border-emerald-200"
+            }">${st.score.toFixed(1)}đ</span>`
+          : `<span class="ml-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium ${
+              isActive ? "bg-white/15 text-blue-100" : "bg-slate-100 text-slate-500"
+            }">Chưa làm</span>`;
+
+        return `
+          <button
+            type="button"
+            data-sec="${sec.id}"
+            class="shrink-0 inline-flex items-center px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer ${
+              isActive
+                ? "bg-royal text-white shadow-sm"
+                : "bg-slate-50 text-slate-700 hover:bg-blue-50 hover:text-royal"
+            }"
+          >
+            <span>${sec.shortTitle}</span>
+            ${badge}
+          </button>
+        `;
+      }).join("");
+
+      container.querySelectorAll("button[data-sec]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeSectionId = btn.getAttribute("data-sec");
+          renderTabs();
+          renderActiveSection();
+          window.scrollTo({ top: 160, behavior: "smooth" });
+        });
+      });
+    }
+
+    // =========================================================
+    // 9. RENDER ACTIVE SECTION (THEORY + 18 QUESTIONS: 12-2-4)
+    // =========================================================
+    function renderActiveSection() {
+      const sec = SECTIONS.find((s) => s.id === activeSectionId);
+      const st = sectionStates[sec.id];
+      const isExpanded = theoryExpanded[sec.id];
+      const secIdx = SECTIONS.findIndex((s) => s.id === activeSectionId);
+      const nextSec = SECTIONS[secIdx + 1] || null;
+
+      // Result Banner
+      let resultBannerHtml = "";
+      if (st.graded) {
+        const isHigh = st.score >= 8.0;
+        const isPass = st.score >= 5.0;
+        const bannerStyle = isHigh
+          ? "bg-emerald-50 border-emerald-300 text-emerald-900"
+          : isPass
+          ? "bg-blue-50 border-blue-300 text-blue-900"
+          : "bg-amber-50 border-amber-300 text-amber-900";
+        const msg = isHigh
+          ? "🎉 Xuất sắc! Em nắm rất vững kiến thức mục này!"
+          : isPass
+          ? "👍 Khá tốt! Em có thể xem lời giải và làm lại (đảo đề mới) để đạt điểm tối đa nhé."
+          : "💪 Cố gắng lên nhé! Em hãy xem lời giải chi tiết bên dưới rồi bấm Làm lại để luyện thêm.";
+
+        const syncLine = st.syncStatus || "✓ Đã lưu điểm vào trình duyệt và gửi lên sheet Bài 11.";
+
+        resultBannerHtml = `
+          <div id="resultBanner" class="rounded-2xl border-2 p-4 sm:p-5 ${bannerStyle} flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider opacity-80">Kết quả ${sec.shortTitle} • Lần làm thứ ${st.attempt || 1}</p>
+              <p class="text-base sm:text-lg font-extrabold mt-0.5">${msg}</p>
+              <p id="bannerSyncStatus" class="text-xs mt-1 font-medium opacity-90">${syncLine}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
+              <div class="px-5 py-2.5 rounded-xl bg-white/85 border border-current/15 text-center">
+                <span class="text-2xl sm:text-3xl font-extrabold">${st.score.toFixed(2).replace(/\.00$/, ".0")}</span>
+                <span class="text-sm font-bold opacity-75"> / 10đ</span>
+              </div>
+              <button
+                id="bannerRetryBtn"
+                type="button"
+                class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white text-sm font-bold shadow-sm transition cursor-pointer"
+              >
+                🔄 Làm lại (Đảo câu hỏi &amp; đáp án)
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // Phần I: Trắc nghiệm nhiều lựa chọn (12 câu, mỗi câu 1/3đ • Tổng 4.0đ)
+      const mcqList = (st.mcqQOrder || sec.mcq.map((_, i) => i)).map((i) => sec.mcq[i]);
+      const mcqHtml = mcqList
+        .map((q, idx) => {
+          const userAns = st.mcq[q.id];
+          const letters = ["A", "B", "C", "D"];
+          const perm = (st.mcqOptOrder && st.mcqOptOrder[q.id]) || [0, 1, 2, 3];
+          const correctPos = perm.indexOf(q.correct);
+
+          const optionsHtml = perm
+            .map((origIdx, dispIdx) => {
+              const opt = q.options[origIdx];
+              const isSelected = userAns === dispIdx;
+              let cls = "border-slate-200 bg-white text-slate-700";
+              if (st.graded) {
+                if (dispIdx === correctPos) {
+                  cls = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold ring-1 ring-emerald-400";
+                } else if (isSelected && dispIdx !== correctPos) {
+                  cls = "border-rose-400 bg-rose-50 text-rose-800 ring-1 ring-rose-300";
+                }
+              } else if (isSelected) {
+                cls = "border-royal bg-blue-50 text-navy font-semibold ring-1 ring-blue-400";
+              }
+              return `
+                <button
+                  type="button"
+                  data-type="mcq"
+                  data-qid="${q.id}"
+                  data-val="${dispIdx}"
+                  class="opt-card ${st.graded ? "locked cursor-default" : "cursor-pointer"} text-left w-full px-3.5 py-3.5 rounded-xl border ${cls} flex items-start gap-3 quiz-opt-text"
+                >
+                  <span class="w-7 h-7 rounded-full shrink-0 flex items-center justify-center text-xs sm:text-sm font-bold ${
+                    isSelected ? "bg-royal text-white" : "bg-slate-100 text-slate-600"
+                  }">${letters[dispIdx]}</span>
+                  <span class="pt-0.5 leading-snug break-words min-w-0 flex-1">${opt}</span>
+                </button>
+              `;
+            })
+            .join("");
+
+          const expHtml = st.graded
+            ? `<div class="mt-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 quiz-exp-text text-slate-700">
+                 <span class="font-bold ${userAns === correctPos ? "text-emerald-700" : "text-rose-600"}">
+                   ${userAns === correctPos ? `✓ Chính xác (+1/3đ) — Đáp án: ${letters[correctPos]}` : `✗ Chưa đúng (Đáp án đúng: ${letters[correctPos]})`}
+                 </span> — ${q.explanation}
+               </div>`
+            : "";
+
+          return `
+            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-5 shadow-xs">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="text-xs sm:text-[13px] font-bold text-royal bg-blue-50 px-2.5 py-0.5 rounded-full">Câu ${idx + 1}</span>
+                <span class="text-[11px] sm:text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">${q.level}</span>
+              </div>
+              <div class="quiz-q-text font-semibold text-slate-800 mb-3">${q.question}</div>
+              ${q.svg ? `<div class="my-3.5"><div class="svg-box">${q.svg}</div><p class="text-[11px] text-center text-slate-400 mt-1">🔍 Chạm vào hình để phóng to</p></div>` : ""}
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${optionsHtml}</div>
+              ${expHtml}
+            </div>
+          `;
+        })
+        .join("");
+
+      // Phần II: Trắc nghiệm Đúng / Sai (2 câu x 1.0đ = 2.0đ)
+      const tfList = (st.tfQOrder || sec.tf.map((_, i) => i)).map((i) => sec.tf[i]);
+      const tfHtml = tfList
+        .map((q, idx) => {
+          const userMap = st.tf[q.id] || {};
+          let rightSubCount = 0;
+          const rowsHtml = q.items
+            .map((item) => {
+              const val = userMap[item.key];
+              if (st.graded && val === item.correct) rightSubCount++;
+
+              const trueCls =
+                val === true
+                  ? st.graded
+                    ? item.correct === true
+                      ? "bg-emerald-600 text-white border-emerald-600"
+                      : "bg-rose-600 text-white border-rose-600"
+                    : "bg-royal text-white border-royal"
+                  : "bg-white text-slate-600 border-slate-300 hover:border-blue-400";
+
+              const falseCls =
+                val === false
+                  ? st.graded
+                    ? item.correct === false
+                      ? "bg-emerald-600 text-white border-emerald-600"
+                      : "bg-rose-600 text-white border-rose-600"
+                    : "bg-royal text-white border-royal"
+                  : "bg-white text-slate-600 border-slate-300 hover:border-blue-400";
+
+              const statusIcon = st.graded
+                ? val === item.correct
+                  ? `<span class="text-emerald-600 font-bold text-xs ml-1">✓</span>`
+                  : `<span class="text-rose-600 font-bold text-xs ml-1">✗ (${item.correct ? "Đúng" : "Sai"})</span>`
+                : "";
+
+              return `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80">
+                  <div class="quiz-opt-text text-slate-800 break-words">
+                    <span class="font-bold text-navy mr-1">${item.key})</span>
+                    <span>${item.text}</span>
+                    ${statusIcon}
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto">
+                    <button
+                      type="button"
+                      data-type="tf"
+                      data-qid="${q.id}"
+                      data-key="${item.key}"
+                      data-val="true"
+                      class="flex-1 sm:flex-none px-4 py-2.5 sm:py-1.5 rounded-xl sm:rounded-lg border text-sm sm:text-xs font-bold transition ${st.graded ? "cursor-default" : "cursor-pointer"} ${trueCls}"
+                    >Đúng</button>
+                    <button
+                      type="button"
+                      data-type="tf"
+                      data-qid="${q.id}"
+                      data-key="${item.key}"
+                      data-val="false"
+                      class="flex-1 sm:flex-none px-4 py-2.5 sm:py-1.5 rounded-xl sm:rounded-lg border text-sm sm:text-xs font-bold transition ${st.graded ? "cursor-default" : "cursor-pointer"} ${falseCls}"
+                    >Sai</button>
+                  </div>
+                </div>
+              `;
+            })
+            .join("");
+
+          const tfPointsMap = [0, 0.1, 0.2, 0.5, 1.0];
+          const earned = tfPointsMap[rightSubCount] || 0;
+          const expHtml = st.graded
+            ? `<div class="mt-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 quiz-exp-text text-slate-700">
+                 <span class="font-bold ${rightSubCount === 4 ? "text-emerald-700" : "text-blue-700"}">
+                   Đúng ${rightSubCount}/4 ý (+${earned}đ)
+                 </span> — ${q.explanation}
+               </div>`
+            : "";
+
+          return `
+            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-5 shadow-xs">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="text-xs sm:text-[13px] font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full">Câu ${sec.mcq.length + idx + 1}</span>
+                <span class="text-[11px] sm:text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">${q.level}</span>
+              </div>
+              <div class="quiz-q-text font-semibold text-slate-800 mb-3">${q.question}</div>
+              ${q.svg ? `<div class="my-3.5"><div class="svg-box">${q.svg}</div><p class="text-[11px] text-center text-slate-400 mt-1">🔍 Chạm vào hình để phóng to</p></div>` : ""}
+              <div class="space-y-2.5">${rowsHtml}</div>
+              ${expHtml}
+            </div>
+          `;
+        })
+        .join("");
+
+      // Phần III: Trắc nghiệm trả lời ngắn (4 câu x 1.0đ = 4.0đ)
+      const shortList = (st.shortQOrder || sec.short.map((_, i) => i)).map((i) => sec.short[i]);
+      const shortHtml = shortList
+        .map((q, idx) => {
+          const val = st.short[q.id] || "";
+          const isCorrect = st.graded && normalizeAnswer(val) === normalizeAnswer(q.answer);
+          const inputCls = st.graded
+            ? isCorrect
+              ? "border-emerald-500 bg-emerald-50 text-emerald-900 font-bold"
+              : "border-rose-400 bg-rose-50 text-rose-800 font-bold"
+            : "border-slate-300 bg-white text-slate-800 focus:border-royal focus:ring-2 focus:ring-blue-500/25";
+
+          const expHtml = st.graded
+            ? `<div class="mt-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 quiz-exp-text text-slate-700">
+                 <span class="font-bold ${isCorrect ? "text-emerald-700" : "text-rose-600"}">
+                   ${isCorrect ? "✓ Chính xác (+1.0đ)" : `✗ Chưa đúng (Đáp án: ${q.answer})`}
+                 </span> — ${q.explanation}
+               </div>`
+            : "";
+
+          return `
+            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-5 shadow-xs">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="text-xs sm:text-[13px] font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full">Câu ${sec.mcq.length + sec.tf.length + idx + 1}</span>
+                <span class="text-[11px] sm:text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">${q.level}</span>
+              </div>
+              <div class="quiz-q-text font-semibold text-slate-800 mb-3">${q.question}</div>
+              ${q.svg ? `<div class="my-3.5"><div class="svg-box">${q.svg}</div><p class="text-[11px] text-center text-slate-400 mt-1">🔍 Chạm vào hình để phóng to</p></div>` : ""}
+              <div class="flex flex-wrap items-center gap-2.5">
+                <label class="text-sm font-semibold text-slate-600">Đáp số:</label>
+                <input
+                  type="text"
+                  maxlength="4"
+                  inputmode="decimal"
+                  data-type="short"
+                  data-qid="${q.id}"
+                  value="${val}"
+                  ${st.graded ? "disabled" : ""}
+                  placeholder="VD: 4"
+                  class="w-36 px-4 py-2.5 rounded-xl border text-center text-lg font-bold tracking-wider focus:outline-none transition ${inputCls}"
+                />
+                <span class="text-xs text-slate-400">(Tối đa 4 ký tự số)</span>
+              </div>
+              ${expHtml}
+            </div>
+          `;
+        })
+        .join("");
+
+      const container = document.getElementById("sectionContent");
+      container.innerHTML = `
+        ${resultBannerHtml}
+
+        <!-- PHẦN A: TÓM TẮT LÝ THUYẾT -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <button
+            id="toggleTheoryBtn"
+            type="button"
+            class="w-full px-5 py-4 bg-slate-50/80 hover:bg-slate-100/80 flex items-center justify-between gap-3 text-left transition cursor-pointer"
+          >
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-royal text-white text-xs font-extrabold flex items-center justify-center">A</span>
+              <div>
+                <h2 class="text-sm sm:text-base font-bold text-navy">${sec.fullTitle} — Tóm tắt lý thuyết</h2>
+                <p class="text-xs text-slate-500">Đọc nhanh bảng công thức trọng tâm trước khi làm 18 câu luyện tập</p>
+              </div>
+            </div>
+            <span class="text-slate-500 font-bold text-sm shrink-0">${isExpanded ? "Thu gọn ▲" : "Mở rộng ▼"}</span>
+          </button>
+          <div id="theoryBody" class="${isExpanded ? "block" : "hidden"} px-5 py-4 border-t border-slate-200">
+            ${sec.theoryHtml}
+          </div>
+        </section>
+
+        <!-- PHẦN B: BÀI TẬP TRẮC NGHIỆM -->
+        <section id="quizSectionTop" class="space-y-5">
+          <!-- Thanh thông báo lượt làm & chế độ đảo đề -->
+          <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-blue-50/70 border border-blue-200/80 text-xs sm:text-[13px]">
+            <div class="flex items-center gap-2 font-semibold text-navy">
+              <span class="px-2 py-0.5 rounded-full bg-royal text-white text-[11px] font-bold">Lần làm #${st.attempt || 1}</span>
+              <span>🔀 Câu hỏi &amp; đáp án tự động đảo ngẫu nhiên mỗi lượt làm bài</span>
+            </div>
+            <button
+              id="topShuffleRetryBtn"
+              type="button"
+              class="text-xs font-bold text-amber-700 hover:text-amber-800 bg-amber-100/90 hover:bg-amber-200/80 px-3 py-1 rounded-lg transition cursor-pointer"
+            >
+              🔄 Đổi đề / Làm lại mục này
+            </button>
+          </div>
+
+          <!-- Phần I -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+              <h3 class="text-sm sm:text-base font-extrabold text-navy">Phần I. Trắc nghiệm nhiều lựa chọn (12 câu)</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-royal border border-blue-200">1/3 điểm / câu • Tổng 4.0đ</span>
+            </div>
+            ${mcqHtml}
+          </div>
+
+          <!-- Phần II -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+              <h3 class="text-sm sm:text-base font-extrabold text-indigo-900">Phần II. Trắc nghiệm Đúng / Sai (2 câu)</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">1đ / câu (1 ý: 0,1đ • 2 ý: 0,2đ • 3 ý: 0,5đ • 4 ý: 1đ)</span>
+            </div>
+            ${tfHtml}
+          </div>
+
+          <!-- Phần III -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+              <h3 class="text-sm sm:text-base font-extrabold text-teal-900">Phần III. Trắc nghiệm trả lời ngắn (4 câu)</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200">1.0 điểm / câu • Tổng 4.0đ</span>
+            </div>
+            ${shortHtml}
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+              <button
+                id="gradeBtn"
+                type="button"
+                ${st.graded ? "disabled" : ""}
+                class="w-full sm:w-auto px-5 py-3 sm:py-2.5 rounded-xl text-[15px] sm:text-sm font-bold shadow-sm transition ${
+                  st.graded
+                    ? "bg-slate-200 text-slate-500 cursor-not-allowed"
+                    : "bg-royal hover:bg-blue-700 text-white cursor-pointer"
+                }"
+              >
+                ✓ Nộp bài &amp; Lưu điểm
+              </button>
+              <button
+                id="retryBtn"
+                type="button"
+                class="w-full sm:w-auto px-5 py-3 sm:py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white text-[15px] sm:text-sm font-bold shadow-sm transition cursor-pointer"
+              >
+                🔄 Làm lại mục này (Đảo đề)
+              </button>
+            </div>
+            ${
+              nextSec
+                ? `<button id="nextSecBtn" type="button" class="w-full sm:w-auto px-4 py-3 sm:py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-[15px] sm:text-sm font-semibold transition cursor-pointer">Chuyển sang ${nextSec.shortTitle} →</button>`
+                : `<a href="index.html" class="w-full sm:w-auto text-center px-4 py-3 sm:py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[15px] sm:text-sm font-semibold transition no-underline">Hoàn thành • Về Trang chủ →</a>`
+            }
+          </div>
+        </section>
+      `;
+
+      // Bind toggle theory
+      document.getElementById("toggleTheoryBtn").addEventListener("click", () => {
+        theoryExpanded[sec.id] = !theoryExpanded[sec.id];
+        renderActiveSection();
+      });
+
+      if (!st.graded) {
+        container.querySelectorAll('button[data-type="mcq"]').forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const qid = btn.getAttribute("data-qid");
+            const val = Number(btn.getAttribute("data-val"));
+            st.mcq[qid] = val;
+            persistStates();
+            renderActiveSection();
+          });
+        });
+
+        container.querySelectorAll('button[data-type="tf"]').forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const qid = btn.getAttribute("data-qid");
+            const key = btn.getAttribute("data-key");
+            const val = btn.getAttribute("data-val") === "true";
+            if (!st.tf[qid]) st.tf[qid] = {};
+            st.tf[qid][key] = val;
+            persistStates();
+            renderActiveSection();
+          });
+        });
+
+        container.querySelectorAll('input[data-type="short"]').forEach((inp) => {
+          inp.addEventListener("input", () => {
+            inp.value = inp.value.replace(/[^0-9.,-]/g, "").slice(0, 4);
+            st.short[inp.getAttribute("data-qid")] = inp.value;
+            persistStates();
+          });
+        });
+
+        const gradeBtn = document.getElementById("gradeBtn");
+        if (gradeBtn) gradeBtn.addEventListener("click", () => handleGradeSection(sec));
+      }
+
+      // Bind các nút làm lại (Đảo đề)
+      const doRetry = () => handleRetrySection(sec);
+      const retryBtn = document.getElementById("retryBtn");
+      const bannerRetryBtn = document.getElementById("bannerRetryBtn");
+      const topShuffleRetryBtn = document.getElementById("topShuffleRetryBtn");
+      if (retryBtn) retryBtn.addEventListener("click", doRetry);
+      if (bannerRetryBtn) bannerRetryBtn.addEventListener("click", doRetry);
+      if (topShuffleRetryBtn) topShuffleRetryBtn.addEventListener("click", doRetry);
+
+      const nextBtn = document.getElementById("nextSecBtn");
+      if (nextBtn && nextSec) {
+        nextBtn.addEventListener("click", () => {
+          activeSectionId = nextSec.id;
+          renderTabs();
+          renderActiveSection();
+          window.scrollTo({ top: 180, behavior: "smooth" });
+        });
+      }
+
+      bindSvgZoomHandlers(container);
+      renderMath(container);
+    }
+
+    // =========================================================
+    // 10. RETRY SECTION (LÀM LẠI NHIỀU LẦN — ĐẢO CÂU HỎI & ĐÁP ÁN)
+    // =========================================================
+    function handleRetrySection(sec) {
+      const prev = sectionStates[sec.id];
+      sectionStates[sec.id] = createEmptySectionState(sec, prev);
+      persistStates();
+      updateOverallSummary();
+      renderTabs();
+      renderActiveSection();
+
+      const quizTop = document.getElementById("quizSectionTop");
+      if (quizTop) {
+        quizTop.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      showToast(`🔀 Đã tạo đề mới (Lần #${sectionStates[sec.id].attempt}) — đã đảo câu hỏi và đáp án cho ${sec.shortTitle}!`);
+    }
+
+    function handleRetryAllSections() {
+      SECTIONS.forEach((sec) => {
+        const prev = sectionStates[sec.id];
+        sectionStates[sec.id] = createEmptySectionState(sec, prev);
+      });
+      persistStates();
+      updateOverallSummary();
+      renderTabs();
+      renderActiveSection();
+      window.scrollTo({ top: 180, behavior: "smooth" });
+      showToast("🔀 Đã làm mới và đảo lại toàn bộ câu hỏi & đáp án cho cả 3 mục của Bài 11!");
+    }
+
+    // =========================================================
+    // 11. GRADING (THANG ĐIỂM 4 - 2 - 4) & GOOGLE SHEET SUBMISSION
+    // =========================================================
+    function normalizeAnswer(str) {
+      return String(str || "")
+        .trim()
+        .replace(",", ".")
+        .replace(/^\+/, "");
+    }
+
+    function getScriptUrl() {
+      const appsUrl = (localStorage.getItem("toan12_apps_script_url") || "").trim();
+      const localUrl = (localStorage.getItem("toan12_script_url") || "").trim();
+      const teacherCfg = safeGetJSON(STORAGE_KEYS.TEACHER, {});
+      const teacherUrl = (teacherCfg.scriptUrl || "").trim();
+      return appsUrl || localUrl || teacherUrl || DEFAULT_SCRIPT_URL;
+    }
+
+    function setSyncStatusUI(sec, text, pillText, pillType) {
+      if (sec) {
+        sectionStates[sec.id].syncStatus = text;
+        persistStates();
+      }
+      const bannerStatus = document.getElementById("bannerSyncStatus");
+      if (bannerStatus) bannerStatus.textContent = text;
+
+      const pill = document.getElementById("sheetStatusPill");
+      if (pill) {
+        pill.textContent = pillText;
+        pill.className =
+          "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border " +
+          (pillType === "loading"
+            ? "bg-amber-50 text-amber-700 border-amber-200"
+            : pillType === "error"
+            ? "bg-rose-50 text-rose-700 border-rose-200"
+            : "bg-emerald-50 text-emerald-700 border-emerald-200");
+      }
+    }
+
+    function handleGradeSection(sec) {
+      const name = studentNameInput.value.trim();
+      const cls = studentClassInput.value.trim();
+
+      if (!name || !cls) {
+        showMissingInfoModal();
+        return;
+      }
+
+      const st = sectionStates[sec.id];
+      let p1Score = 0;
+      let p2Score = 0;
+      let p3Score = 0;
+
+      // Phần I: 12 câu, tổng 4.0đ (mỗi câu 1/3 điểm)
+      let p1Correct = 0;
+      sec.mcq.forEach((q) => {
+        const perm = (st.mcqOptOrder && st.mcqOptOrder[q.id]) || [0, 1, 2, 3];
+        const correctPos = perm.indexOf(q.correct);
+        if (st.mcq[q.id] === correctPos) p1Correct++;
+      });
+      p1Score = Math.round(((p1Correct * 4) / sec.mcq.length) * 100) / 100;
+
+      // Phần II: 2 câu x 1.0đ = 2.0đ (1 ý: 0,1đ • 2 ý: 0,2đ • 3 ý: 0,5đ • 4 ý: 1đ)
+      const tfScale = [0, 0.1, 0.2, 0.5, 1.0];
+      sec.tf.forEach((q) => {
+        const u = st.tf[q.id] || {};
+        let c = 0;
+        q.items.forEach((it) => {
+          if (u[it.key] === it.correct) c++;
+        });
+        p2Score += tfScale[c];
+      });
+      p2Score = Math.round(p2Score * 100) / 100;
+
+      // Phần III: 4 câu x 1.0đ = 4.0đ
+      sec.short.forEach((q) => {
+        const u = normalizeAnswer(st.short[q.id]);
+        const ans = normalizeAnswer(q.answer);
+        if (u !== "" && u === ans) p3Score += 1.0;
+      });
+      p3Score = Math.round(p3Score * 100) / 100;
+
+      const total = Math.round((p1Score + p2Score + p3Score) * 100) / 100;
+      st.score = total;
+      st.graded = true;
+      st.syncStatus = "⏳ Đang gửi điểm lên Google Sheet...";
+      persistStates();
+
+      // Lưu lịch sử làm bài (đồng bộ với index.html)
+      const history = safeGetJSON(STORAGE_KEYS.HISTORY, []);
+      history.push({
+        lessonId: LESSON_ID,
+        lessonTitle: `${LESSON_TITLE} (${sec.shortTitle})`,
+        studentName: name,
+        studentClass: cls,
+        score: st.score,
+        timestamp: new Date().toLocaleString("vi-VN", {
+          hour: "2-digit",
+          minute: "2-digit",
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+        }),
+      });
+      safeSetJSON(STORAGE_KEYS.HISTORY, history);
+
+      updateOverallSummary();
+      renderTabs();
+      renderActiveSection();
+
+      const banner = document.getElementById("resultBanner");
+      if (banner) banner.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      // Gửi điểm lên Google Sheet (sheet riêng "Bài 11")
+      const detailText = `Lần ${st.attempt || 1} | P1: ${p1Score}/4đ | P2: ${p2Score}/2đ | P3: ${p3Score}/4đ`;
+      submitToGoogleSheet(sec, sec.shortTitle, st.score, detailText);
+    }
+
+    async function submitToGoogleSheet(secObj, sectionTitle, scoreVal, detailText) {
+      const scriptUrl = getScriptUrl();
+      const hoTen = studentNameInput.value.trim();
+      const lop = studentClassInput.value.trim();
+      if (!scriptUrl || !hoTen || !lop) return;
+
+      setSyncStatusUI(secObj, "⏳ Đang gửi điểm lên Google Sheet...", "⏳ Đang gửi...", "loading");
+
+      const payload = {
+        hoTen,
+        lop,
+        baiHoc: "Bài 11",
+        muc: sectionTitle,
+        diem: scoreVal,
+        chiTiet: detailText,
+      };
+
+      try {
+        await fetch(scriptUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload),
+        });
+        setSyncStatusUI(
+          secObj,
+          "✓ Đã gửi điểm lên Google Sheet thành công (Sheet: Bài 11).",
+          "✓ Đã gửi lên Sheet",
+          "success"
+        );
+        showToast(`✓ Đã gửi điểm (${scoreVal}đ) vào sheet Bài 11 thành công!`);
+      } catch (err) {
+        setSyncStatusUI(
+          secObj,
+          "⚠ Đã lưu điểm trên máy, nhưng chưa gửi được lên mạng.",
+          "⚠ Chưa gửi được",
+          "error"
+        );
+        showToast("Đã lưu điểm trên máy, nhưng chưa gửi được lên mạng. Em kiểm tra lại Wi-Fi nhé!");
+      }
+    }
+
+    document.getElementById("syncSheetBtn").addEventListener("click", () => {
+      const name = studentNameInput.value.trim();
+      const cls = studentClassInput.value.trim();
+      if (!name || !cls) {
+        showMissingInfoModal();
+        return;
+      }
+
+      const gradedScores = SECTIONS
+        .map((s) => sectionStates[s.id].score)
+        .filter((v) => v !== null && v !== undefined);
+      if (gradedScores.length === 0) {
+        showToast("Em hãy nộp bài ít nhất 1 mục trước khi gửi điểm tổng hợp nhé!");
+        return;
+      }
+
+      const avg = Number((gradedScores.reduce((a, b) => a + b, 0) / gradedScores.length).toFixed(1));
+      const detail = `Mục 1: ${sectionStates.m1.score ?? "--"}đ | Mục 2: ${sectionStates.m2.score ?? "--"}đ | Mục 3: ${sectionStates.m3.score ?? "--"}đ`;
+      submitToGoogleSheet(null, `Tổng hợp (${gradedScores.length}/3 mục)`, avg, detail);
+    });
+
+    // Sự kiện nút Làm lại cả Bài 11 (dùng hộp xác nhận trực tiếp, không dùng confirm)
+    const retryAllBtn = document.getElementById("retryAllBtn");
+    const retryAllConfirmBox = document.getElementById("retryAllConfirmBox");
+    const cancelRetryAllBtn = document.getElementById("cancelRetryAllBtn");
+    const confirmRetryAllBtn = document.getElementById("confirmRetryAllBtn");
+
+    retryAllBtn.addEventListener("click", () => {
+      retryAllConfirmBox.classList.remove("hidden");
+    });
+    cancelRetryAllBtn.addEventListener("click", () => {
+      retryAllConfirmBox.classList.add("hidden");
+    });
+    confirmRetryAllBtn.addEventListener("click", () => {
+      retryAllConfirmBox.classList.add("hidden");
+      handleRetryAllSections();
+    });
+
+    // =========================================================
+    // 12. INITIALIZATION
+    // =========================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      applyFontScale();
+      initStates();
+      loadStudentInfo();
+      updateOverallSummary();
+      renderTabs();
+      renderActiveSection();
+
+      window.addEventListener("load", () => renderMath(document.body));
+    });
+  </script>
+</body>
+</html>

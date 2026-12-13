@@ -1,0 +1,2433 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 13. Ứng dụng hình học của tích phân | Toán 12 KNTT</title>
+
+  <!-- Google Fonts: Be Vietnam Pro & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: '#1e3a8a',
+            royal: '#2563eb',
+            pagebg: '#f4f6fa',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- KaTeX CDN for crisp math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --quiz-scale: 1;
+    }
+
+    body {
+      background-color: #f4f6fa;
+      color: #1e293b;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .opt-card {
+      transition: all 0.16s ease;
+    }
+    .opt-card:hover:not(.locked) {
+      border-color: #93c5fd;
+      background-color: #eff6ff;
+    }
+
+    /* Font chữ tối ưu trên điện thoại & điều chỉnh được bằng A-/A+ */
+    .quiz-q-text {
+      font-size: calc(15.5px * var(--quiz-scale));
+      line-height: 1.62;
+    }
+    .quiz-opt-text {
+      font-size: calc(15px * var(--quiz-scale));
+      line-height: 1.5;
+    }
+    .quiz-theory-text {
+      font-size: calc(14.5px * var(--quiz-scale));
+      line-height: 1.65;
+    }
+    .quiz-exp-text {
+      font-size: calc(14px * var(--quiz-scale));
+      line-height: 1.55;
+    }
+
+    @media (min-width: 640px) {
+      .quiz-q-text { font-size: calc(16px * var(--quiz-scale)); }
+      .quiz-opt-text { font-size: calc(15.5px * var(--quiz-scale)); }
+      .quiz-theory-text { font-size: calc(15px * var(--quiz-scale)); }
+    }
+
+    .katex {
+      font-size: 1.05em;
+    }
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      max-width: 100%;
+      padding: 4px 0;
+    }
+
+    /* Bảng công thức gọn đẹp, cuộn mượt trên điện thoại */
+    .formula-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+    }
+    .formula-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: calc(13.5px * var(--quiz-scale));
+      min-width: 320px;
+    }
+    .formula-table th,
+    .formula-table td {
+      padding: 8px 12px;
+      border: 1px solid #e2e8f0;
+      text-align: center;
+    }
+    .formula-table thead th {
+      background-color: #eff6ff;
+      color: #1e3a8a;
+      font-weight: 700;
+    }
+
+    /* Khung hình vẽ SVG sắc nét + hỗ trợ chạm phóng to */
+    .svg-box {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+    }
+    .svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .svg-zoomable {
+      position: relative;
+      cursor: zoom-in;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .svg-zoomable:hover {
+      border-color: #60a5fa;
+      box-shadow: 0 4px 14px -4px rgba(37, 99, 235, 0.18);
+    }
+
+    /* Tránh Safari iPhone tự zoom khi chạm vào ô nhập liệu */
+    input[type="text"] {
+      font-size: 16px;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.35); }
+      50% { box-shadow: 0 0 0 5px rgba(239, 68, 68, 0.12); }
+    }
+    .input-highlight {
+      border-color: #ef4444 !important;
+      animation: pulseRing 1.2s ease-in-out 2;
+    }
+  </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col">
+
+  <!-- =========================================================
+       1. TOP HEADER BANNER
+       ========================================================= -->
+  <header class="w-full bg-gradient-to-r from-[#1e3a8a] to-[#2563eb] text-white shadow-md">
+    <div class="max-w-[1120px] mx-auto px-3.5 sm:px-6 py-4 sm:py-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3.5">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <a
+              href="index.html"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/20 text-xs sm:text-sm font-semibold text-white transition no-underline"
+            >
+              <span>← Trang chủ</span>
+            </a>
+            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.05em] text-blue-100/95">
+              TRƯỜNG TRUNG CẤP KỸ THUẬT VÂN PHONG
+            </span>
+          </div>
+          <h1 class="text-[19px] sm:text-[24px] md:text-[26px] font-extrabold tracking-tight leading-snug text-white">
+            Bài 13. Ứng dụng hình học của tích phân
+          </h1>
+          <p class="text-xs sm:text-sm text-blue-100/90 mt-0.5">
+            Chương IV • Toán 12 – Kết nối tri thức với cuộc sống (Tập 2 • Trang 21 – 27)
+          </p>
+        </div>
+
+        <!-- Overall Lesson Progress & Score Badge -->
+        <div class="flex items-center gap-3 self-start md:self-center">
+          <div class="px-4 py-2 rounded-xl bg-white/15 border border-white/25 backdrop-blur-sm text-left md:text-right">
+            <p class="text-[11px] text-blue-100 font-medium">Điểm TB Bài 13</p>
+            <p class="text-lg font-extrabold text-white leading-tight">
+              <span id="headerAvgScore">--</span><span class="text-xs font-semibold text-blue-100"> / 10đ</span>
+              <span class="ml-1.5 text-xs font-semibold px-2 py-0.5 rounded-full bg-white/20" id="headerProgressCount">0/2 mục</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN CONTENT
+       ========================================================= -->
+  <main class="flex-1 w-full max-w-[1120px] mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-5">
+
+    <!-- =======================================================
+         2. STUDENT INFORMATION BAR
+         ======================================================= -->
+    <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3.5 sm:p-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 text-royal flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-[15px] sm:text-base font-bold text-slate-800">Thông tin học sinh</h2>
+              <span
+                id="savedBadge"
+                class="hidden items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                </svg>
+                Đã tự động lưu
+              </span>
+            </div>
+            <p class="text-xs sm:text-[13px] text-slate-500 mt-0.5">
+              Tự động đồng bộ với Trang chủ và gửi điểm vào sheet <strong>Bài 13</strong> trên Google Sheet khi nộp bài.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
+          <input
+            id="studentName"
+            type="text"
+            placeholder="Họ và tên học sinh..."
+            class="w-full sm:w-64 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-base text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-royal transition"
+          />
+          <input
+            id="studentClass"
+            type="text"
+            placeholder="Lớp (VD: 12A1...)"
+            class="w-full sm:w-44 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white text-base font-medium uppercase text-slate-800 placeholder-slate-400 placeholder:normal-case focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-royal transition"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         3. SECTION NAVIGATION TABS + CỠ CHỮ CHO ĐIỆN THOẠI (STICKY)
+         ======================================================= -->
+    <nav class="sticky top-2 z-30 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200 shadow-sm p-2">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div id="sectionTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0">
+          <!-- Rendered by JS -->
+        </div>
+        <!-- Nút chỉnh cỡ chữ tiện lợi trên điện thoại -->
+        <div class="flex items-center justify-between sm:justify-end gap-2 px-1 pt-1.5 sm:pt-0 border-t sm:border-t-0 border-slate-100 shrink-0">
+          <span class="text-xs font-medium text-slate-500 sm:hidden">Cỡ chữ trên màn hình:</span>
+          <div class="inline-flex items-center rounded-xl bg-slate-100 p-0.5 border border-slate-200">
+            <button
+              id="fontDecBtn"
+              type="button"
+              title="Giảm cỡ chữ"
+              class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-700 hover:bg-white transition cursor-pointer"
+            >A−</button>
+            <span id="fontScaleLabel" class="px-2 text-[11px] font-bold text-navy select-none">100%</span>
+            <button
+              id="fontIncBtn"
+              type="button"
+              title="Tăng cỡ chữ"
+              class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-700 hover:bg-white transition cursor-pointer"
+            >A+</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- =======================================================
+         4. ACTIVE SUBSECTION CONTAINER (THEORY + 18 QUESTIONS)
+         ======================================================= -->
+    <div id="sectionContent" class="space-y-5">
+      <!-- Rendered dynamically by JS -->
+    </div>
+
+    <!-- =======================================================
+         5. OVERALL LESSON SUMMARY & GOOGLE SHEET SYNC BAR
+         ======================================================= -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h3 class="text-sm sm:text-base font-bold text-slate-800 flex flex-wrap items-center gap-2">
+            <span>Tổng kết Bài 13 &amp; Đồng bộ Google Sheet</span>
+            <span id="sheetStatusPill" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              ● Đã kết nối Sheet
+            </span>
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1" id="syncSummaryText">
+            Hoàn thành từng mục để hệ thống tự động tính điểm trung bình và lưu vào Trang chủ.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            id="retryAllBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white text-sm font-bold shadow-sm transition cursor-pointer"
+          >
+            <span>🔄 Làm lại cả Bài 13 (Đảo đề)</span>
+          </button>
+          <button
+            id="syncSheetBtn"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-sm font-semibold shadow-sm transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
+            </svg>
+            <span>Gửi lại điểm tổng hợp</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Xác nhận làm lại cả bài (không dùng confirm) -->
+      <div id="retryAllConfirmBox" class="hidden mt-3.5 p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <span class="text-xs sm:text-sm font-medium text-amber-900">
+          Em có muốn làm lại toàn bộ 2 mục của Bài 13 với bộ câu hỏi và đáp án được đảo mới hoàn toàn không?
+        </span>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="cancelRetryAllBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 cursor-pointer">Huỷ</button>
+          <button id="confirmRetryAllBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white cursor-pointer">Đồng ý làm lại</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full border-t border-slate-200/80 bg-white/70 mt-6">
+    <div class="max-w-[1120px] mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>© 2026 Trường Trung cấp Kỹ thuật Vân Phong • Toán 12 Kết nối tri thức</span>
+      <span>Bài 13: Ứng dụng hình học của tích phân (36 câu luyện tập)</span>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL: NHẮC NHẬP THÔNG TIN HỌC SINH (KHÔNG DÙNG alert)
+       ========================================================= -->
+  <div id="infoModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[2px]">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md p-6">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+          </svg>
+        </div>
+        <div class="flex-1">
+          <h3 id="infoModalTitle" class="font-bold text-slate-800 text-base">Chưa nhập thông tin học sinh</h3>
+          <div id="infoModalBody" class="text-sm text-slate-600 mt-1.5 space-y-2"></div>
+        </div>
+      </div>
+      <div class="mt-5 flex justify-end">
+        <button
+          id="closeInfoModalBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-royal hover:bg-blue-700 text-white text-sm font-semibold transition cursor-pointer"
+        >
+          Nhập thông tin ngay
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: PHÓNG TO HÌNH VẼ / ĐỒ THỊ TRÊN ĐIỆN THOẠI
+       ========================================================= -->
+  <div id="svgZoomModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-900/75 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <span class="text-sm font-bold text-navy">🔍 Xem rõ hình minh hoạ / Đồ thị</span>
+        <button
+          id="closeSvgZoomBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition cursor-pointer"
+        >
+          ✕ Đóng
+        </button>
+      </div>
+      <div id="svgZoomBody" class="p-4 sm:p-6 overflow-auto flex items-center justify-center bg-white"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-lg"></div>
+
+  <!-- =========================================================
+       JAVASCRIPT: DATA, SVGs, GRADING (4-2-4), RETRY & SHEET SYNC
+       ========================================================= -->
+  <script>
+    // =========================================================
+    // 0. CẤU HÌNH GOOGLE APPS SCRIPT & LOCALSTORAGE
+    // =========================================================
+    const DEFAULT_SCRIPT_URL =
+      "https://script.google.com/macros/s/AKfycbxaPbm3T1Oo_lBM0-lbz_ess_wTcw6jXq2-sbiIOiGxSKzYg7s--xu485bi7j5f1GIwPA/exec";
+
+    const LESSON_ID = "bai13";
+    const LESSON_TITLE = "Bài 13. Ứng dụng hình học của tích phân";
+
+    const STORAGE_KEYS = {
+      STUDENT: "toan12_student_info",
+      PROGRESS: "toan12_progress",
+      SCORES: "toan12_scores",
+      HISTORY: "toan12_history",
+      TEACHER: "toan12_teacher_config",
+      BAI13_SECTIONS: "toan12_bai13_sections_v1",
+    };
+
+    // =========================================================
+    // 1. HÀM VẼ ĐỒ THỊ DIỆN TÍCH & KHỐI TRÒN XOAY SVG CHÍNH XÁC
+    // =========================================================
+    function buildCurvePath(fn, xMin, xMax, ox, oy, sx, sy, steps = 80) {
+      let d = "";
+      for (let i = 0; i <= steps; i++) {
+        const x = xMin + ((xMax - xMin) * i) / steps;
+        const y = fn(x);
+        const px = (ox + x * sx).toFixed(1);
+        const py = (oy - y * sy).toFixed(1);
+        d += `${i === 0 ? "M " : " L "}${px},${py}`;
+      }
+      return d.trim();
+    }
+
+    function buildAreaPath(fn, x1, x2, ox, oy, sx, sy, steps = 60) {
+      const pStart = `${(ox + x1 * sx).toFixed(1)},${oy.toFixed(1)}`;
+      const pEnd = `${(ox + x2 * sx).toFixed(1)},${oy.toFixed(1)}`;
+      let d = `M ${pStart}`;
+      for (let i = 0; i <= steps; i++) {
+        const x = x1 + ((x2 - x1) * i) / steps;
+        const y = fn(x);
+        d += ` L ${(ox + x * sx).toFixed(1)},${(oy - y * sy).toFixed(1)}`;
+      }
+      d += ` L ${pEnd} Z`;
+      return d;
+    }
+
+    function buildBetweenPath(fnTop, fnBot, x1, x2, ox, oy, sx, sy, steps = 60) {
+      let d = "";
+      for (let i = 0; i <= steps; i++) {
+        const x = x1 + ((x2 - x1) * i) / steps;
+        const px = (ox + x * sx).toFixed(1);
+        const py = (oy - fnTop(x) * sy).toFixed(1);
+        d += `${i === 0 ? "M " : " L "}${px},${py}`;
+      }
+      for (let i = steps; i >= 0; i--) {
+        const x = x1 + ((x2 - x1) * i) / steps;
+        const px = (ox + x * sx).toFixed(1);
+        const py = (oy - fnBot(x) * sy).toFixed(1);
+        d += ` L ${px},${py}`;
+      }
+      return d + " Z";
+    }
+
+    // 1. Đồ thị y = f(x) đổi dấu qua c ∈ (a; b): f(x) ≥ 0 trên [a; c], f(x) ≤ 0 trên [c; b]
+    function makeAreaSignChangeSVG() {
+      const ox = 42, oy = 108, sx = 48, sy = 44;
+      const toX = (x) => (ox + x * sx).toFixed(1);
+      const toY = (y) => (oy - y * sy).toFixed(1);
+      const fn = (x) => Math.sin(x - 0.5) * 1.45;
+      const a = 0.7, c = 0.5 + Math.PI, b = 4.65;
+      const posArea = buildAreaPath(fn, a, c, ox, oy, sx, sy, 50);
+      const negArea = buildAreaPath(fn, c, b, ox, oy, sx, sy, 40);
+      const curve = buildCurvePath(fn, 0.25, 4.9, ox, oy, sx, sy, 90);
+      return `
+        <svg viewBox="0 0 300 194" class="w-full max-w-[315px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs>
+            <marker id="ar-asc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+            </marker>
+          </defs>
+          <!-- Miền dương (xanh) và miền âm (hồng nhạt) -->
+          <path d="${posArea}" fill="#bfdbfe" fill-opacity="0.78"/>
+          <path d="${negArea}" fill="#fecdd3" fill-opacity="0.78"/>
+          <line x1="${toX(a)}" y1="${oy}" x2="${toX(a)}" y2="${toY(fn(a))}" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="4,3"/>
+          <line x1="${toX(b)}" y1="${oy}" x2="${toX(b)}" y2="${toY(fn(b))}" stroke="#e11d48" stroke-width="1.6" stroke-dasharray="4,3"/>
+          <!-- Hệ trục Oxy -->
+          <line x1="16" y1="${oy}" x2="284" y2="${oy}" stroke="#1e293b" stroke-width="1.7" marker-end="url(#ar-asc)"/>
+          <line x1="${ox}" y1="184" x2="${ox}" y2="12" stroke="#1e293b" stroke-width="1.7" marker-end="url(#ar-asc)"/>
+          <path d="${curve}" fill="none" stroke="#1e3a8a" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="${toX(c)}" cy="${oy}" r="4" fill="#dc2626"/>
+          <text x="278" y="${oy + 16}" font-size="12.5" font-style="italic" font-weight="700" fill="#1e293b">x</text>
+          <text x="${ox + 8}" y="20" font-size="12.5" font-style="italic" font-weight="700" fill="#1e293b">y</text>
+          <text x="${ox - 13}" y="${oy + 15}" font-size="11.5" font-weight="700" fill="#334155">O</text>
+          <text x="${toX(a)}" y="${oy + 16}" text-anchor="middle" font-size="12.5" font-style="italic" font-weight="800" fill="#2563eb">a</text>
+          <text x="${toX(c)}" y="${oy - 8}" text-anchor="middle" font-size="12.5" font-style="italic" font-weight="800" fill="#dc2626">c</text>
+          <text x="${toX(b)}" y="${oy - 8}" text-anchor="middle" font-size="12.5" font-style="italic" font-weight="800" fill="#e11d48">b</text>
+          <text x="${toX(2.15)}" y="${toY(0.65)}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">f(x) ≥ 0</text>
+          <text x="${toX(4.2)}" y="${toY(-0.55)}" text-anchor="middle" font-size="11" font-weight="800" fill="#9f1239">f(x) ≤ 0</text>
+          <text x="192" y="34" font-size="11.5" font-style="italic" font-weight="800" fill="#1e3a8a">y = f(x)</text>
+        </svg>
+      `;
+    }
+
+    // 2. Đồ thị hai đường cong y = f(x) nằm trên y = g(x) trên [a; b]
+    function makeAreaTwoCurvesSVG() {
+      const ox = 42, oy = 160, sx = 48, sy = 36;
+      const toX = (x) => (ox + x * sx).toFixed(1);
+      const toY = (y) => (oy - y * sy).toFixed(1);
+      const fTop = (x) => 2.8 + 0.45 * Math.sin(x * 1.15);
+      const fBot = (x) => 1.05 + 0.3 * Math.cos(x * 1.2);
+      const a = 0.85, b = 4.15;
+      const between = buildBetweenPath(fTop, fBot, a, b, ox, oy, sx, sy, 60);
+      const cTop = buildCurvePath(fTop, 0.2, 4.75, ox, oy, sx, sy, 80);
+      const cBot = buildCurvePath(fBot, 0.2, 4.75, ox, oy, sx, sy, 80);
+      return `
+        <svg viewBox="0 0 295 192" class="w-full max-w-[310px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs>
+            <marker id="ar-atc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+            </marker>
+          </defs>
+          <path d="${between}" fill="#bbf7d0" fill-opacity="0.78"/>
+          <line x1="${toX(a)}" y1="${oy}" x2="${toX(a)}" y2="${toY(fTop(a))}" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="4,3"/>
+          <line x1="${toX(b)}" y1="${oy}" x2="${toX(b)}" y2="${toY(fTop(b))}" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="4,3"/>
+          <line x1="16" y1="${oy}" x2="278" y2="${oy}" stroke="#1e293b" stroke-width="1.7" marker-end="url(#ar-atc)"/>
+          <line x1="${ox}" y1="180" x2="${ox}" y2="12" stroke="#1e293b" stroke-width="1.7" marker-end="url(#ar-atc)"/>
+          <path d="${cTop}" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="${cBot}" fill="none" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round"/>
+          <text x="272" y="${oy + 16}" font-size="12.5" font-style="italic" font-weight="700" fill="#1e293b">x</text>
+          <text x="${ox + 8}" y="20" font-size="12.5" font-style="italic" font-weight="700" fill="#1e293b">y</text>
+          <text x="${ox - 13}" y="${oy + 15}" font-size="11.5" font-weight="700" fill="#334155">O</text>
+          <text x="${toX(a)}" y="${oy + 16}" text-anchor="middle" font-size="12.5" font-style="italic" font-weight="800" fill="#15803d">a</text>
+          <text x="${toX(b)}" y="${oy + 16}" text-anchor="middle" font-size="12.5" font-style="italic" font-weight="800" fill="#15803d">b</text>
+          <text x="220" y="42" font-size="11.5" font-style="italic" font-weight="800" fill="#2563eb">y = f(x)</text>
+          <text x="220" y="138" font-size="11.5" font-style="italic" font-weight="800" fill="#dc2626">y = g(x)</text>
+          <text x="${toX(2.5)}" y="${toY(2.0)}" text-anchor="middle" font-size="13" font-weight="800" fill="#166534">S</text>
+        </svg>
+      `;
+    }
+
+    // 3. Đồ thị parabol y = x^2 trên [0; 3] (diện tích = 9)
+    function makeAreaParabolaPosSVG() {
+      const ox = 56, oy = 158, sx = 62, sy = 14;
+      const toX = (x) => (ox + x * sx).toFixed(1);
+      const toY = (y) => (oy - y * sy).toFixed(1);
+      const fn = (x) => x * x;
+      const area = buildAreaPath(fn, 0, 3, ox, oy, sx, sy, 60);
+      const curve = buildCurvePath(fn, -0.5, 3.15, ox, oy, sx, sy, 75);
+      return `
+        <svg viewBox="0 0 285 190" class="w-full max-w-[300px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs>
+            <marker id="ar-app" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+            </marker>
+          </defs>
+          <path d="${area}" fill="#dbeafe" fill-opacity="0.85"/>
+          <line x1="${toX(3)}" y1="${oy}" x2="${toX(3)}" y2="${toY(9)}" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,3"/>
+          <line x1="${ox}" y1="${toY(9)}" x2="${toX(3)}" y2="${toY(9)}" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3"/>
+          <line x1="18" y1="${oy}" x2="270" y2="${oy}" stroke="#1e293b" stroke-width="1.7" marker-end="url(#ar-app)"/>
+          <line x1="${ox}" y1="178" x2="${ox}" y2="12" stroke="#1e293b" stroke-width="1.7" marker-end="url(#ar-app)"/>
+          <path d="${curve}" fill="none" stroke="#2563eb" stroke-width="2.7" stroke-linecap="round"/>
+          <circle cx="${toX(3)}" cy="${toY(9)}" r="4" fill="#dc2626"/>
+          <text x="263" y="${oy + 16}" font-size="12.5" font-style="italic" font-weight="700" fill="#1e293b">x</text>
+          <text x="${ox + 8}" y="20" font-size="12.5" font-style="italic" font-weight="700" fill="#1e293b">y</text>
+          <text x="${ox - 14}" y="${oy + 15}" font-size="11.5" font-weight="700" fill="#334155">O</text>
+          <text x="${toX(3)}" y="${oy + 16}" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">3</text>
+          <text x="${ox - 13}" y="${Number(toY(9)) + 4}" font-size="12" font-weight="800" fill="#dc2626">9</text>
+          <text x="${toX(2.15)}" y="${toY(2.2)}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e3a8a">(H)</text>
+          <text x="150" y="34" font-size="12" font-weight="800" fill="#2563eb">y = x²</text>
+        </svg>
+      `;
+    }
+
+    // 4. Đồ thị y = 4 - x^2 và trục Ox (cắt tại -2 và 2, đỉnh (0; 4))
+    function makeAreaParabolaNegSVG() {
+      const ox = 142, oy = 152, sx = 46, sy = 28;
+      const toX = (x) => (ox + x * sx).toFixed(1);
+      const toY = (y) => (oy - y * sy).toFixed(1);
+      const fn = (x) => 4 - x * x;
+      const area = buildAreaPath(fn, -2, 2, ox, oy, sx, sy, 65);
+      const curve = buildCurvePath(fn, -2.25, 2.25, ox, oy, sx, sy, 80);
+      return `
+        <svg viewBox="0 0 285 188" class="w-full max-w-[300px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs>
+            <marker id="ar-apn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+            </marker>
+          </defs>
+          <path d="${area}" fill="#fef3c7" fill-opacity="0.85"/>
+          <line x1="18" y1="${oy}" x2="270" y2="${oy}" stroke="#1e293b" stroke-width="1.7" marker-end="url(#ar-apn)"/>
+          <line x1="${ox}" y1="178" x2="${ox}" y2="12" stroke="#1e293b" stroke-width="1.7" marker-end="url(#ar-apn)"/>
+          <path d="${curve}" fill="none" stroke="#d97706" stroke-width="2.7" stroke-linecap="round"/>
+          <circle cx="${toX(-2)}" cy="${oy}" r="3.8" fill="#d97706"/>
+          <circle cx="${toX(2)}" cy="${oy}" r="3.8" fill="#d97706"/>
+          <circle cx="${ox}" cy="${toY(4)}" r="3.8" fill="#dc2626"/>
+          <text x="263" y="${oy + 16}" font-size="12.5" font-style="italic" font-weight="700" fill="#1e293b">x</text>
+          <text x="${ox + 8}" y="20" font-size="12.5" font-style="italic" font-weight="700" fill="#1e293b">y</text>
+          <text x="${ox - 13}" y="${oy + 15}" font-size="11.5" font-weight="700" fill="#334155">O</text>
+          <text x="${toX(-2)}" y="${oy + 16}" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309">−2</text>
+          <text x="${toX(2)}" y="${oy + 16}" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309">2</text>
+          <text x="${ox - 13}" y="${Number(toY(4)) - 5}" font-size="12" font-weight="800" fill="#dc2626">4</text>
+          <text x="196" y="42" font-size="12" font-weight="800" fill="#b45309">y = 4 − x²</text>
+        </svg>
+      `;
+    }
+
+    // 5. Miền phẳng giới hạn bởi y = x^2 và y = 2x trên [0; 2]
+    function makeAreaLineParabolaSVG() {
+      const ox = 66, oy = 158, sx = 76, sy = 29;
+      const toX = (x) => (ox + x * sx).toFixed(1);
+      const toY = (y) => (oy - y * sy).toFixed(1);
+      const fLine = (x) => 2 * x;
+      const fPara = (x) => x * x;
+      const area = buildBetweenPath(fLine, fPara, 0, 2, ox, oy, sx, sy, 55);
+      const cPara = buildCurvePath(fPara, -0.5, 2.2, ox, oy, sx, sy, 75);
+      return `
+        <svg viewBox="0 0 285 190" class="w-full max-w-[300px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs>
+            <marker id="ar-alp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+            </marker>
+          </defs>
+          <path d="${area}" fill="#bfdbfe" fill-opacity="0.82"/>
+          <line x1="${toX(2)}" y1="${oy}" x2="${toX(2)}" y2="${toY(4)}" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3"/>
+          <line x1="${ox}" y1="${toY(4)}" x2="${toX(2)}" y2="${toY(4)}" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3"/>
+          <line x1="18" y1="${oy}" x2="270" y2="${oy}" stroke="#1e293b" stroke-width="1.7" marker-end="url(#ar-alp)"/>
+          <line x1="${ox}" y1="178" x2="${ox}" y2="12" stroke="#1e293b" stroke-width="1.7" marker-end="url(#ar-alp)"/>
+          <line x1="${toX(-0.3)}" y1="${toY(-0.6)}" x2="${toX(2.3)}" y2="${toY(4.6)}" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="${cPara}" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="${ox}" cy="${oy}" r="3.6" fill="#1e3a8a"/>
+          <circle cx="${toX(2)}" cy="${toY(4)}" r="4.2" fill="#dc2626"/>
+          <text x="263" y="${oy + 16}" font-size="12.5" font-style="italic" font-weight="700" fill="#1e293b">x</text>
+          <text x="${ox + 8}" y="20" font-size="12.5" font-style="italic" font-weight="700" fill="#1e293b">y</text>
+          <text x="${ox - 14}" y="${oy + 15}" font-size="11.5" font-weight="700" fill="#334155">O</text>
+          <text x="${toX(2)}" y="${oy + 16}" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626">2</text>
+          <text x="${ox - 13}" y="${Number(toY(4)) + 4}" font-size="12" font-weight="800" fill="#dc2626">4</text>
+          <text x="114" y="62" font-size="11.5" font-weight="800" fill="#dc2626">y = 2x</text>
+          <text x="228" y="88" font-size="11.5" font-weight="800" fill="#2563eb">y = x²</text>
+        </svg>
+      `;
+    }
+
+    // 6. Vật thể tổng quát cắt bởi mặt phẳng vuông góc trục Ox tạo thiết diện S(x)
+    function makeCrossSectionSVG() {
+      return `
+        <svg viewBox="0 0 320 176" class="w-full max-w-[330px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs>
+            <marker id="ar-cs" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+            </marker>
+          </defs>
+          <!-- Hình vật thể 3D thuôn mềm mại -->
+          <path d="M 68 62 C 110 34, 198 28, 250 56 C 266 74, 266 108, 250 124 C 198 148, 110 140, 68 118 C 52 104, 52 76, 68 62 Z" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
+          <!-- Mặt cắt tại x = a và x = b -->
+          <ellipse cx="68" cy="90" rx="12" ry="28" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <ellipse cx="250" cy="90" rx="14" ry="34" fill="#dbeafe" stroke="#2563eb" stroke-width="1.7"/>
+          <!-- Mặt cắt thiết diện S(x) tại vị trí x -->
+          <polygon points="146,24 190,46 190,152 146,130" fill="#dcfce7" fill-opacity="0.55" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="4,3"/>
+          <ellipse cx="168" cy="88" rx="15" ry="44" fill="#86efac" fill-opacity="0.82" stroke="#15803d" stroke-width="2.2"/>
+          <!-- Trục Ox xuyên qua đáy -->
+          <line x1="20" y1="154" x2="300" y2="154" stroke="#1e293b" stroke-width="1.8" marker-end="url(#ar-cs)"/>
+          <!-- Đường gióng a, x, b -->
+          <line x1="68" y1="118" x2="68" y2="154" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3,3"/>
+          <line x1="168" y1="132" x2="168" y2="154" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="3,3"/>
+          <line x1="250" y1="124" x2="250" y2="154" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3,3"/>
+          <circle cx="68" cy="154" r="3.4" fill="#2563eb"/>
+          <circle cx="168" cy="154" r="3.8" fill="#16a34a"/>
+          <circle cx="250" cy="154" r="3.4" fill="#2563eb"/>
+          <text x="294" y="169" font-size="12.5" font-style="italic" font-weight="700" fill="#1e293b">x</text>
+          <text x="68" y="169" text-anchor="middle" font-size="12.5" font-style="italic" font-weight="800" fill="#2563eb">a</text>
+          <text x="168" y="169" text-anchor="middle" font-size="12.5" font-style="italic" font-weight="800" fill="#15803d">x</text>
+          <text x="250" y="169" text-anchor="middle" font-size="12.5" font-style="italic" font-weight="800" fill="#2563eb">b</text>
+          <text x="168" y="92" text-anchor="middle" font-size="12" font-weight="800" fill="#14532d">S(x)</text>
+          <text x="218" y="24" font-size="11.5" font-weight="800" fill="#15803d">Thiết diện S(x)</text>
+        </svg>
+      `;
+    }
+
+    // 7. Khối tròn xoay tổng quát khi quay hình thang cong y = f(x) quanh trục Ox
+    function makeSolidRevolutionSVG() {
+      return `
+        <svg viewBox="0 0 320 184" class="w-full max-w-[330px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs>
+            <marker id="ar-sr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+            </marker>
+          </defs>
+          <!-- Thân khối tròn xoay -->
+          <path d="M 86 64 C 132 54, 186 34, 246 40 L 246 144 C 186 150, 132 130, 86 120 Z" fill="#dbeafe" fill-opacity="0.58" stroke="none"/>
+          <!-- Đường bao trên y = f(x) và đối xứng dưới -->
+          <path d="M 86 64 C 132 54, 186 34, 246 40" fill="none" stroke="#1d4ed8" stroke-width="2.7"/>
+          <path d="M 86 120 C 132 130, 186 150, 246 144" fill="none" stroke="#1d4ed8" stroke-width="2.1"/>
+          <!-- Đáy trái tại a, mặt cắt tròn giữa tại x, đáy phải tại b -->
+          <ellipse cx="86" cy="92" rx="11" ry="28" fill="#bfdbfe" fill-opacity="0.7" stroke="#2563eb" stroke-width="1.6"/>
+          <ellipse cx="166" cy="92" rx="14" ry="44" fill="#fef3c7" fill-opacity="0.78" stroke="#d97706" stroke-width="2"/>
+          <ellipse cx="246" cy="92" rx="15" ry="52" fill="#93c5fd" fill-opacity="0.65" stroke="#1d4ed8" stroke-width="2"/>
+          <!-- Trục Ox & Oy -->
+          <line x1="20" y1="92" x2="300" y2="92" stroke="#1e293b" stroke-width="1.7" marker-end="url(#ar-sr)"/>
+          <line x1="48" y1="168" x2="48" y2="14" stroke="#1e293b" stroke-width="1.7" marker-end="url(#ar-sr)"/>
+          <!-- Bán kính f(x) tại mặt cắt tròn -->
+          <line x1="166" y1="92" x2="166" y2="48" stroke="#dc2626" stroke-width="2.2"/>
+          <circle cx="86" cy="92" r="3.4" fill="#1d4ed8"/>
+          <circle cx="166" cy="92" r="3.6" fill="#dc2626"/>
+          <circle cx="246" cy="92" r="3.4" fill="#1d4ed8"/>
+          <text x="294" y="108" font-size="12.5" font-style="italic" font-weight="700" fill="#1e293b">x</text>
+          <text x="56" y="22" font-size="12.5" font-style="italic" font-weight="700" fill="#1e293b">y</text>
+          <text x="34" y="106" font-size="11.5" font-weight="700" fill="#334155">O</text>
+          <text x="72" y="107" font-size="12" font-style="italic" font-weight="800" fill="#1d4ed8">a</text>
+          <text x="155" y="107" font-size="12" font-style="italic" font-weight="800" fill="#dc2626">x</text>
+          <text x="255" y="107" font-size="12" font-style="italic" font-weight="800" fill="#1d4ed8">b</text>
+          <text x="184" y="74" font-size="11.5" font-weight="800" fill="#dc2626">R = f(x)</text>
+          <text x="196" y="26" font-size="11.5" font-style="italic" font-weight="800" fill="#1d4ed8">y = f(x)</text>
+        </svg>
+      `;
+    }
+
+    // 8. Hình nón (quay y = x trên [0; 3]) và hình trụ (quay y = 2 trên [0; 3])
+    function makeConeRevSVG() {
+      return `
+        <svg viewBox="0 0 295 178" class="w-full max-w-[305px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs>
+            <marker id="ar-cn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+            </marker>
+          </defs>
+          <!-- Hình nón từ O(62, 92) đến đáy tại x = 3 (218, 92), bán kính 56 -->
+          <polygon points="62,92 218,36 218,148" fill="#dbeafe" fill-opacity="0.65" stroke="none"/>
+          <line x1="62" y1="92" x2="218" y2="36" stroke="#2563eb" stroke-width="2.6"/>
+          <line x1="62" y1="92" x2="218" y2="148" stroke="#2563eb" stroke-width="2"/>
+          <ellipse cx="218" cy="92" rx="16" ry="56" fill="#93c5fd" fill-opacity="0.65" stroke="#1d4ed8" stroke-width="2.2"/>
+          <!-- Hệ trục -->
+          <line x1="22" y1="92" x2="278" y2="92" stroke="#1e293b" stroke-width="1.7" marker-end="url(#ar-cn)"/>
+          <line x1="62" y1="166" x2="62" y2="14" stroke="#1e293b" stroke-width="1.7" marker-end="url(#ar-cn)"/>
+          <!-- Bán kính đáy R = 3 -->
+          <line x1="218" y1="92" x2="218" y2="36" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="4,3"/>
+          <circle cx="62" cy="92" r="3.6" fill="#1e293b"/>
+          <circle cx="218" cy="92" r="3.6" fill="#dc2626"/>
+          <text x="272" y="108" font-size="12.5" font-style="italic" font-weight="700" fill="#1e293b">x</text>
+          <text x="70" y="22" font-size="12.5" font-style="italic" font-weight="700" fill="#1e293b">y</text>
+          <text x="48" y="107" font-size="11.5" font-weight="700" fill="#334155">O</text>
+          <text x="225" y="108" font-size="12" font-weight="800" fill="#dc2626">3</text>
+          <text x="195" y="66" font-size="11.5" font-weight="800" fill="#dc2626">R = 3</text>
+          <text x="132" y="54" font-size="12" font-weight="800" fill="#2563eb">y = x</text>
+        </svg>
+      `;
+    }
+
+    function makeCylRevSVG() {
+      return `
+        <svg viewBox="0 0 295 174" class="w-full max-w-[305px] bg-white rounded-xl border border-slate-200 p-2">
+          <defs>
+            <marker id="ar-cy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+            </marker>
+          </defs>
+          <!-- Hình trụ từ x = 0 (66, 90) đến x = h (214, 90), bán kính 44 -->
+          <rect x="66" y="46" width="148" height="88" fill="#dcfce7" fill-opacity="0.65" stroke="none"/>
+          <line x1="66" y1="46" x2="214" y2="46" stroke="#16a34a" stroke-width="2.6"/>
+          <line x1="66" y1="134" x2="214" y2="134" stroke="#16a34a" stroke-width="2"/>
+          <ellipse cx="66" cy="90" rx="13" ry="44" fill="#bbf7d0" fill-opacity="0.65" stroke="#15803d" stroke-width="1.6"/>
+          <ellipse cx="214" cy="90" rx="14" ry="44" fill="#86efac" fill-opacity="0.72" stroke="#15803d" stroke-width="2.2"/>
+          <!-- Hệ trục -->
+          <line x1="22" y1="90" x2="278" y2="90" stroke="#1e293b" stroke-width="1.7" marker-end="url(#ar-cy)"/>
+          <line x1="66" y1="162" x2="66" y2="14" stroke="#1e293b" stroke-width="1.7" marker-end="url(#ar-cy)"/>
+          <line x1="214" y1="90" x2="214" y2="46" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>
+          <circle cx="66" cy="90" r="3.4" fill="#1e293b"/>
+          <circle cx="214" cy="90" r="3.4" fill="#dc2626"/>
+          <text x="272" y="106" font-size="12.5" font-style="italic" font-weight="700" fill="#1e293b">x</text>
+          <text x="74" y="22" font-size="12.5" font-style="italic" font-weight="700" fill="#1e293b">y</text>
+          <text x="48" y="105" font-size="11.5" font-weight="700" fill="#334155">O</text>
+          <text x="140" y="37" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">y = 2</text>
+          <text x="190" y="72" font-size="11.5" font-weight="800" fill="#dc2626">R = 2</text>
+          <text x="224" y="106" font-size="12" font-weight="800" fill="#dc2626">b</text>
+        </svg>
+      `;
+    }
+
+    const SVGS = {
+      areaSignChange: makeAreaSignChangeSVG(),
+      areaTwoCurves: makeAreaTwoCurvesSVG(),
+      areaParabolaPos: makeAreaParabolaPosSVG(),
+      areaParabolaNeg: makeAreaParabolaNegSVG(),
+      areaLineParabola: makeAreaLineParabolaSVG(),
+      crossSection: makeCrossSectionSVG(),
+      solidRevolution: makeSolidRevolutionSVG(),
+      coneRev: makeConeRevSVG(),
+      cylRev: makeCylRevSVG(),
+    };
+
+    // =========================================================
+    // 2. DỮ LIỆU 2 MỤC CỦA BÀI 13 (36 CÂU CHUẨN 12-2-4 / MỤC)
+    // =========================================================
+    const SECTIONS = [
+      // -------------------------------------------------------
+      // MỤC 1: DIỆN TÍCH HÌNH PHẲNG
+      // -------------------------------------------------------
+      {
+        id: "m1",
+        shortTitle: "Mục 1. Diện tích hình phẳng",
+        fullTitle: "1. Ứng dụng tích phân để tính diện tích hình phẳng",
+        theoryHtml: `
+          <div class="space-y-3 quiz-theory-text text-slate-700">
+            <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/80">
+              <p class="font-bold text-navy mb-2">Hai công thức tính diện tích hình phẳng cần ghi nhớ:</p>
+              <div class="formula-table-wrap">
+                <table class="formula-table">
+                  <thead>
+                    <tr>
+                      <th>Hình phẳng giới hạn bởi</th>
+                      <th>Công thức diện tích $S$</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Đồ thị $y = f(x)$, trục $Ox$ và $x = a,\\; x = b$ ($a < b$)</td>
+                      <td>$$S = \\int_a^b |f(x)|\\,\\mathrm{d}x$$</td>
+                    </tr>
+                    <tr>
+                      <td>Hai đồ thị $y = f(x)$, $y = g(x)$ và $x = a,\\; x = b$ ($a < b$)</td>
+                      <td>$$S = \\int_a^b |f(x) - g(x)|\\,\\mathrm{d}x$$</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200">
+              <p class="font-bold text-amber-800 mb-1">Mẹo phá dấu giá trị tuyệt đối nhanh:</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li>Nếu $f(x)$ giữ nguyên dấu trên $[a; b]$ thì $\\displaystyle\\int_a^b |f(x)|\\,\\mathrm{d}x = \\left|\\int_a^b f(x)\\,\\mathrm{d}x\\right|$.</li>
+                <li>Nếu đồ thị $y = f(x)$ nằm <strong>phía trên</strong> đồ thị $y = g(x)$ trên $[a; b]$ thì $S = \\displaystyle\\int_a^b \\big[f(x) - g(x)\\big]\\,\\mathrm{d}x$.</li>
+                <li>Nếu chưa cho sẵn cận $a, b$: giải phương trình hoành độ giao điểm $f(x) = g(x)$ (hoặc $f(x) = 0$) để tìm cận.</li>
+              </ul>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="svg-zoomable bg-white border border-slate-200 rounded-xl p-3 text-center">
+                ${SVGS.areaSignChange}
+                <p class="text-xs font-semibold text-slate-600 mt-1">$S = \\int_a^c f(x)\\,\\mathrm{d}x - \\int_c^b f(x)\\,\\mathrm{d}x$</p>
+              </div>
+              <div class="svg-zoomable bg-white border border-slate-200 rounded-xl p-3 text-center">
+                ${SVGS.areaTwoCurves}
+                <p class="text-xs font-semibold text-slate-600 mt-1">$S = \\int_a^b \\big[f(x) - g(x)\\big]\\,\\mathrm{d}x$ khi $f(x) \\ge g(x)$</p>
+              </div>
+            </div>
+          </div>
+        `,
+        mcq: [
+          {
+            id: "m1_q1",
+            level: "Nhận biết",
+            question: "Cho hàm số $y = f(x)$ liên tục trên đoạn $[a; b]$. Diện tích $S$ của hình phẳng giới hạn bởi đồ thị hàm số $y = f(x)$, trục hoành $Ox$ và hai đường thẳng $x = a,\\; x = b$ được tính theo công thức:",
+            options: [
+              "$S = \\displaystyle\\int_a^b |f(x)|\\,\\mathrm{d}x$",
+              "$S = \\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x$",
+              "$S = \\pi\\displaystyle\\int_a^b [f(x)]^2\\,\\mathrm{d}x$",
+              "$S = \\pi\\displaystyle\\int_a^b |f(x)|\\,\\mathrm{d}x$",
+            ],
+            correct: 0,
+            explanation: "Công thức diện tích hình phẳng giới hạn bởi đồ thị $y = f(x)$, trục $Ox$ và hai đường thẳng $x = a, x = b$ luôn có dấu giá trị tuyệt đối: $S = \\int_a^b |f(x)|\\,\\mathrm{d}x$.",
+          },
+          {
+            id: "m1_q2",
+            level: "Nhận biết",
+            question: "Cho hai hàm số $y = f(x)$ và $y = g(x)$ liên tục trên đoạn $[a; b]$. Diện tích $S$ của hình phẳng giới hạn bởi đồ thị hai hàm số đó và hai đường thẳng $x = a,\\; x = b$ được tính theo công thức:",
+            options: [
+              "$S = \\displaystyle\\int_a^b |f(x) - g(x)|\\,\\mathrm{d}x$",
+              "$S = \\displaystyle\\int_a^b |f(x) + g(x)|\\,\\mathrm{d}x$",
+              "$S = \\pi\\displaystyle\\int_a^b |f(x) - g(x)|\\,\\mathrm{d}x$",
+              "$S = \\displaystyle\\int_a^b \\big[f(x) - g(x)\\big]^2\\,\\mathrm{d}x$",
+            ],
+            correct: 0,
+            explanation: "Theo công thức SGK, diện tích hình phẳng giới hạn bởi hai đường cong $y = f(x)$, $y = g(x)$ và $x = a, x = b$ là $S = \\int_a^b |f(x) - g(x)|\\,\\mathrm{d}x$.",
+          },
+          {
+            id: "m1_q3",
+            level: "Nhận biết",
+            question: "Cho hàm số $y = f(x)$ liên tục trên đoạn $[a; b]$ có đồ thị cắt trục hoành tại điểm $c \\in (a; b)$ như hình vẽ. Diện tích $S$ của phần hình phẳng tô màu là:",
+            svg: SVGS.areaSignChange,
+            options: [
+              "$S = \\displaystyle\\int_a^c f(x)\\,\\mathrm{d}x - \\int_c^b f(x)\\,\\mathrm{d}x$",
+              "$S = \\displaystyle\\int_a^c f(x)\\,\\mathrm{d}x + \\int_c^b f(x)\\,\\mathrm{d}x$",
+              "$S = -\\displaystyle\\int_a^c f(x)\\,\\mathrm{d}x + \\int_c^b f(x)\\,\\mathrm{d}x$",
+              "$S = -\\displaystyle\\int_a^c f(x)\\,\\mathrm{d}x - \\int_c^b f(x)\\,\\mathrm{d}x$",
+            ],
+            correct: 0,
+            explanation: "Trên $[a; c]$ đồ thị nằm trên $Ox$ ($f(x) \\ge 0$) nên $|f(x)| = f(x)$; trên $[c; b]$ đồ thị nằm dưới $Ox$ ($f(x) \\le 0$) nên $|f(x)| = -f(x)$. Vậy $S = \\int_a^c f(x)\\,\\mathrm{d}x - \\int_c^b f(x)\\,\\mathrm{d}x$.",
+          },
+          {
+            id: "m1_q4",
+            level: "Nhận biết",
+            question: "Quan sát hai đồ thị $y = f(x)$ và $y = g(x)$ trên đoạn $[a; b]$ như hình vẽ (với đồ thị $y = f(x)$ nằm phía trên đồ thị $y = g(x)$). Diện tích $S$ của miền tô màu xanh là:",
+            svg: SVGS.areaTwoCurves,
+            options: [
+              "$S = \\displaystyle\\int_a^b \\big[f(x) - g(x)\\big]\\,\\mathrm{d}x$",
+              "$S = \\displaystyle\\int_a^b \\big[g(x) - f(x)\\big]\\,\\mathrm{d}x$",
+              "$S = \\displaystyle\\int_a^b \\big[f(x) + g(x)\\big]\\,\\mathrm{d}x$",
+              "$S = \\pi\\displaystyle\\int_a^b \\big[f(x) - g(x)\\big]\\,\\mathrm{d}x$",
+            ],
+            correct: 0,
+            explanation: "Vì $f(x) \\ge g(x)$ với mọi $x \\in [a; b]$ nên $|f(x) - g(x)| = f(x) - g(x)$. Vậy $S = \\int_a^b [f(x) - g(x)]\\,\\mathrm{d}x$.",
+          },
+          {
+            id: "m1_q5",
+            level: "Nhận biết",
+            question: "Diện tích hình phẳng $(H)$ giới hạn bởi parabol $y = x^2$, trục hoành $Ox$ và hai đường thẳng $x = 0,\\; x = 3$ (như hình vẽ) bằng:",
+            svg: SVGS.areaParabolaPos,
+            options: [
+              "$9$",
+              "$27$",
+              "$3$",
+              "$6$",
+            ],
+            correct: 0,
+            explanation: "Vì $x^2 \\ge 0$ trên $[0; 3]$ nên $S = \\int_0^3 x^2\\,\\mathrm{d}x = \\dfrac{x^3}{3}\\Big|_0^3 = \\dfrac{27}{3} - 0 = 9$.",
+          },
+          {
+            id: "m1_q6",
+            level: "Nhận biết",
+            question: "Diện tích hình phẳng giới hạn bởi đường thẳng $y = 2x + 1$, trục hoành $Ox$ và hai đường thẳng $x = 0,\\; x = 2$ bằng:",
+            options: [
+              "$6$",
+              "$4$",
+              "$5$",
+              "$8$",
+            ],
+            correct: 0,
+            explanation: "Vì $2x + 1 > 0$ trên $[0; 2]$ nên $S = \\int_0^2 (2x + 1)\\,\\mathrm{d}x = (x^2 + x)\\Big|_0^2 = 4 + 2 = 6$.",
+          },
+          {
+            id: "m1_q7",
+            level: "Thông hiểu",
+            question: "Diện tích hình phẳng giới hạn bởi đồ thị hàm số $y = e^x$, trục hoành $Ox$ và hai đường thẳng $x = 0,\\; x = 2$ bằng:",
+            options: [
+              "$e^2 - 1$",
+              "$e^2$",
+              "$e^2 + 1$",
+              "$2e$",
+            ],
+            correct: 0,
+            explanation: "Vì $e^x > 0$ với mọi $x \\in [0; 2]$ nên $S = \\int_0^2 e^x\\,\\mathrm{d}x = e^x\\Big|_0^2 = e^2 - e^0 = e^2 - 1$.",
+          },
+          {
+            id: "m1_q8",
+            level: "Thông hiểu",
+            question: "Diện tích hình phẳng giới hạn bởi đồ thị hàm số $y = \\cos x$, trục hoành $Ox$ và hai đường thẳng $x = 0,\\; x = \\dfrac{\\pi}{2}$ bằng:",
+            options: [
+              "$1$",
+              "$2$",
+              "$0$",
+              "$\\dfrac{\\pi}{2}$",
+            ],
+            correct: 0,
+            explanation: "Trên $\\left[0; \\dfrac{\\pi}{2}\\right]$, ta có $\\cos x \\ge 0$ nên $S = \\int_0^{\\frac{\\pi}{2}} \\cos x\\,\\mathrm{d}x = \\sin x\\Big|_0^{\\frac{\\pi}{2}} = 1 - 0 = 1$.",
+          },
+          {
+            id: "m1_q9",
+            level: "Thông hiểu",
+            question: "Diện tích hình phẳng giới hạn bởi đồ thị hàm số $y = x^2 - 4$, trục hoành $Ox$ và hai đường thẳng $x = 0,\\; x = 2$ bằng:",
+            options: [
+              "$\\dfrac{16}{3}$",
+              "$-\\dfrac{16}{3}$",
+              "$\\dfrac{8}{3}$",
+              "$8$",
+            ],
+            correct: 0,
+            explanation: "Trên đoạn $[0; 2]$, ta có $x^2 - 4 \\le 0$ nên $|x^2 - 4| = 4 - x^2$. Do đó $S = \\int_0^2 (4 - x^2)\\,\\mathrm{d}x = \\left(4x - \\dfrac{x^3}{3}\\right)\\Big|_0^2 = 8 - \\dfrac{8}{3} = \\dfrac{16}{3}$.",
+          },
+          {
+            id: "m1_q10",
+            level: "Thông hiểu",
+            question: "Diện tích hình phẳng giới hạn bởi parabol $y = x^2$ và đường thẳng $y = 2x$ (như hình vẽ) bằng:",
+            svg: SVGS.areaLineParabola,
+            options: [
+              "$\\dfrac{4}{3}$",
+              "$\\dfrac{8}{3}$",
+              "$4$",
+              "$2$",
+            ],
+            correct: 0,
+            explanation: "Hoành độ giao điểm: $x^2 = 2x \\Leftrightarrow x = 0$ hoặc $x = 2$. Trên $[0; 2]$, $2x \\ge x^2$ nên $S = \\int_0^2 (2x - x^2)\\,\\mathrm{d}x = \\left(x^2 - \\dfrac{x^3}{3}\\right)\\Big|_0^2 = 4 - \\dfrac{8}{3} = \\dfrac{4}{3}$.",
+          },
+          {
+            id: "m1_q11",
+            level: "Thông hiểu",
+            question: "Diện tích hình phẳng giới hạn bởi hai đồ thị $y = x^2 + 1$, $y = 1$ và hai đường thẳng $x = 0,\\; x = 3$ bằng:",
+            options: [
+              "$9$",
+              "$12$",
+              "$6$",
+              "$3$",
+            ],
+            correct: 0,
+            explanation: "Ta có $S = \\int_0^3 |(x^2 + 1) - 1|\\,\\mathrm{d}x = \\int_0^3 x^2\\,\\mathrm{d}x = \\dfrac{x^3}{3}\\Big|_0^3 = 9$.",
+          },
+          {
+            id: "m1_q12",
+            level: "Thông hiểu",
+            question: "Diện tích hình phẳng giới hạn bởi parabol $y = 4 - x^2$ và trục hoành $Ox$ (như hình vẽ) bằng:",
+            svg: SVGS.areaParabolaNeg,
+            options: [
+              "$\\dfrac{32}{3}$",
+              "$\\dfrac{16}{3}$",
+              "$16$",
+              "$8$",
+            ],
+            correct: 0,
+            explanation: "Hoành độ giao điểm với $Ox$: $4 - x^2 = 0 \\Leftrightarrow x = -2$ hoặc $x = 2$. Do $4 - x^2 \\ge 0$ trên $[-2; 2]$ nên $S = \\int_{-2}^2 (4 - x^2)\\,\\mathrm{d}x = \\left(4x - \\dfrac{x^3}{3}\\right)\\Big|_{-2}^2 = \\dfrac{16}{3} - \\left(-\\dfrac{16}{3}\\right) = \\dfrac{32}{3}$.",
+          },
+        ],
+        tf: [
+          {
+            id: "m1_tf1",
+            level: "Thông hiểu",
+            question: "Cho hình phẳng $(H)$ giới hạn bởi đồ thị hàm số $y = x^2$, trục hoành $Ox$ và hai đường thẳng $x = 0,\\; x = 3$ (như hình vẽ). Xét tính đúng sai của các khẳng định sau:",
+            svg: SVGS.areaParabolaPos,
+            items: [
+              { key: "a", text: "Trên đoạn $[0; 3]$, ta luôn có $x^2 \\ge 0$.", correct: true },
+              { key: "b", text: "Diện tích hình phẳng $(H)$ được tính bởi $S = \\displaystyle\\int_0^3 x^2\\,\\mathrm{d}x$.", correct: true },
+              { key: "c", text: "Diện tích hình phẳng $(H)$ bằng $9$.", correct: true },
+              { key: "d", text: "Diện tích phần hình phẳng giới hạn bởi $y = x^2$, $Ox$, $x = 1$ và $x = 3$ bằng $8$.", correct: false },
+            ],
+            explanation: "Ta có $\\int_1^3 x^2\\,\\mathrm{d}x = \\dfrac{3^3}{3} - \\dfrac{1^3}{3} = 9 - \\dfrac{1}{3} = \\dfrac{26}{3} \\ne 8$, nên ý d) sai.",
+          },
+          {
+            id: "m1_tf2",
+            level: "Thông hiểu",
+            question: "Cho hình phẳng $(H)$ giới hạn bởi parabol $y = x^2$ và đường thẳng $y = 2x$ (như hình vẽ). Xét tính đúng sai của các khẳng định sau:",
+            svg: SVGS.areaLineParabola,
+            items: [
+              { key: "a", text: "Phương trình hoành độ giao điểm của hai đồ thị là $x^2 = 2x$, có hai nghiệm $x = 0$ và $x = 2$.", correct: true },
+              { key: "b", text: "Trên đoạn $[0; 2]$, đường thẳng $y = 2x$ nằm phía trên parabol $y = x^2$.", correct: true },
+              { key: "c", text: "Diện tích hình phẳng $(H)$ là $S = \\displaystyle\\int_0^2 (2x - x^2)\\,\\mathrm{d}x$.", correct: true },
+              { key: "d", text: "Diện tích hình phẳng $(H)$ bằng $4$.", correct: false },
+            ],
+            explanation: "Ta tính được $S = \\left(x^2 - \\dfrac{x^3}{3}\\right)\\Big|_0^2 = 4 - \\dfrac{8}{3} = \\dfrac{4}{3} \\ne 4$, nên ý d) sai.",
+          },
+        ],
+        short: [
+          {
+            id: "m1_s1",
+            level: "Nhận biết",
+            question: "Tính diện tích hình phẳng giới hạn bởi đồ thị hàm số $y = 3x^2$, trục hoành $Ox$ và hai đường thẳng $x = 1,\\; x = 2$.",
+            answer: "7",
+            explanation: "Ta có $S = \\int_1^2 3x^2\\,\\mathrm{d}x = x^3\\Big|_1^2 = 8 - 1 = 7$.",
+          },
+          {
+            id: "m1_s2",
+            level: "Nhận biết",
+            question: "Tính diện tích hình phẳng giới hạn bởi đường thẳng $y = 2x + 3$, trục hoành $Ox$ và hai đường thẳng $x = 0,\\; x = 2$.",
+            answer: "10",
+            explanation: "Ta có $S = \\int_0^2 (2x + 3)\\,\\mathrm{d}x = (x^2 + 3x)\\Big|_0^2 = 4 + 6 = 10$.",
+          },
+          {
+            id: "m1_s3",
+            level: "Thông hiểu",
+            question: "Tính diện tích hình phẳng giới hạn bởi parabol $y = x^2$ và đường thẳng $y = 3x$ (viết kết quả dưới dạng số thập phân).",
+            answer: "4.5",
+            explanation: "Hoành độ giao điểm: $x^2 = 3x \\Leftrightarrow x = 0; x = 3$. Diện tích $S = \\int_0^3 (3x - x^2)\\,\\mathrm{d}x = \\left(\\dfrac{3}{2}x^2 - \\dfrac{x^3}{3}\\right)\\Big|_0^3 = 13{,}5 - 9 = 4{,}5$.",
+          },
+          {
+            id: "m1_s4",
+            level: "Thông hiểu",
+            question: "Cho hàm số $y = f(x)$ liên tục trên đoạn $[a; b]$ có đồ thị cắt trục hoành tại điểm $c \\in (a; b)$ như hình vẽ. Biết $\\displaystyle\\int_a^c f(x)\\,\\mathrm{d}x = 5$ và $\\displaystyle\\int_c^b f(x)\\,\\mathrm{d}x = -3$. Tính diện tích hình phẳng tô màu.",
+            svg: SVGS.areaSignChange,
+            answer: "8",
+            explanation: "Diện tích miền tô màu là $S = \\int_a^c f(x)\\,\\mathrm{d}x - \\int_c^b f(x)\\,\\mathrm{d}x = 5 - (-3) = 8$.",
+          },
+        ],
+      },
+
+      // -------------------------------------------------------
+      // MỤC 2: THỂ TÍCH VẬT THỂ VÀ KHỐI TRÒN XOAY
+      // -------------------------------------------------------
+      {
+        id: "m2",
+        shortTitle: "Mục 2. Thể tích & Tròn xoay",
+        fullTitle: "2. Ứng dụng tích phân để tính thể tích vật thể và khối tròn xoay",
+        theoryHtml: `
+          <div class="space-y-3 quiz-theory-text text-slate-700">
+            <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/80">
+              <p class="font-bold text-navy mb-2">Hai công thức tính thể tích cần phân biệt thật kỹ:</p>
+              <div class="formula-table-wrap">
+                <table class="formula-table">
+                  <thead>
+                    <tr>
+                      <th>Bài toán</th>
+                      <th>Công thức thể tích $V$</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Thể tích vật thể</strong> cắt bởi $x = a,\\; x = b$ có diện tích thiết diện là $S(x)$</td>
+                      <td>$$V = \\int_a^b S(x)\\,\\mathrm{d}x \\quad (\\text{KHÔNG có } \\pi)$$</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Thể tích khối tròn xoay</strong> khi quay hình phẳng giới hạn bởi $y = f(x),\\; Ox,\\; x = a,\\; x = b$ quanh trục $Ox$</td>
+                      <td>$$V = \\pi\\int_a^b \\big[f(x)\\big]^2\\,\\mathrm{d}x \\quad (\\text{CÓ } \\pi \\text{ và BÌNH PHƯƠNG})$$</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80">
+              <p class="font-bold text-emerald-800 mb-1">Chú ý tránh nhầm lẫn khi làm trắc nghiệm:</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li><strong>Tính thể tích theo diện tích thiết diện $S(x)$:</strong> chỉ lấy $\\int_a^b S(x)\\,\\mathrm{d}x$ (tuyệt đối không nhân thêm $\\pi$).</li>
+                <li><strong>Tính thể tích khối tròn xoay quanh $Ox$:</strong> nhớ luôn có <strong>$\\pi$</strong> ở phía trước và <strong>bình phương $[f(x)]^2$</strong> bên trong dấu tích phân!</li>
+              </ul>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="svg-zoomable bg-white border border-slate-200 rounded-xl p-3 text-center">
+                ${SVGS.crossSection}
+                <p class="text-xs font-semibold text-slate-600 mt-1">Thể tích vật thể theo thiết diện: $V = \\int_a^b S(x)\\,\\mathrm{d}x$</p>
+              </div>
+              <div class="svg-zoomable bg-white border border-slate-200 rounded-xl p-3 text-center">
+                ${SVGS.solidRevolution}
+                <p class="text-xs font-semibold text-slate-600 mt-1">Thể tích khối tròn xoay quanh $Ox$: $V = \\pi\\int_a^b [f(x)]^2\\,\\mathrm{d}x$</p>
+              </div>
+            </div>
+          </div>
+        `,
+        mcq: [
+          {
+            id: "m2_q1",
+            level: "Nhận biết",
+            question: "Một vật thể nằm giữa hai mặt phẳng $x = a$ và $x = b$ ($a < b$). Cắt vật thể bởi mặt phẳng vuông góc với trục $Ox$ tại điểm có hoành độ $x \\in [a; b]$ ta được thiết diện có diện tích là $S(x)$ liên tục trên $[a; b]$ (như hình vẽ). Thể tích $V$ của vật thể đó được tính theo công thức:",
+            svg: SVGS.crossSection,
+            options: [
+              "$V = \\displaystyle\\int_a^b S(x)\\,\\mathrm{d}x$",
+              "$V = \\pi\\displaystyle\\int_a^b S(x)\\,\\mathrm{d}x$",
+              "$V = \\pi\\displaystyle\\int_a^b [S(x)]^2\\,\\mathrm{d}x$",
+              "$V = \\displaystyle\\int_a^b [S(x)]^2\\,\\mathrm{d}x$",
+            ],
+            correct: 0,
+            explanation: "Thể tích vật thể tính theo diện tích thiết diện $S(x)$ là $V = \\int_a^b S(x)\\,\\mathrm{d}x$ (không có hằng số $\\pi$).",
+          },
+          {
+            id: "m2_q2",
+            level: "Nhận biết",
+            question: "Cho hình phẳng giới hạn bởi đồ thị hàm số $y = f(x)$ liên tục trên $[a; b]$, trục hoành $Ox$ và hai đường thẳng $x = a,\\; x = b$. Khi quay hình phẳng đó quanh trục $Ox$ (như hình vẽ), thể tích $V$ của khối tròn xoay tạo thành là:",
+            svg: SVGS.solidRevolution,
+            options: [
+              "$V = \\pi\\displaystyle\\int_a^b \\big[f(x)\\big]^2\\,\\mathrm{d}x$",
+              "$V = \\displaystyle\\int_a^b \\big[f(x)\\big]^2\\,\\mathrm{d}x$",
+              "$V = \\pi\\displaystyle\\int_a^b f(x)\\,\\mathrm{d}x$",
+              "$V = 2\\pi\\displaystyle\\int_a^b \\big[f(x)\\big]^2\\,\\mathrm{d}x$",
+            ],
+            correct: 0,
+            explanation: "Khi quay quanh trục $Ox$, mỗi mặt cắt là hình tròn bán kính $R = |f(x)|$ có diện tích $S(x) = \\pi [f(x)]^2$, nên $V = \\pi\\int_a^b [f(x)]^2\\,\\mathrm{d}x$.",
+          },
+          {
+            id: "m2_q3",
+            level: "Nhận biết",
+            question: "Một vật thể nằm giữa hai mặt phẳng $x = 0$ và $x = 2$, có diện tích thiết diện khi cắt bởi mặt phẳng vuông góc với trục $Ox$ tại điểm có hoành độ $x$ là $S(x) = 3x^2$ (như hình vẽ). Thể tích của vật thể đó bằng:",
+            svg: SVGS.crossSection,
+            options: [
+              "$8$",
+              "$8\\pi$",
+              "$12$",
+              "$4$",
+            ],
+            correct: 0,
+            explanation: "Ta có $V = \\int_0^2 3x^2\\,\\mathrm{d}x = x^3\\Big|_0^2 = 2^3 - 0 = 8$.",
+          },
+          {
+            id: "m2_q4",
+            level: "Nhận biết",
+            question: "Một vật thể nằm giữa hai mặt phẳng $x = 1$ và $x = 4$, có diện tích thiết diện khi cắt bởi mặt phẳng vuông góc với trục $Ox$ tại hoành độ $x$ là $S(x) = 2x$. Thể tích của vật thể đó bằng:",
+            options: [
+              "$15$",
+              "$16$",
+              "$15\\pi$",
+              "$8$",
+            ],
+            correct: 0,
+            explanation: "Ta có $V = \\int_1^4 2x\\,\\mathrm{d}x = x^2\\Big|_1^4 = 16 - 1 = 15$.",
+          },
+          {
+            id: "m2_q5",
+            level: "Nhận biết",
+            question: "Quay hình phẳng giới hạn bởi đường thẳng $y = 2$, trục hoành $Ox$ và hai đường thẳng $x = 0,\\; x = 3$ quanh trục $Ox$ (như hình vẽ). Thể tích khối trụ tròn xoay tạo thành bằng:",
+            svg: SVGS.cylRev,
+            options: [
+              "$12\\pi$",
+              "$6\\pi$",
+              "$12$",
+              "$18\\pi$",
+            ],
+            correct: 0,
+            explanation: "Ta có $V = \\pi\\int_0^3 2^2\\,\\mathrm{d}x = \\pi\\int_0^3 4\\,\\mathrm{d}x = 4\\pi \\cdot 3 = 12\\pi$.",
+          },
+          {
+            id: "m2_q6",
+            level: "Nhận biết",
+            question: "Quay hình phẳng giới hạn bởi đường thẳng $y = x$, trục hoành $Ox$ và hai đường thẳng $x = 0,\\; x = 3$ quanh trục $Ox$ (như hình vẽ). Thể tích khối nón tròn xoay tạo thành bằng:",
+            svg: SVGS.coneRev,
+            options: [
+              "$9\\pi$",
+              "$27\\pi$",
+              "$9$",
+              "$3\\pi$",
+            ],
+            correct: 0,
+            explanation: "Ta có $V = \\pi\\int_0^3 x^2\\,\\mathrm{d}x = \\pi\\cdot\\dfrac{x^3}{3}\\Big|_0^3 = 9\\pi$.",
+          },
+          {
+            id: "m2_q7",
+            level: "Thông hiểu",
+            question: "Quay hình phẳng giới hạn bởi đồ thị hàm số $y = \\sqrt{x}$, trục hoành $Ox$ và hai đường thẳng $x = 0,\\; x = 2$ quanh trục $Ox$. Thể tích khối tròn xoay tạo thành bằng:",
+            options: [
+              "$2\\pi$",
+              "$4\\pi$",
+              "$2$",
+              "$\\pi$",
+            ],
+            correct: 0,
+            explanation: "Ta có $V = \\pi\\int_0^2 (\\sqrt{x})^2\\,\\mathrm{d}x = \\pi\\int_0^2 x\\,\\mathrm{d}x = \\pi\\cdot\\dfrac{x^2}{2}\\Big|_0^2 = 2\\pi$.",
+          },
+          {
+            id: "m2_q8",
+            level: "Thông hiểu",
+            question: "Quay hình phẳng giới hạn bởi đồ thị hàm số $y = \\sqrt{2x + 1}$, trục hoành $Ox$ và hai đường thẳng $x = 0,\\; x = 2$ quanh trục $Ox$. Thể tích khối tròn xoay tạo thành bằng:",
+            options: [
+              "$6\\pi$",
+              "$6$",
+              "$4\\pi$",
+              "$8\\pi$",
+            ],
+            correct: 0,
+            explanation: "Ta có $V = \\pi\\int_0^2 (2x + 1)\\,\\mathrm{d}x = \\pi(x^2 + x)\\Big|_0^2 = \\pi(4 + 2) = 6\\pi$.",
+          },
+          {
+            id: "m2_q9",
+            level: "Thông hiểu",
+            question: "Quay hình phẳng giới hạn bởi đồ thị hàm số $y = x^2$, trục hoành $Ox$ và hai đường thẳng $x = 0,\\; x = 1$ quanh trục $Ox$. Thể tích khối tròn xoay tạo thành bằng:",
+            options: [
+              "$\\dfrac{\\pi}{5}$",
+              "$\\dfrac{\\pi}{3}$",
+              "$\\dfrac{1}{5}$",
+              "$\\pi$",
+            ],
+            correct: 0,
+            explanation: "Ta có $V = \\pi\\int_0^1 (x^2)^2\\,\\mathrm{d}x = \\pi\\int_0^1 x^4\\,\\mathrm{d}x = \\pi\\cdot\\dfrac{x^5}{5}\\Big|_0^1 = \\dfrac{\\pi}{5}$.",
+          },
+          {
+            id: "m2_q10",
+            level: "Thông hiểu",
+            question: "Quay hình phẳng giới hạn bởi đồ thị hàm số $y = e^x$, trục hoành $Ox$ và hai đường thẳng $x = 0,\\; x = 1$ quanh trục $Ox$. Thể tích khối tròn xoay tạo thành được biểu diễn bởi tích phân nào sau đây?",
+            options: [
+              "$V = \\pi\\displaystyle\\int_0^1 e^{2x}\\,\\mathrm{d}x$",
+              "$V = \\pi\\displaystyle\\int_0^1 e^x\\,\\mathrm{d}x$",
+              "$V = \\displaystyle\\int_0^1 e^{2x}\\,\\mathrm{d}x$",
+              "$V = \\pi\\displaystyle\\int_0^1 e^{x^2}\\,\\mathrm{d}x$",
+            ],
+            correct: 0,
+            explanation: "Vì $(e^x)^2 = e^{2x}$ nên thể tích khối tròn xoay là $V = \\pi\\int_0^1 e^{2x}\\,\\mathrm{d}x$.",
+          },
+          {
+            id: "m2_q11",
+            level: "Thông hiểu",
+            question: "Một vật thể nằm giữa hai mặt phẳng $x = 0$ và $x = 3$. Cắt vật thể bởi mặt phẳng vuông góc với trục $Ox$ tại điểm có hoành độ $x \\in [0; 3]$ ta được thiết diện là một hình vuông có độ dài cạnh bằng $x$ (như hình vẽ). Thể tích của vật thể bằng:",
+            svg: SVGS.crossSection,
+            options: [
+              "$9$",
+              "$9\\pi$",
+              "$27$",
+              "$3$",
+            ],
+            correct: 0,
+            explanation: "Hình vuông cạnh $x$ có diện tích thiết diện $S(x) = x^2$. Do đó thể tích vật thể là $V = \\int_0^3 x^2\\,\\mathrm{d}x = \\dfrac{x^3}{3}\\Big|_0^3 = 9$.",
+          },
+          {
+            id: "m2_q12",
+            level: "Thông hiểu",
+            question: "Quay hình phẳng giới hạn bởi nửa đường tròn $y = \\sqrt{4 - x^2}$ và trục hoành $Ox$ ($x \\in [-2; 2]$) quanh trục $Ox$, ta thu được khối cầu bán kính $R = 2$. Thể tích khối cầu tính theo công thức tích phân bằng:",
+            options: [
+              "$\\dfrac{32\\pi}{3}$",
+              "$\\dfrac{16\\pi}{3}$",
+              "$16\\pi$",
+              "$8\\pi$",
+            ],
+            correct: 0,
+            explanation: "Ta có $V = \\pi\\int_{-2}^2 (4 - x^2)\\,\\mathrm{d}x = \\pi\\left(4x - \\dfrac{x^3}{3}\\right)\\Big|_{-2}^2 = \\dfrac{32\\pi}{3}$ (khớp công thức $V = \\dfrac{4}{3}\\pi R^3$).",
+          },
+        ],
+        tf: [
+          {
+            id: "m2_tf1",
+            level: "Thông hiểu",
+            question: "Cho hình phẳng $(H)$ giới hạn bởi đường thẳng $y = x$, trục hoành $Ox$ và hai đường thẳng $x = 0,\\; x = 3$. Quay $(H)$ quanh trục $Ox$ ta được khối tròn xoay $(T)$ như hình vẽ. Xét tính đúng sai của các khẳng định sau:",
+            svg: SVGS.coneRev,
+            items: [
+              { key: "a", text: "Khối tròn xoay $(T)$ là một hình nón có bán kính đáy $R = 3$ và chiều cao $h = 3$.", correct: true },
+              { key: "b", text: "Thể tích của $(T)$ được tính bởi công thức $V = \\pi\\displaystyle\\int_0^3 x^2\\,\\mathrm{d}x$.", correct: true },
+              { key: "c", text: "Thể tích của khối tròn xoay $(T)$ bằng $9\\pi$.", correct: true },
+              { key: "d", text: "Thể tích của khối tròn xoay $(T)$ bằng $9$.", correct: false },
+            ],
+            explanation: "Công thức thể tích khối tròn xoay luôn có hệ số $\\pi$, nên $V = 9\\pi \\ne 9$ (ý d sai).",
+          },
+          {
+            id: "m2_tf2",
+            level: "Thông hiểu",
+            question: "Cho vật thể nằm giữa hai mặt phẳng $x = 0$ và $x = 2$. Cắt vật thể bởi mặt phẳng vuông góc với trục $Ox$ tại điểm có hoành độ $x \\in [0; 2]$, ta được thiết diện là hình chữ nhật có hai cạnh bằng $x$ và $3x$ (như hình vẽ). Xét tính đúng sai của các khẳng định sau:",
+            svg: SVGS.crossSection,
+            items: [
+              { key: "a", text: "Diện tích thiết diện tại hoành độ $x$ là $S(x) = 3x^2$.", correct: true },
+              { key: "b", text: "Thể tích của vật thể được tính bởi $V = \\displaystyle\\int_0^2 3x^2\\,\\mathrm{d}x$.", correct: true },
+              { key: "c", text: "Thể tích của vật thể bằng $8$.", correct: true },
+              { key: "d", text: "Thể tích của vật thể bằng $8\\pi$.", correct: false },
+            ],
+            explanation: "Công thức tính thể tích theo thiết diện $S(x)$ là $V = \\int_0^2 S(x)\\,\\mathrm{d}x = 8$ (không nhân thêm $\\pi$), nên ý d) sai.",
+          },
+        ],
+        short: [
+          {
+            id: "m2_s1",
+            level: "Nhận biết",
+            question: "Một vật thể nằm giữa hai mặt phẳng $x = 0$ và $x = 3$, có diện tích thiết diện khi cắt bởi mặt phẳng vuông góc với trục $Ox$ tại hoành độ $x$ là $S(x) = 2x + 1$ (như hình vẽ). Tính thể tích của vật thể đó.",
+            svg: SVGS.crossSection,
+            answer: "12",
+            explanation: "Thể tích vật thể là $V = \\int_0^3 (2x + 1)\\,\\mathrm{d}x = (x^2 + x)\\Big|_0^3 = 9 + 3 = 12$.",
+          },
+          {
+            id: "m2_s2",
+            level: "Nhận biết",
+            question: "Quay hình phẳng giới hạn bởi đường thẳng $y = 2$, trục hoành $Ox$ và hai đường thẳng $x = 0,\\; x = 4$ quanh trục $Ox$ (như hình vẽ), ta được khối tròn xoay có thể tích bằng $a\\pi$. Tìm $a$.",
+            svg: SVGS.cylRev,
+            answer: "16",
+            explanation: "Ta có $V = \\pi\\int_0^4 2^2\\,\\mathrm{d}x = \\pi \\cdot 4 \\cdot 4 = 16\\pi \\Rightarrow a = 16$.",
+          },
+          {
+            id: "m2_s3",
+            level: "Thông hiểu",
+            question: "Quay hình phẳng giới hạn bởi đồ thị hàm số $y = \\sqrt{3x^2 + 1}$, trục hoành $Ox$ và hai đường thẳng $x = 0,\\; x = 2$ quanh trục $Ox$ (như hình vẽ), ta được khối tròn xoay có thể tích bằng $a\\pi$. Tìm $a$.",
+            svg: SVGS.solidRevolution,
+            answer: "10",
+            explanation: "Ta có $V = \\pi\\int_0^2 (3x^2 + 1)\\,\\mathrm{d}x = \\pi(x^3 + x)\\Big|_0^2 = \\pi(8 + 2) = 10\\pi \\Rightarrow a = 10$.",
+          },
+          {
+            id: "m2_s4",
+            level: "Thông hiểu",
+            question: "Một vật thể nằm giữa hai mặt phẳng $x = 1$ và $x = 3$. Cắt vật thể bởi mặt phẳng vuông góc với trục $Ox$ tại hoành độ $x \\in [1; 3]$ ta được thiết diện là hình vuông có cạnh bằng $\\sqrt{2x}$ (như hình vẽ). Tính thể tích của vật thể đó.",
+            svg: SVGS.crossSection,
+            answer: "8",
+            explanation: "Diện tích thiết diện là $S(x) = (\\sqrt{2x})^2 = 2x$. Thể tích vật thể là $V = \\int_1^3 2x\\,\\mathrm{d}x = x^2\\Big|_1^3 = 9 - 1 = 8$.",
+          },
+        ],
+      },
+    ];
+
+    // =========================================================
+    // 3. STATE MANAGEMENT & ĐẢO CÂU HỎI + ĐÁP ÁN MỖI LẦN LÀM
+    // =========================================================
+    let activeSectionId = "m1";
+    let theoryExpanded = { m1: true, m2: true };
+    let sectionStates = {};
+
+    function fisherYatesShuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // Đảo mảng chỉ số câu hỏi sao cho khác lần trước (nếu có >= 2 phần tử)
+    function shuffleIndicesDifferent(length, prevOrder) {
+      const base = Array.from({ length }, (_, i) => i);
+      if (length <= 1) return base;
+      const prevKey = Array.isArray(prevOrder) ? prevOrder.join(",") : "";
+      for (let t = 0; t < 20; t++) {
+        const shuffled = fisherYatesShuffle(base);
+        if (shuffled.join(",") !== prevKey) return shuffled;
+      }
+      return base.slice(1).concat(base[0]);
+    }
+
+    // Đảo thứ tự 4 đáp án A/B/C/D cho mỗi câu Phần I (12 câu), đảm bảo phân bố đều A, B, C, D
+    function generateBalancedMcqOptOrder(sec, prevOptOrder) {
+      const n = sec.mcq.length;
+      const minPerLetter = Math.max(1, Math.floor(n / 4) - 1);
+      const maxPerLetter = Math.ceil(n / 4) + 1;
+
+      for (let attempt = 0; attempt < 80; attempt++) {
+        const orderMap = {};
+        const counts = [0, 0, 0, 0];
+        let diffFromPrev = 0;
+        sec.mcq.forEach((q) => {
+          const perm = fisherYatesShuffle([0, 1, 2, 3]);
+          orderMap[q.id] = perm;
+          const correctPos = perm.indexOf(q.correct);
+          if (correctPos >= 0) counts[correctPos]++;
+          if (!prevOptOrder || !prevOptOrder[q.id] || prevOptOrder[q.id].join(",") !== perm.join(",")) {
+            diffFromPrev++;
+          }
+        });
+        const minCount = Math.min(...counts);
+        const maxCount = Math.max(...counts);
+        if (minCount >= minPerLetter && maxCount <= maxPerLetter && diffFromPrev >= Math.ceil(n / 2)) {
+          return orderMap;
+        }
+      }
+      // Fallback rải đều 4 vị trí A, B, C, D
+      const targetPool = [];
+      for (let i = 0; i < n; i++) targetPool.push(i % 4);
+      const targetPositions = fisherYatesShuffle(targetPool);
+      const orderMap = {};
+      sec.mcq.forEach((q, idx) => {
+        const wrongOrigs = fisherYatesShuffle([0, 1, 2, 3].filter((i) => i !== q.correct));
+        const perm = [];
+        let wPtr = 0;
+        for (let pos = 0; pos < 4; pos++) {
+          perm[pos] = pos === targetPositions[idx] ? q.correct : wrongOrigs[wPtr++];
+        }
+        orderMap[q.id] = perm;
+      });
+      return orderMap;
+    }
+
+    function safeGetItem(key, fallback = "") {
+      try {
+        const val = localStorage.getItem(key);
+        return val !== null && val !== undefined ? val : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSetItem(key, val) {
+      try {
+        localStorage.setItem(key, String(val));
+      } catch (e) {
+        console.error("Lỗi lưu localStorage:", e);
+      }
+    }
+
+    function safeGetJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return parsed !== null && parsed !== undefined ? parsed : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSetJSON(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {
+        console.error("Lỗi lưu localStorage:", e);
+      }
+    }
+
+    function createEmptySectionState(sec, prevState) {
+      return {
+        mcq: {},
+        tf: {},
+        short: {},
+        mcqQOrder: shuffleIndicesDifferent(sec.mcq.length, prevState && prevState.mcqQOrder),
+        tfQOrder: shuffleIndicesDifferent(sec.tf.length, prevState && prevState.tfQOrder),
+        shortQOrder: shuffleIndicesDifferent(sec.short.length, prevState && prevState.shortQOrder),
+        mcqOptOrder: generateBalancedMcqOptOrder(sec, prevState && prevState.mcqOptOrder),
+        attempt: prevState && prevState.attempt ? prevState.attempt + 1 : 1,
+        graded: false,
+        score: null,
+        syncStatus: "",
+      };
+    }
+
+    function initStates() {
+      const saved = safeGetJSON(STORAGE_KEYS.BAI13_SECTIONS, {});
+      SECTIONS.forEach((sec) => {
+        const s = saved[sec.id];
+        if (
+          s &&
+          Array.isArray(s.mcqQOrder) &&
+          s.mcqQOrder.length === sec.mcq.length &&
+          Array.isArray(s.tfQOrder) &&
+          s.tfQOrder.length === sec.tf.length &&
+          Array.isArray(s.shortQOrder) &&
+          s.shortQOrder.length === sec.short.length &&
+          s.mcqOptOrder
+        ) {
+          if (!s.attempt) s.attempt = 1;
+          if (!s.mcq || typeof s.mcq !== "object") s.mcq = {};
+          if (!s.tf || typeof s.tf !== "object") s.tf = {};
+          if (!s.short || typeof s.short !== "object") s.short = {};
+          if (s.graded && (typeof s.score !== "number" || Number.isNaN(s.score))) {
+            s.graded = false;
+            s.score = null;
+          }
+          sectionStates[sec.id] = s;
+        } else {
+          sectionStates[sec.id] = createEmptySectionState(sec, null);
+        }
+      });
+      persistStates();
+    }
+
+    function persistStates() {
+      safeSetJSON(STORAGE_KEYS.BAI13_SECTIONS, sectionStates);
+    }
+
+    // =========================================================
+    // 4. STUDENT INFO SYNC (ĐỒNG BỘ VỚI index.html)
+    // =========================================================
+    const studentNameInput = document.getElementById("studentName");
+    const studentClassInput = document.getElementById("studentClass");
+    const savedBadge = document.getElementById("savedBadge");
+
+    function loadStudentInfo() {
+      const info = safeGetJSON(STORAGE_KEYS.STUDENT, {});
+      studentNameInput.value = info.name || info.hoTen || "";
+      studentClassInput.value = info.className || info.lop || "";
+      updateSavedBadge();
+    }
+
+    function saveStudentInfo() {
+      const name = studentNameInput.value.trim();
+      const className = studentClassInput.value.trim().toUpperCase();
+      safeSetJSON(STORAGE_KEYS.STUDENT, {
+        name,
+        className,
+        hoTen: name,
+        lop: className,
+      });
+      updateSavedBadge();
+    }
+
+    function updateSavedBadge() {
+      const ok = studentNameInput.value.trim().length > 0 && studentClassInput.value.trim().length > 0;
+      savedBadge.classList.toggle("hidden", !ok);
+      savedBadge.classList.toggle("inline-flex", ok);
+    }
+
+    studentNameInput.addEventListener("input", saveStudentInfo);
+    studentClassInput.addEventListener("input", () => {
+      studentClassInput.value = studentClassInput.value.toUpperCase();
+      saveStudentInfo();
+    });
+
+    // =========================================================
+    // 5. TOAST, MODAL, CỠ CHỮ & PHÓNG TO HÌNH VẼ
+    // =========================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    const infoModal = document.getElementById("infoModal");
+    const infoModalTitle = document.getElementById("infoModalTitle");
+    const infoModalBody = document.getElementById("infoModalBody");
+    const closeInfoModalBtn = document.getElementById("closeInfoModalBtn");
+
+    function closeInfoModalAndFocus() {
+      infoModal.classList.add("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      const target = !studentNameInput.value.trim() ? studentNameInput : studentClassInput;
+      target.focus();
+      studentNameInput.classList.add("input-highlight");
+      studentClassInput.classList.add("input-highlight");
+      setTimeout(() => {
+        studentNameInput.classList.remove("input-highlight");
+        studentClassInput.classList.remove("input-highlight");
+      }, 2400);
+    }
+
+    closeInfoModalBtn.addEventListener("click", closeInfoModalAndFocus);
+    infoModal.addEventListener("click", (e) => {
+      if (e.target === infoModal) closeInfoModalAndFocus();
+    });
+
+    function showMissingInfoModal() {
+      infoModalTitle.textContent = "Chưa nhập Họ tên hoặc Lớp";
+      infoModalBody.innerHTML =
+        "<p>Em hãy nhập đầy đủ <strong>Họ và tên</strong> và <strong>Lớp</strong> ở phía trên trước khi nộp bài để hệ thống lưu điểm chính xác vào bảng điểm của giáo viên nhé!</p>";
+      infoModal.classList.remove("hidden");
+    }
+
+    // Tăng/giảm cỡ chữ trên điện thoại
+    let fontScale = Number(safeGetItem("toan12_font_scale", "1")) || 1;
+    fontScale = Math.min(1.25, Math.max(0.9, fontScale));
+
+    function applyFontScale() {
+      document.documentElement.style.setProperty("--quiz-scale", fontScale.toFixed(2));
+      const label = document.getElementById("fontScaleLabel");
+      if (label) label.textContent = `${Math.round(fontScale * 100)}%`;
+      safeSetItem("toan12_font_scale", fontScale.toFixed(2));
+    }
+
+    document.getElementById("fontDecBtn").addEventListener("click", () => {
+      fontScale = Math.max(0.9, Math.round((fontScale - 0.1) * 100) / 100);
+      applyFontScale();
+    });
+
+    document.getElementById("fontIncBtn").addEventListener("click", () => {
+      fontScale = Math.min(1.25, Math.round((fontScale + 0.1) * 100) / 100);
+      applyFontScale();
+    });
+
+    // Chạm phóng to hình vẽ SVG
+    const svgZoomModal = document.getElementById("svgZoomModal");
+    const svgZoomBody = document.getElementById("svgZoomBody");
+    const closeSvgZoomBtn = document.getElementById("closeSvgZoomBtn");
+
+    function openSvgZoom(svgEl) {
+      if (!svgEl) return;
+      const cloned = svgEl.cloneNode(true);
+      cloned.removeAttribute("class");
+      cloned.style.width = "100%";
+      cloned.style.maxWidth = "640px";
+      cloned.style.height = "auto";
+      svgZoomBody.innerHTML = "";
+      svgZoomBody.appendChild(cloned);
+      svgZoomModal.classList.remove("hidden");
+    }
+
+    function closeSvgZoom() {
+      svgZoomModal.classList.add("hidden");
+    }
+
+    closeSvgZoomBtn.addEventListener("click", closeSvgZoom);
+    svgZoomModal.addEventListener("click", (e) => {
+      if (e.target === svgZoomModal) closeSvgZoom();
+    });
+
+    function bindSvgZoomHandlers(container) {
+      container.querySelectorAll(".svg-box svg, .svg-zoomable svg").forEach((svgEl) => {
+        svgEl.style.cursor = "zoom-in";
+        svgEl.setAttribute("title", "Chạm để phóng to hình vẽ");
+        svgEl.addEventListener("click", () => openSvgZoom(svgEl));
+      });
+    }
+
+    // =========================================================
+    // 6. KATEX RENDERER (TỰ THỬ LẠI NẾU THƯ VIỆN ĐANG TẢI)
+    // =========================================================
+    function renderMath(container, retries = 12) {
+      try {
+        if (typeof renderMathInElement === "function") {
+          renderMathInElement(container || document.body, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false },
+            ],
+            throwOnError: false,
+          });
+        } else if (retries > 0) {
+          setTimeout(() => renderMath(container, retries - 1), 150);
+        }
+      } catch (e) {
+        console.error("Lỗi hiển thị KaTeX:", e);
+      }
+    }
+
+    // =========================================================
+    // 7. OVERALL SUMMARY & SYNC TO index.html
+    // =========================================================
+    function updateOverallSummary() {
+      const gradedScores = SECTIONS
+        .map((s) => sectionStates[s.id].score)
+        .filter((v) => v !== null && v !== undefined && !Number.isNaN(Number(v)));
+
+      const avgEl = document.getElementById("headerAvgScore");
+      const countEl = document.getElementById("headerProgressCount");
+      const syncText = document.getElementById("syncSummaryText");
+
+      if (countEl) countEl.textContent = `${gradedScores.length}/${SECTIONS.length} mục`;
+
+      const progress = safeGetJSON(STORAGE_KEYS.PROGRESS, {});
+      const scores = safeGetJSON(STORAGE_KEYS.SCORES, {});
+
+      if (gradedScores.length > 0) {
+        const avg = gradedScores.reduce((a, b) => a + b, 0) / gradedScores.length;
+        const avgRounded = Number(avg.toFixed(1));
+        if (avgEl) avgEl.textContent = avgRounded.toFixed(1);
+        if (syncText) {
+          syncText.textContent = `Em đã hoàn thành ${gradedScores.length}/${SECTIONS.length} mục với điểm trung bình ${avgRounded.toFixed(1)}/10đ. Kết quả đã được đồng bộ lên Trang chủ.`;
+        }
+        progress[LESSON_ID] = avgRounded;
+        scores[LESSON_ID] = avgRounded;
+      } else {
+        if (avgEl) avgEl.textContent = "--";
+        if (syncText) {
+          syncText.textContent = "Hoàn thành từng mục để hệ thống tự động tính điểm trung bình và lưu vào Trang chủ.";
+        }
+        delete progress[LESSON_ID];
+        delete scores[LESSON_ID];
+      }
+
+      safeSetJSON(STORAGE_KEYS.PROGRESS, progress);
+      safeSetJSON(STORAGE_KEYS.SCORES, scores);
+    }
+
+    // =========================================================
+    // 8. RENDER TABS
+    // =========================================================
+    function renderTabs() {
+      const container = document.getElementById("sectionTabs");
+      if (!container) return;
+
+      container.innerHTML = SECTIONS.map((sec) => {
+        const st = sectionStates[sec.id];
+        const isActive = sec.id === activeSectionId;
+        const safeScore = typeof st.score === "number" && !Number.isNaN(st.score) ? st.score : 0;
+        const badge = st.graded
+          ? `<span class="ml-1.5 px-2 py-0.5 rounded-full text-[11px] font-bold ${
+              isActive
+                ? "bg-white/20 text-white"
+                : "bg-emerald-50 text-emerald-700 border border-emerald-200"
+            }">${safeScore.toFixed(1)}đ</span>`
+          : `<span class="ml-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium ${
+              isActive ? "bg-white/15 text-blue-100" : "bg-slate-100 text-slate-500"
+            }">Chưa làm</span>`;
+
+        return `
+          <button
+            type="button"
+            data-sec="${sec.id}"
+            class="shrink-0 inline-flex items-center px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer ${
+              isActive
+                ? "bg-royal text-white shadow-sm"
+                : "bg-slate-50 text-slate-700 hover:bg-blue-50 hover:text-royal"
+            }"
+          >
+            <span>${sec.shortTitle}</span>
+            ${badge}
+          </button>
+        `;
+      }).join("");
+
+      container.querySelectorAll("button[data-sec]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeSectionId = btn.getAttribute("data-sec");
+          renderTabs();
+          renderActiveSection();
+          window.scrollTo({ top: 160, behavior: "smooth" });
+        });
+      });
+    }
+
+    // =========================================================
+    // 9. RENDER ACTIVE SECTION (THEORY + 18 QUESTIONS: 12-2-4)
+    // =========================================================
+    function renderActiveSection() {
+      const sec = SECTIONS.find((s) => s.id === activeSectionId);
+      const st = sectionStates[sec.id];
+      const isExpanded = theoryExpanded[sec.id];
+      const secIdx = SECTIONS.findIndex((s) => s.id === activeSectionId);
+      const nextSec = SECTIONS[secIdx + 1] || null;
+
+      // Result Banner
+      let resultBannerHtml = "";
+      if (st.graded) {
+        const safeScore = typeof st.score === "number" && !Number.isNaN(st.score) ? st.score : 0;
+        const isHigh = safeScore >= 8.0;
+        const isPass = safeScore >= 5.0;
+        const bannerStyle = isHigh
+          ? "bg-emerald-50 border-emerald-300 text-emerald-900"
+          : isPass
+          ? "bg-blue-50 border-blue-300 text-blue-900"
+          : "bg-amber-50 border-amber-300 text-amber-900";
+        const msg = isHigh
+          ? "🎉 Xuất sắc! Em nắm rất vững kiến thức mục này!"
+          : isPass
+          ? "👍 Khá tốt! Em có thể xem lời giải và làm lại (đảo đề mới) để đạt điểm tối đa nhé."
+          : "💪 Cố gắng lên nhé! Em hãy xem lời giải chi tiết bên dưới rồi bấm Làm lại để luyện thêm.";
+
+        const syncLine = st.syncStatus || "✓ Đã lưu điểm vào trình duyệt và gửi lên sheet Bài 13.";
+
+        resultBannerHtml = `
+          <div id="resultBanner" class="rounded-2xl border-2 p-4 sm:p-5 ${bannerStyle} flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider opacity-80">Kết quả ${sec.shortTitle} • Lần làm thứ ${st.attempt || 1}</p>
+              <p class="text-base sm:text-lg font-extrabold mt-0.5">${msg}</p>
+              <p id="bannerSyncStatus" class="text-xs mt-1 font-medium opacity-90">${syncLine}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
+              <div class="px-5 py-2.5 rounded-xl bg-white/85 border border-current/15 text-center">
+                <span class="text-2xl sm:text-3xl font-extrabold">${safeScore.toFixed(2).replace(/\.00$/, ".0")}</span>
+                <span class="text-sm font-bold opacity-75"> / 10đ</span>
+              </div>
+              <button
+                id="bannerRetryBtn"
+                type="button"
+                class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white text-sm font-bold shadow-sm transition cursor-pointer"
+              >
+                🔄 Làm lại (Đảo câu hỏi &amp; đáp án)
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // Phần I: Trắc nghiệm nhiều lựa chọn (12 câu, mỗi câu 1/3đ • Tổng 4.0đ)
+      const mcqList = (st.mcqQOrder || sec.mcq.map((_, i) => i)).map((i) => sec.mcq[i]);
+      const mcqHtml = mcqList
+        .map((q, idx) => {
+          const userAns = st.mcq[q.id];
+          const letters = ["A", "B", "C", "D"];
+          const perm = (st.mcqOptOrder && st.mcqOptOrder[q.id]) || [0, 1, 2, 3];
+          const correctPos = perm.indexOf(q.correct);
+
+          const optionsHtml = perm
+            .map((origIdx, dispIdx) => {
+              const opt = q.options[origIdx];
+              const isSelected = userAns === dispIdx;
+              let cls = "border-slate-200 bg-white text-slate-700";
+              if (st.graded) {
+                if (dispIdx === correctPos) {
+                  cls = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold ring-1 ring-emerald-400";
+                } else if (isSelected && dispIdx !== correctPos) {
+                  cls = "border-rose-400 bg-rose-50 text-rose-800 ring-1 ring-rose-300";
+                }
+              } else if (isSelected) {
+                cls = "border-royal bg-blue-50 text-navy font-semibold ring-1 ring-blue-400";
+              }
+              return `
+                <button
+                  type="button"
+                  data-type="mcq"
+                  data-qid="${q.id}"
+                  data-val="${dispIdx}"
+                  class="opt-card ${st.graded ? "locked cursor-default" : "cursor-pointer"} text-left w-full px-3.5 py-3.5 rounded-xl border ${cls} flex items-start gap-3 quiz-opt-text"
+                >
+                  <span class="w-7 h-7 rounded-full shrink-0 flex items-center justify-center text-xs sm:text-sm font-bold ${
+                    isSelected ? "bg-royal text-white" : "bg-slate-100 text-slate-600"
+                  }">${letters[dispIdx]}</span>
+                  <span class="pt-0.5 leading-snug break-words min-w-0 flex-1">${opt}</span>
+                </button>
+              `;
+            })
+            .join("");
+
+          const expHtml = st.graded
+            ? `<div class="mt-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 quiz-exp-text text-slate-700">
+                 <span class="font-bold ${userAns === correctPos ? "text-emerald-700" : "text-rose-600"}">
+                   ${userAns === correctPos ? `✓ Chính xác (+1/3đ) — Đáp án: ${letters[correctPos]}` : `✗ Chưa đúng (Đáp án đúng: ${letters[correctPos]})`}
+                 </span> — ${q.explanation}
+               </div>`
+            : "";
+
+          return `
+            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-5 shadow-xs">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="text-xs sm:text-[13px] font-bold text-royal bg-blue-50 px-2.5 py-0.5 rounded-full">Câu ${idx + 1}</span>
+                <span class="text-[11px] sm:text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">${q.level}</span>
+              </div>
+              <div class="quiz-q-text font-semibold text-slate-800 mb-3">${q.question}</div>
+              ${q.svg ? `<div class="my-3.5"><div class="svg-box">${q.svg}</div><p class="text-[11px] text-center text-slate-400 mt-1">🔍 Chạm vào hình để phóng to</p></div>` : ""}
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${optionsHtml}</div>
+              ${expHtml}
+            </div>
+          `;
+        })
+        .join("");
+
+      // Phần II: Trắc nghiệm Đúng / Sai (2 câu x 1.0đ = 2.0đ)
+      const tfList = (st.tfQOrder || sec.tf.map((_, i) => i)).map((i) => sec.tf[i]);
+      const tfHtml = tfList
+        .map((q, idx) => {
+          const userMap = st.tf[q.id] || {};
+          let rightSubCount = 0;
+          const rowsHtml = q.items
+            .map((item) => {
+              const val = userMap[item.key];
+              if (st.graded && val === item.correct) rightSubCount++;
+
+              const trueCls =
+                val === true
+                  ? st.graded
+                    ? item.correct === true
+                      ? "bg-emerald-600 text-white border-emerald-600"
+                      : "bg-rose-600 text-white border-rose-600"
+                    : "bg-royal text-white border-royal"
+                  : "bg-white text-slate-600 border-slate-300 hover:border-blue-400";
+
+              const falseCls =
+                val === false
+                  ? st.graded
+                    ? item.correct === false
+                      ? "bg-emerald-600 text-white border-emerald-600"
+                      : "bg-rose-600 text-white border-rose-600"
+                    : "bg-royal text-white border-royal"
+                  : "bg-white text-slate-600 border-slate-300 hover:border-blue-400";
+
+              const statusIcon = st.graded
+                ? val === item.correct
+                  ? `<span class="text-emerald-600 font-bold text-xs ml-1">✓</span>`
+                  : `<span class="text-rose-600 font-bold text-xs ml-1">✗ (${item.correct ? "Đúng" : "Sai"})</span>`
+                : "";
+
+              return `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80">
+                  <div class="quiz-opt-text text-slate-800 break-words">
+                    <span class="font-bold text-navy mr-1">${item.key})</span>
+                    <span>${item.text}</span>
+                    ${statusIcon}
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto">
+                    <button
+                      type="button"
+                      data-type="tf"
+                      data-qid="${q.id}"
+                      data-key="${item.key}"
+                      data-val="true"
+                      class="flex-1 sm:flex-none px-4 py-2.5 sm:py-1.5 rounded-xl sm:rounded-lg border text-sm sm:text-xs font-bold transition ${st.graded ? "cursor-default" : "cursor-pointer"} ${trueCls}"
+                    >Đúng</button>
+                    <button
+                      type="button"
+                      data-type="tf"
+                      data-qid="${q.id}"
+                      data-key="${item.key}"
+                      data-val="false"
+                      class="flex-1 sm:flex-none px-4 py-2.5 sm:py-1.5 rounded-xl sm:rounded-lg border text-sm sm:text-xs font-bold transition ${st.graded ? "cursor-default" : "cursor-pointer"} ${falseCls}"
+                    >Sai</button>
+                  </div>
+                </div>
+              `;
+            })
+            .join("");
+
+          const tfPointsMap = [0, 0.1, 0.2, 0.5, 1.0];
+          const earned = tfPointsMap[rightSubCount] || 0;
+          const expHtml = st.graded
+            ? `<div class="mt-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 quiz-exp-text text-slate-700">
+                 <span class="font-bold ${rightSubCount === 4 ? "text-emerald-700" : "text-blue-700"}">
+                   Đúng ${rightSubCount}/4 ý (+${earned}đ)
+                 </span> — ${q.explanation}
+               </div>`
+            : "";
+
+          return `
+            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-5 shadow-xs">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="text-xs sm:text-[13px] font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full">Câu ${sec.mcq.length + idx + 1}</span>
+                <span class="text-[11px] sm:text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">${q.level}</span>
+              </div>
+              <div class="quiz-q-text font-semibold text-slate-800 mb-3">${q.question}</div>
+              ${q.svg ? `<div class="my-3.5"><div class="svg-box">${q.svg}</div><p class="text-[11px] text-center text-slate-400 mt-1">🔍 Chạm vào hình để phóng to</p></div>` : ""}
+              <div class="space-y-2.5">${rowsHtml}</div>
+              ${expHtml}
+            </div>
+          `;
+        })
+        .join("");
+
+      // Phần III: Trắc nghiệm trả lời ngắn (4 câu x 1.0đ = 4.0đ)
+      const shortList = (st.shortQOrder || sec.short.map((_, i) => i)).map((i) => sec.short[i]);
+      const shortHtml = shortList
+        .map((q, idx) => {
+          const val = st.short[q.id] || "";
+          const isCorrect = st.graded && normalizeAnswer(val) === normalizeAnswer(q.answer);
+          const inputCls = st.graded
+            ? isCorrect
+              ? "border-emerald-500 bg-emerald-50 text-emerald-900 font-bold"
+              : "border-rose-400 bg-rose-50 text-rose-800 font-bold"
+            : "border-slate-300 bg-white text-slate-800 focus:border-royal focus:ring-2 focus:ring-blue-500/25";
+
+          const expHtml = st.graded
+            ? `<div class="mt-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 quiz-exp-text text-slate-700">
+                 <span class="font-bold ${isCorrect ? "text-emerald-700" : "text-rose-600"}">
+                   ${isCorrect ? "✓ Chính xác (+1.0đ)" : `✗ Chưa đúng (Đáp án: ${q.answer})`}
+                 </span> — ${q.explanation}
+               </div>`
+            : "";
+
+          return `
+            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-5 shadow-xs">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="text-xs sm:text-[13px] font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full">Câu ${sec.mcq.length + sec.tf.length + idx + 1}</span>
+                <span class="text-[11px] sm:text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">${q.level}</span>
+              </div>
+              <div class="quiz-q-text font-semibold text-slate-800 mb-3">${q.question}</div>
+              ${q.svg ? `<div class="my-3.5"><div class="svg-box">${q.svg}</div><p class="text-[11px] text-center text-slate-400 mt-1">🔍 Chạm vào hình để phóng to</p></div>` : ""}
+              <div class="flex flex-wrap items-center gap-2.5">
+                <label class="text-sm font-semibold text-slate-600">Đáp số:</label>
+                <input
+                  type="text"
+                  maxlength="4"
+                  inputmode="decimal"
+                  data-type="short"
+                  data-qid="${q.id}"
+                  value="${val}"
+                  ${st.graded ? "disabled" : ""}
+                  placeholder="VD: 10"
+                  class="w-36 px-4 py-2.5 rounded-xl border text-center text-lg font-bold tracking-wider focus:outline-none transition ${inputCls}"
+                />
+                <span class="text-xs text-slate-400">(Tối đa 4 ký tự số)</span>
+              </div>
+              ${expHtml}
+            </div>
+          `;
+        })
+        .join("");
+
+      const container = document.getElementById("sectionContent");
+      container.innerHTML = `
+        ${resultBannerHtml}
+
+        <!-- PHẦN A: TÓM TẮT LÝ THUYẾT -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <button
+            id="toggleTheoryBtn"
+            type="button"
+            class="w-full px-5 py-4 bg-slate-50/80 hover:bg-slate-100/80 flex items-center justify-between gap-3 text-left transition cursor-pointer"
+          >
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-royal text-white text-xs font-extrabold flex items-center justify-center">A</span>
+              <div>
+                <h2 class="text-sm sm:text-base font-bold text-navy">${sec.fullTitle} — Tóm tắt lý thuyết</h2>
+                <p class="text-xs text-slate-500">Đọc nhanh công thức trọng tâm trước khi làm 18 câu luyện tập</p>
+              </div>
+            </div>
+            <span class="text-slate-500 font-bold text-sm shrink-0">${isExpanded ? "Thu gọn ▲" : "Mở rộng ▼"}</span>
+          </button>
+          <div id="theoryBody" class="${isExpanded ? "block" : "hidden"} px-5 py-4 border-t border-slate-200">
+            ${sec.theoryHtml}
+          </div>
+        </section>
+
+        <!-- PHẦN B: BÀI TẬP TRẮC NGHIỆM -->
+        <section id="quizSectionTop" class="space-y-5">
+          <!-- Thanh thông báo lượt làm & chế độ đảo đề -->
+          <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-blue-50/70 border border-blue-200/80 text-xs sm:text-[13px]">
+            <div class="flex items-center gap-2 font-semibold text-navy">
+              <span class="px-2 py-0.5 rounded-full bg-royal text-white text-[11px] font-bold">Lần làm #${st.attempt || 1}</span>
+              <span>🔀 Câu hỏi &amp; đáp án tự động đảo ngẫu nhiên mỗi lượt làm bài</span>
+            </div>
+            <button
+              id="topShuffleRetryBtn"
+              type="button"
+              class="text-xs font-bold text-amber-700 hover:text-amber-800 bg-amber-100/90 hover:bg-amber-200/80 px-3 py-1 rounded-lg transition cursor-pointer"
+            >
+              🔄 Đổi đề / Làm lại mục này
+            </button>
+          </div>
+
+          <!-- Phần I -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+              <h3 class="text-sm sm:text-base font-extrabold text-navy">Phần I. Trắc nghiệm nhiều lựa chọn (12 câu)</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-royal border border-blue-200">1/3 điểm / câu • Tổng 4.0đ</span>
+            </div>
+            ${mcqHtml}
+          </div>
+
+          <!-- Phần II -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+              <h3 class="text-sm sm:text-base font-extrabold text-indigo-900">Phần II. Trắc nghiệm Đúng / Sai (2 câu)</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">1đ / câu (1 ý: 0,1đ • 2 ý: 0,2đ • 3 ý: 0,5đ • 4 ý: 1đ)</span>
+            </div>
+            ${tfHtml}
+          </div>
+
+          <!-- Phần III -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+              <h3 class="text-sm sm:text-base font-extrabold text-teal-900">Phần III. Trắc nghiệm trả lời ngắn (4 câu)</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200">1.0 điểm / câu • Tổng 4.0đ</span>
+            </div>
+            ${shortHtml}
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+              <button
+                id="gradeBtn"
+                type="button"
+                ${st.graded ? "disabled" : ""}
+                class="w-full sm:w-auto px-5 py-3 sm:py-2.5 rounded-xl text-[15px] sm:text-sm font-bold shadow-sm transition ${
+                  st.graded
+                    ? "bg-slate-200 text-slate-500 cursor-not-allowed"
+                    : "bg-royal hover:bg-blue-700 text-white cursor-pointer"
+                }"
+              >
+                ✓ Nộp bài &amp; Lưu điểm
+              </button>
+              <button
+                id="retryBtn"
+                type="button"
+                class="w-full sm:w-auto px-5 py-3 sm:py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white text-[15px] sm:text-sm font-bold shadow-sm transition cursor-pointer"
+              >
+                🔄 Làm lại mục này (Đảo đề)
+              </button>
+            </div>
+            ${
+              nextSec
+                ? `<button id="nextSecBtn" type="button" class="w-full sm:w-auto px-4 py-3 sm:py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-[15px] sm:text-sm font-semibold transition cursor-pointer">Chuyển sang ${nextSec.shortTitle} →</button>`
+                : `<a href="index.html" class="w-full sm:w-auto text-center px-4 py-3 sm:py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[15px] sm:text-sm font-semibold transition no-underline">Hoàn thành • Về Trang chủ →</a>`
+            }
+          </div>
+        </section>
+      `;
+
+      // Bind toggle theory
+      const toggleTheoryBtn = document.getElementById("toggleTheoryBtn");
+      if (toggleTheoryBtn) {
+        toggleTheoryBtn.addEventListener("click", () => {
+          theoryExpanded[sec.id] = !theoryExpanded[sec.id];
+          renderActiveSection();
+        });
+      }
+
+      if (!st.graded) {
+        container.querySelectorAll('button[data-type="mcq"]').forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const qid = btn.getAttribute("data-qid");
+            const val = Number(btn.getAttribute("data-val"));
+            st.mcq[qid] = val;
+            persistStates();
+            renderActiveSection();
+          });
+        });
+
+        container.querySelectorAll('button[data-type="tf"]').forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const qid = btn.getAttribute("data-qid");
+            const key = btn.getAttribute("data-key");
+            const val = btn.getAttribute("data-val") === "true";
+            if (!st.tf[qid]) st.tf[qid] = {};
+            st.tf[qid][key] = val;
+            persistStates();
+            renderActiveSection();
+          });
+        });
+
+        container.querySelectorAll('input[data-type="short"]').forEach((inp) => {
+          inp.addEventListener("input", () => {
+            inp.value = inp.value.replace(/[^0-9.,-]/g, "").slice(0, 4);
+            st.short[inp.getAttribute("data-qid")] = inp.value;
+            persistStates();
+          });
+        });
+
+        const gradeBtn = document.getElementById("gradeBtn");
+        if (gradeBtn) gradeBtn.addEventListener("click", () => handleGradeSection(sec));
+      }
+
+      // Bind các nút làm lại (Đảo đề)
+      const doRetry = () => handleRetrySection(sec);
+      const retryBtn = document.getElementById("retryBtn");
+      const bannerRetryBtn = document.getElementById("bannerRetryBtn");
+      const topShuffleRetryBtn = document.getElementById("topShuffleRetryBtn");
+      if (retryBtn) retryBtn.addEventListener("click", doRetry);
+      if (bannerRetryBtn) bannerRetryBtn.addEventListener("click", doRetry);
+      if (topShuffleRetryBtn) topShuffleRetryBtn.addEventListener("click", doRetry);
+
+      const nextBtn = document.getElementById("nextSecBtn");
+      if (nextBtn && nextSec) {
+        nextBtn.addEventListener("click", () => {
+          activeSectionId = nextSec.id;
+          renderTabs();
+          renderActiveSection();
+          window.scrollTo({ top: 180, behavior: "smooth" });
+        });
+      }
+
+      bindSvgZoomHandlers(container);
+      renderMath(container);
+    }
+
+    // =========================================================
+    // 10. RETRY SECTION (LÀM LẠI NHIỀU LẦN — ĐẢO CÂU HỎI & ĐÁP ÁN)
+    // =========================================================
+    function handleRetrySection(sec) {
+      const prev = sectionStates[sec.id];
+      sectionStates[sec.id] = createEmptySectionState(sec, prev);
+      persistStates();
+      updateOverallSummary();
+      renderTabs();
+      renderActiveSection();
+
+      const quizTop = document.getElementById("quizSectionTop");
+      if (quizTop) {
+        quizTop.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      showToast(`🔀 Đã tạo đề mới (Lần #${sectionStates[sec.id].attempt}) — đã đảo câu hỏi và đáp án cho ${sec.shortTitle}!`);
+    }
+
+    function handleRetryAllSections() {
+      SECTIONS.forEach((sec) => {
+        const prev = sectionStates[sec.id];
+        sectionStates[sec.id] = createEmptySectionState(sec, prev);
+      });
+      persistStates();
+      updateOverallSummary();
+      renderTabs();
+      renderActiveSection();
+      window.scrollTo({ top: 180, behavior: "smooth" });
+      showToast("🔀 Đã làm mới và đảo lại toàn bộ câu hỏi & đáp án cho cả 2 mục của Bài 13!");
+    }
+
+    // =========================================================
+    // 11. GRADING (THANG ĐIỂM 4 - 2 - 4) & GOOGLE SHEET SUBMISSION
+    // =========================================================
+    function normalizeAnswer(str) {
+      return String(str || "")
+        .trim()
+        .replace(",", ".")
+        .replace(/^\+/, "");
+    }
+
+    function getScriptUrl() {
+      const appsUrl = safeGetItem("toan12_apps_script_url", "").trim();
+      const localUrl = safeGetItem("toan12_script_url", "").trim();
+      const teacherCfg = safeGetJSON(STORAGE_KEYS.TEACHER, {});
+      const teacherUrl = (teacherCfg.scriptUrl || "").trim();
+      return appsUrl || localUrl || teacherUrl || DEFAULT_SCRIPT_URL;
+    }
+
+    function setSyncStatusUI(sec, text, pillText, pillType) {
+      if (sec) {
+        sectionStates[sec.id].syncStatus = text;
+        persistStates();
+      }
+      const bannerStatus = document.getElementById("bannerSyncStatus");
+      if (bannerStatus) bannerStatus.textContent = text;
+
+      const pill = document.getElementById("sheetStatusPill");
+      if (pill) {
+        pill.textContent = pillText;
+        pill.className =
+          "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border " +
+          (pillType === "loading"
+            ? "bg-amber-50 text-amber-700 border-amber-200"
+            : pillType === "error"
+            ? "bg-rose-50 text-rose-700 border-rose-200"
+            : "bg-emerald-50 text-emerald-700 border-emerald-200");
+      }
+    }
+
+    function handleGradeSection(sec) {
+      const name = studentNameInput.value.trim();
+      const cls = studentClassInput.value.trim();
+
+      if (!name || !cls) {
+        showMissingInfoModal();
+        return;
+      }
+
+      const st = sectionStates[sec.id];
+      let p1Score = 0;
+      let p2Score = 0;
+      let p3Score = 0;
+
+      // Phần I: 12 câu, tổng 4.0đ (mỗi câu 1/3 điểm)
+      let p1Correct = 0;
+      sec.mcq.forEach((q) => {
+        const perm = (st.mcqOptOrder && st.mcqOptOrder[q.id]) || [0, 1, 2, 3];
+        const correctPos = perm.indexOf(q.correct);
+        if (st.mcq[q.id] === correctPos) p1Correct++;
+      });
+      p1Score = Math.round(((p1Correct * 4) / sec.mcq.length) * 100) / 100;
+
+      // Phần II: 2 câu x 1.0đ = 2.0đ (1 ý: 0,1đ • 2 ý: 0,2đ • 3 ý: 0,5đ • 4 ý: 1đ)
+      const tfScale = [0, 0.1, 0.2, 0.5, 1.0];
+      sec.tf.forEach((q) => {
+        const u = st.tf[q.id] || {};
+        let c = 0;
+        q.items.forEach((it) => {
+          if (u[it.key] === it.correct) c++;
+        });
+        p2Score += tfScale[c];
+      });
+      p2Score = Math.round(p2Score * 100) / 100;
+
+      // Phần III: 4 câu x 1.0đ = 4.0đ
+      sec.short.forEach((q) => {
+        const u = normalizeAnswer(st.short[q.id]);
+        const ans = normalizeAnswer(q.answer);
+        if (u !== "" && u === ans) p3Score += 1.0;
+      });
+      p3Score = Math.round(p3Score * 100) / 100;
+
+      const total = Math.round((p1Score + p2Score + p3Score) * 100) / 100;
+      st.score = total;
+      st.graded = true;
+      st.syncStatus = "⏳ Đang gửi điểm lên Google Sheet...";
+      persistStates();
+
+      // Lưu lịch sử làm bài (đồng bộ với index.html)
+      const history = safeGetJSON(STORAGE_KEYS.HISTORY, []);
+      history.push({
+        lessonId: LESSON_ID,
+        lessonTitle: `${LESSON_TITLE} (${sec.shortTitle})`,
+        studentName: name,
+        studentClass: cls,
+        score: st.score,
+        timestamp: new Date().toLocaleString("vi-VN", {
+          hour: "2-digit",
+          minute: "2-digit",
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+        }),
+      });
+      safeSetJSON(STORAGE_KEYS.HISTORY, history);
+
+      updateOverallSummary();
+      renderTabs();
+      renderActiveSection();
+
+      const banner = document.getElementById("resultBanner");
+      if (banner) banner.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      // Gửi điểm lên Google Sheet (sheet riêng "Bài 13")
+      const detailText = `Lần ${st.attempt || 1} | P1: ${p1Score}/4đ | P2: ${p2Score}/2đ | P3: ${p3Score}/4đ`;
+      submitToGoogleSheet(sec, sec.shortTitle, st.score, detailText);
+    }
+
+    async function submitToGoogleSheet(secObj, sectionTitle, scoreVal, detailText) {
+      const scriptUrl = getScriptUrl();
+      const hoTen = studentNameInput.value.trim();
+      const lop = studentClassInput.value.trim();
+      if (!scriptUrl || !hoTen || !lop) return;
+
+      setSyncStatusUI(secObj, "⏳ Đang gửi điểm lên Google Sheet...", "⏳ Đang gửi...", "loading");
+
+      const payload = {
+        hoTen,
+        lop,
+        baiHoc: "Bài 13",
+        muc: sectionTitle,
+        diem: scoreVal,
+        chiTiet: detailText,
+      };
+
+      try {
+        await fetch(scriptUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload),
+        });
+        setSyncStatusUI(
+          secObj,
+          "✓ Đã gửi điểm lên Google Sheet thành công (Sheet: Bài 13).",
+          "✓ Đã gửi lên Sheet",
+          "success"
+        );
+        showToast(`✓ Đã gửi điểm (${scoreVal}đ) vào sheet Bài 13 thành công!`);
+      } catch (err) {
+        setSyncStatusUI(
+          secObj,
+          "⚠ Đã lưu điểm trên máy, nhưng chưa gửi được lên mạng.",
+          "⚠ Chưa gửi được",
+          "error"
+        );
+        showToast("Đã lưu điểm trên máy, nhưng chưa gửi được lên mạng. Em kiểm tra lại Wi-Fi nhé!");
+      }
+    }
+
+    document.getElementById("syncSheetBtn").addEventListener("click", () => {
+      const name = studentNameInput.value.trim();
+      const cls = studentClassInput.value.trim();
+      if (!name || !cls) {
+        showMissingInfoModal();
+        return;
+      }
+
+      const gradedScores = SECTIONS
+        .map((s) => sectionStates[s.id].score)
+        .filter((v) => v !== null && v !== undefined);
+      if (gradedScores.length === 0) {
+        showToast("Em hãy nộp bài ít nhất 1 mục trước khi gửi điểm tổng hợp nhé!");
+        return;
+      }
+
+      const avg = Number((gradedScores.reduce((a, b) => a + b, 0) / gradedScores.length).toFixed(1));
+      const detail = `Mục 1: ${sectionStates.m1.score ?? "--"}đ | Mục 2: ${sectionStates.m2.score ?? "--"}đ`;
+      submitToGoogleSheet(null, `Tổng hợp (${gradedScores.length}/2 mục)`, avg, detail);
+    });
+
+    // Sự kiện nút Làm lại cả Bài 13 (dùng hộp xác nhận trực tiếp, không dùng confirm)
+    const retryAllBtn = document.getElementById("retryAllBtn");
+    const retryAllConfirmBox = document.getElementById("retryAllConfirmBox");
+    const cancelRetryAllBtn = document.getElementById("cancelRetryAllBtn");
+    const confirmRetryAllBtn = document.getElementById("confirmRetryAllBtn");
+
+    retryAllBtn.addEventListener("click", () => {
+      retryAllConfirmBox.classList.remove("hidden");
+    });
+    cancelRetryAllBtn.addEventListener("click", () => {
+      retryAllConfirmBox.classList.add("hidden");
+    });
+    confirmRetryAllBtn.addEventListener("click", () => {
+      retryAllConfirmBox.classList.add("hidden");
+      handleRetryAllSections();
+    });
+
+    // =========================================================
+    // 12. INITIALIZATION
+    // =========================================================
+    function bootstrapApp() {
+      try {
+        applyFontScale();
+        initStates();
+        loadStudentInfo();
+        updateOverallSummary();
+        renderTabs();
+        renderActiveSection();
+        renderMath(document.body);
+      } catch (err) {
+        console.error("Lỗi khởi tạo Bài 13:", err);
+      }
+    }
+
+    if (document.readyState === "loading") {
+      window.addEventListener("DOMContentLoaded", bootstrapApp);
+    } else {
+      bootstrapApp();
+    }
+    window.addEventListener("load", () => renderMath(document.body));
+  </script>
+</body>
+</html>
